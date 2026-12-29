@@ -3,7 +3,7 @@
 
 #include <stdlib.h>
 #ifdef _WIN32
-#include <windows.h>
+#include "ff_platform.h"
 #else
 #include <unistd.h>
 #endif
@@ -22,7 +22,7 @@ static inline int ff_thread_budget(int requested) {
         if (*end == '\0' && n >= 1 && n <= 10) limit = n;
     }
 #ifdef _WIN32
-    long hardware = (long)GetActiveProcessorCount(ALL_PROCESSOR_GROUPS);
+    long hardware = ff_processor_count();
 #else
     long hardware = sysconf(_SC_NPROCESSORS_ONLN);
 #endif

@@ -25,6 +25,10 @@ static wchar_t* wide_path(const char* path) {
     return result;
 }
 
+long ff_processor_count(void) {
+    return (long)GetActiveProcessorCount(ALL_PROCESSOR_GROUPS);
+}
+
 FILE* ff_temp_stream(void) {
     wchar_t dir[MAX_PATH], name[MAX_PATH];
     DWORD n = GetTempPathW(MAX_PATH, dir);

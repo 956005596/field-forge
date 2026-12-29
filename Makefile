@@ -46,7 +46,6 @@ ifeq ($(OS),Windows_NT)
 CC = gcc
 CXX = g++
 TARGET = ff.exe
-# Keep the Windows GDI RGB macro out of the creature renderer.
 WIN_FLAGS = -DWIN32_LEAN_AND_MEAN -DNOGDI -DNOMINMAX -D_WIN32_WINNT=0x0601
 CFLAGS += $(WIN_FLAGS)
 CXXFLAGS += $(WIN_FLAGS)
