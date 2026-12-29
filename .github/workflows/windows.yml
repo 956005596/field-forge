@@ -14,8 +14,8 @@ jobs:
     env:
       FF_THREADS: "2"
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: 24
       - uses: msys2/setup-msys2@v2
@@ -40,7 +40,7 @@ jobs:
           Expand-Archive source.zip -DestinationPath dist_windows
           Copy-Item ff.exe dist_windows
           node tests/windows.mjs dist_windows
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: field-forge-windows-x64
           path: dist_windows/
