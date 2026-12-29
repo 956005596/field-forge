@@ -140,12 +140,17 @@ void ff_register_gpu_renderer(FFGpuRenderFn fn);
 void ff_set_gpu_enabled(int enabled);
 int ff_gpu_is_active(void);
 
-#ifdef __APPLE__
-int ff_metal_init(const char* exe_dir);
-void ff_metal_shutdown(void);
+int ff_gpu_requested(void);
+int ff_gpu_used(void);
+#ifdef _WIN32
+const char* ff_opencl_device(void);
+#endif
+#if defined(__APPLE__) || defined(_WIN32)
+int ff_gpu_init(const char* exe_dir);
+void ff_gpu_shutdown(void);
 #else
-static inline int ff_metal_init(const char* exe_dir) { (void)exe_dir; return -1; }
-static inline void ff_metal_shutdown(void) {}
+static inline int ff_gpu_init(const char* exe_dir) { (void)exe_dir; return -1; }
+static inline void ff_gpu_shutdown(void) {}
 #endif
 
 // External symbols from native_cli/ff_kernel.c

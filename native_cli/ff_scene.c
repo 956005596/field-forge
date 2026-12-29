@@ -93,8 +93,7 @@ static int configure(Options* o, const JVal* camera, int argc, char** argv) {
         if (!strcmp(k,"--pixel")) { o->style=1; continue; }
         if (!strcmp(k,"--mem-cache")) { o->mem_cache=1; continue; }
         if (!strcmp(k,"--no-mem-cache")) { o->mem_cache=0; continue; }
-        if (!strcmp(k,"--gpu")) { ff_set_gpu_enabled(1); continue; }
-        if (!strcmp(k,"--no-gpu") || !strcmp(k,"--cpu")) { ff_set_gpu_enabled(0); continue; }
+        if (!strcmp(k,"--gpu") || !strcmp(k,"--no-gpu") || !strcmp(k,"--cpu")) continue;
         if (++i==argc) return 0;
         const char* v=argv[i];
         if (!strcmp(k,"--out")) o->out=v;
@@ -603,7 +602,7 @@ static int run_inspect_sheet(const JVal* bp, const JVal* camera, const Options* 
     printf("{\"ok\":true,\"png\":"); quoted(o->out);
     printf(",\"sheet_size\":[%d,%d],\"cell_size\":%d,\"rows\":%d,\"anim\":", sw, sh, cell, rows); quoted(anim_name);
     printf(",\"render_ms\":%.1f,\"gpu_used\":%s,\"nodes\":%d,\"parts_count\":%d,\"bounds\":",
-           elapsed_ms, gpu_used ? "true" : "false", idle_ops.expanded, idle_ops.n_parts);
+           elapsed_ms, ff_gpu_used() ? "true" : "false", idle_ops.expanded, idle_ops.n_parts);
     print_bounds(&idle_ops.bounds);
     printf(",\"silhouette_fill_pct\":%.2f,\"touches_edge_any\":%s,\"emissive_clip_pct\":%.2f,\"body_dark_readability\":%.3f",
            avg_fill, touches_any ? "true" : "false", max_em_clip, dark_read);
@@ -694,7 +693,14 @@ static int process(int argc, char** argv, const JVal* bp) {
         printf("\"png\":"); quoted(o.out);
         printf(",\"content_xywh\":[%d,%d,%d,%d],\"touches_edge\":%s,",rect[0],rect[1],rect[2]-rect[0],rect[3]-rect[1],
             !rect[0]||!rect[1]||rect[2]==o.w||rect[3]==o.h ? "true" : "false");
-        if (ff_gpu_is_active()) printf("\"gpu\":true,");
+        if (ff_gpu_used()) {
+            printf("\"gpu\":true,");
+#ifdef _WIN32
+            printf("\"gpu_backend\":\"opencl\",\"gpu_device\":");
+            quoted(ff_opencl_device());
+            printf(",");
+#endif
+        }
         if (o.mem_cache) printf("\"mem_cache\":true,");
         if (o.channels) {
             static const struct { uint32_t bit; const char* key; } chs[] = {

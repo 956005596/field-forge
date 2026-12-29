@@ -18,7 +18,7 @@ Field Forge is a local game asset toolkit. Its native CLI renders JSON blueprint
 
 ### Windows x64
 
-[下载 Windows 版](https://github.com/956005596/field-forge/releases/latest/download/field-forge-windows-x64.zip) 后完整解压，在解压目录打开 PowerShell。FF 使用 CPU 渲染，默认最多两个工作线程。运行示例脚本需要 Node.js 24。
+[下载 Windows 版](https://github.com/956005596/field-forge/releases/latest/download/field-forge-windows-x64.zip) 后完整解压，在解压目录打开 PowerShell。FF 默认使用 CPU 渲染，最多两个工作线程。运行示例脚本需要 Node.js 24。
 
 ```powershell
 .\ff.exe describe
@@ -31,10 +31,18 @@ node blueprints/ivory-blade/attack.mjs --combo
 
 打开 [三连击预览](http://127.0.0.1:8080/combo.html)，按 Ctrl+C 停止服务。可用 `$env:FF_THREADS = "1"` 限制到单线程。
 
+Windows 显卡加速使用 OpenCL 1.2。安装支持 OpenCL 的显卡驱动后，在 `render`、`inspect`、`build` 或 `build-mobs` 命令中加 `--gpu`，或设置 `$env:FF_GPU = "1"`。首次运行需要编译着色器，批量生成图集时可复用同一进程内的着色器和缓冲区。没有可用设备或执行失败时会提示并回退到 CPU。用 `--no-gpu` 强制使用 CPU。
+
+```powershell
+.\ff.exe render blueprints/abyss_golem.ff.json --size 512x512 --out out/石像.png --gpu
+```
+
+查看输出中的 `"gpu":true` 和 `gpu_device` 确认实际使用的设备。像素绘制、`creature` 和 `build-fx` 走 CPU。
+
 在 MSYS2 UCRT64 终端中进入源码目录即可编译。每次推送到 main 时，[Windows 构建](https://github.com/956005596/field-forge/actions/workflows/windows.yml) 会验证独立运行、中文路径、导出和预览服务。
 
 ```sh
-pacman -S --needed make mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-zlib
+pacman -S --needed make python mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-zlib mingw-w64-ucrt-x86_64-opencl-headers
 make -j2
 ```
 

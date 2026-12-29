@@ -155,7 +155,9 @@ The second command builds four original 80×72 actors in `previews/pixel-party/`
 ./ff serve <dir> [port]
 ```
 
-### GPU Acceleration (Apple Silicon Metal) & CPU Budget
+### GPU Acceleration & CPU Budget
+
+On Windows x64, request OpenCL 1.2 with `--gpu` or `FF_GPU=1` for SDF rendering. Keep `native_cli/ff_shader.cl` next to the bundled API and template. Verify `gpu: true` and `gpu_device` in the render report. A missing GPU driver, failed shader compilation or failed dispatch triggers CPU fallback. The default Windows path uses the CPU.
 
 On Apple Silicon macOS, FF automatically runs SDF raymarching, BVH queries, normals, AO, soft shadows, procedural materials, and multi-channel buffers on the native **Metal GPU** via shared unified memory (`native_cli/ff_shader.metallib`), with performance depending on the scene and device. Pass `--no-gpu` / `FF_GPU=0` to force CPU execution (and keep `FF_ACCEL=0|1` byte-exact differential checks on CPU).
 

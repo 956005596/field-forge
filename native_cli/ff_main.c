@@ -2032,9 +2032,14 @@ int main(int argc, char** argv) {
     if (!strcmp(argv[1],"creature")) return ff_creature_command(argc,argv);
     if (!strcmp(argv[1],"sprite")) return ff_scene_command(argc,argv);
     if (!strcmp(argv[1],"inspect") || !strcmp(argv[1],"render")) {
-        ff_metal_init(g_exe_dir);
+        for (int i = 3; i < argc; ++i) {
+            if (!strcmp(argv[i], "--gpu")) ff_set_gpu_enabled(1);
+            else if (!strcmp(argv[i], "--no-gpu") || !strcmp(argv[i], "--cpu")) ff_set_gpu_enabled(0);
+        }
+        if (ff_gpu_requested() && ff_gpu_init(g_exe_dir) != 0)
+            fprintf(stderr, "FF: GPU unavailable, using CPU.\n");
         int rc = ff_scene_command(argc,argv);
-        ff_metal_shutdown();
+        ff_gpu_shutdown();
         return rc;
     }
     if (strcmp(argv[1], "build-mobs") == 0) {
@@ -2050,9 +2055,10 @@ int main(int argc, char** argv) {
             else if (strcmp(argv[i], "--no-gpu") == 0 || strcmp(argv[i], "--cpu") == 0) ff_set_gpu_enabled(0);
             else if (strcmp(argv[i], "--gpu") == 0) ff_set_gpu_enabled(1);
         }
-        ff_metal_init(g_exe_dir);
+        if (ff_gpu_requested() && ff_gpu_init(g_exe_dir) != 0)
+            fprintf(stderr, "FF: GPU unavailable, using CPU.\n");
         int rc = cmd_build_mobs(bp_dir, out_dir, include_combat);
-        ff_metal_shutdown();
+        ff_gpu_shutdown();
         return rc;
     }
     if (strcmp(argv[1], "build") == 0) {
@@ -2122,9 +2128,10 @@ int main(int argc, char** argv) {
             else if (strcmp(argv[i], "--ppu") == 0 && i + 1 < argc) target_ppu = (float)atof(argv[++i]);
             else if (strcmp(argv[i], "--no-combat") == 0) include_combat = 0;
         }
-        ff_metal_init(g_exe_dir);
+        if (ff_gpu_requested() && ff_gpu_init(g_exe_dir) != 0)
+            fprintf(stderr, "FF: GPU unavailable, using CPU.\n");
         int rc = cmd_build_single(bp_path, out_dir, palette_path, n_dirs, include_combat, pixel_size_cli, hd_size_cli, channels, use_mem_cache, only_part_id, enable_trim, target_ppu, hd_style_cli, &vopt);
-        ff_metal_shutdown();
+        ff_gpu_shutdown();
         return rc;
     }
     if (strcmp(argv[1], "build-tiles") == 0) {

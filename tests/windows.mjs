@@ -45,6 +45,17 @@ test('portable CLI with Unicode paths, stdin and local preview', async t => {
   const image = join(output, '石 像.png');
   run(['render', input, '--out', image, '--size', '96x96', '--no-gpu']);
   assert.equal(decodeAtlas(image).w, 96);
+  if (process.platform === 'win32') {
+    const gpu = JSON.parse(run(['render', input, '--out', join(output, 'gpu.png'), '--size', '96x96', '--gpu']));
+    if (gpu.gpu) {
+      assert.equal(gpu.gpu_backend, 'opencl');
+      assert.ok(gpu.gpu_device);
+      console.log('OpenCL GPU', gpu.gpu_device);
+    } else {
+      console.log('CPU fallback');
+      assert.deepEqual(readFileSync(join(output, 'gpu.png')), readFileSync(image));
+    }
+  }
   run(['build-fx', 'slash', '--style', 'pixel', '--out', join(output, '特效', '斩击')]);
   run(['build', join(root, 'blueprints/mobs/ember_imp.ff.json'), '--out', join(output, '角色', '小鬼'),
     '--no-combat', '--no-gpu', '--dirs', '1', '--pixel-size', '48']);

@@ -30,3 +30,5 @@ __pycache__/
 !/previews/woodland-archer/idle.png
 !/previews/woodland-archer/idle.json
 !/previews/golem-rounded/final.png
+
+/native_cli/ff_shader.cl

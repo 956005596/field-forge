@@ -21,7 +21,7 @@ jobs:
       - uses: msys2/setup-msys2@v2
         with:
           msystem: UCRT64
-          install: make mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-zlib
+          install: make python mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-zlib mingw-w64-ucrt-x86_64-opencl-headers
       - name: Compile native executable
         shell: msys2 {0}
         run: |
@@ -39,6 +39,7 @@ jobs:
           git archive --format=zip --output=source.zip HEAD README.md SKILL.md blueprints tools tests/support previews native_cli/scene_api.json native_cli/showcase_template.html
           Expand-Archive source.zip -DestinationPath dist_windows
           Copy-Item ff.exe dist_windows
+          Copy-Item native_cli/ff_shader.cl dist_windows/native_cli
           node tests/windows.mjs dist_windows
       - uses: actions/upload-artifact@v6
         with:

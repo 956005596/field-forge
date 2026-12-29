@@ -7,60 +7,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-typedef struct {
-    float eye[4];
-    float right[4];
-    float up[4];
-    float fwd[4];
-    float bmin[4];
-    float bmax[4];
-    float ortho_w;
-    float ortho_h;
-    float contrast_gain;
-    float rim_gain;
-    float hit_flash;
-    float dissolve;
-    int32_t W;
-    int32_t H;
-    int32_t style;
-    int32_t n_ops;
-    int32_t has_tree;
-    int32_t n_custom_mats;
-    int32_t want_normal;
-    int32_t want_albedo;
-} FFMetalUniforms;
-
-typedef struct {
-    float eye[4];
-    float right[4];
-    float up[4];
-    float fwd[4];
-    float bmin[4];
-    float bmax[4];
-    float vmin[4];
-    float vmax[4];
-    float inner_col[4];
-    float mid_col[4];
-    float outer_col[4];
-    float ortho_w;
-    float ortho_h;
-    float thickness;
-    float rise;
-    float scale;
-    float intensity;
-    float front_opacity;
-    float phase;
-    int32_t W;
-    int32_t H;
-    int32_t n_ops;
-    int32_t has_tree;
-} FFMetalVolUniforms;
-
-_Static_assert(sizeof(FFOp) == 64, "FFOp size mismatch with Metal FFOpGPU");
-_Static_assert(sizeof(FFDistanceNode) == 44, "FFDistanceNode size mismatch with Metal FFTreeNodeGPU");
-_Static_assert(sizeof(FFCustomMat) == 72, "FFCustomMat size mismatch with Metal FFCustomMatGPU");
-_Static_assert(sizeof(FFMetalUniforms) == 152, "FFMetalUniforms size mismatch with Metal FFUniforms");
-_Static_assert(sizeof(FFMetalVolUniforms) == 224, "FFMetalVolUniforms size mismatch with Metal FFVolAuraUniforms");
+#include "ff_gpu_data.h"
 
 static id<MTLDevice> g_dev = nil;
 static id<MTLCommandQueue> g_queue = nil;
@@ -138,29 +85,7 @@ static int ff_metal_render_cb(const FFGpuRenderDesc* desc) {
         id<MTLBuffer> albBuf  = ensure_shared_buf(&g_alb_buf,  &g_alb_cap,  desc->albedo_hi ? (n_px * 4)  : 256);
         if (!normBuf || !albBuf) return -1;
 
-        FFMetalUniforms u;
-        memset(&u, 0, sizeof(u));
-        u.eye[0] = desc->cam_params[0];   u.eye[1] = desc->cam_params[1];   u.eye[2] = desc->cam_params[2];
-        u.right[0] = desc->cam_params[3]; u.right[1] = desc->cam_params[4]; u.right[2] = desc->cam_params[5];
-        u.up[0] = desc->cam_params[6];    u.up[1] = desc->cam_params[7];    u.up[2] = desc->cam_params[8];
-        u.fwd[0] = desc->cam_params[9];   u.fwd[1] = desc->cam_params[10];  u.fwd[2] = desc->cam_params[11];
-        u.ortho_w = desc->cam_params[12];
-        u.ortho_h = desc->cam_params[13];
-        u.bmin[0] = desc->bmin[0]; u.bmin[1] = desc->bmin[1]; u.bmin[2] = desc->bmin[2];
-        u.bmax[0] = desc->bmax[0]; u.bmax[1] = desc->bmax[1]; u.bmax[2] = desc->bmax[2];
-        u.contrast_gain = desc->contrast_gain;
-        u.rim_gain = desc->rim_gain;
-        u.hit_flash = desc->hit_flash;
-        u.dissolve = desc->dissolve;
-        u.W = desc->W;
-        u.H = desc->H;
-        u.style = desc->style;
-        u.n_ops = desc->n_ops;
-        u.has_tree = has_tree;
-        u.n_custom_mats = desc->n_custom_mats;
-        u.want_normal = desc->normal_hi ? 1 : 0;
-        u.want_albedo = desc->albedo_hi ? 1 : 0;
-
+        FFUniforms u = ff_uniforms(desc);
         id<MTLCommandBuffer> cmd = [g_queue commandBuffer];
         if (!cmd) return -1;
         id<MTLComputeCommandEncoder> enc = [cmd computeCommandEncoder];
@@ -188,38 +113,7 @@ static int ff_metal_render_cb(const FFGpuRenderDesc* desc) {
             if (!g_vol_pso) return -1;
             id<MTLComputeCommandEncoder> venc = [cmd computeCommandEncoder];
             if (!venc) return -1;
-            FFMetalVolUniforms vu;
-            memset(&vu, 0, sizeof(vu));
-            memcpy(vu.eye,   u.eye,   sizeof(vu.eye));
-            memcpy(vu.right, u.right, sizeof(vu.right));
-            memcpy(vu.up,    u.up,    sizeof(vu.up));
-            memcpy(vu.fwd,   u.fwd,   sizeof(vu.fwd));
-            memcpy(vu.bmin,  u.bmin,  sizeof(vu.bmin));
-            memcpy(vu.bmax,  u.bmax,  sizeof(vu.bmax));
-            float pad_xz = desc->vol_aura.thickness + 0.22f;
-            float pad_up = desc->vol_aura.rise + desc->vol_aura.thickness + 0.16f;
-            vu.vmin[0] = desc->bmin[0] - pad_xz;
-            vu.vmin[1] = desc->bmin[1] - 0.01f;
-            vu.vmin[2] = desc->bmin[2] - pad_xz;
-            vu.vmax[0] = desc->bmax[0] + pad_xz;
-            vu.vmax[1] = desc->bmax[1] + pad_up;
-            vu.vmax[2] = desc->bmax[2] + pad_xz;
-            vu.inner_col[0] = desc->vol_aura.inner[0]; vu.inner_col[1] = desc->vol_aura.inner[1]; vu.inner_col[2] = desc->vol_aura.inner[2];
-            vu.mid_col[0]   = desc->vol_aura.mid[0];   vu.mid_col[1]   = desc->vol_aura.mid[1];   vu.mid_col[2]   = desc->vol_aura.mid[2];
-            vu.outer_col[0] = desc->vol_aura.outer[0]; vu.outer_col[1] = desc->vol_aura.outer[1]; vu.outer_col[2] = desc->vol_aura.outer[2];
-            vu.ortho_w = u.ortho_w;
-            vu.ortho_h = u.ortho_h;
-            vu.thickness = desc->vol_aura.thickness;
-            vu.rise = desc->vol_aura.rise;
-            vu.scale = desc->vol_aura.scale;
-            vu.intensity = desc->vol_aura.intensity;
-            vu.front_opacity = desc->vol_aura.front_opacity;
-            vu.phase = desc->vol_aura.phase;
-            vu.W = desc->W;
-            vu.H = desc->H;
-            vu.n_ops = desc->n_ops;
-            vu.has_tree = has_tree;
-
+            FFVolUniforms vu = ff_vol_uniforms(desc, u);
             [venc setComputePipelineState:g_vol_pso];
             [venc setBytes:&vu length:sizeof(vu) atIndex:0];
             [venc setBuffer:opsBuf      offset:0 atIndex:1];
@@ -236,41 +130,16 @@ static int ff_metal_render_cb(const FFGpuRenderDesc* desc) {
         [cmd waitUntilCompleted];
         if ([cmd status] != MTLCommandBufferStatusCompleted) return -1;
 
-        const uint8_t* g_rgba = (const uint8_t*)[g_rgba_buf contents];
-        const float*   g_em   = (const float*)[g_em_buf contents];
+        ff_unpack_pixels(desc, [g_rgba_buf contents], [g_em_buf contents], [normBuf contents]);
         memcpy(desc->depth_hi, [g_depth_buf contents], n_px * sizeof(float));
-        memcpy(desc->mat_hi,   [g_mat_buf contents],   n_px * sizeof(int32_t));
-        memcpy(desc->hit_hi,   [g_hit_buf contents],   n_px);
-
-        uint8_t* dst_rgb = desc->raw_rgb;
-        uint8_t* dst_a   = desc->raw_a;
-        float*   dst_em  = desc->em_hi;
-        for (size_t i = 0; i < n_px; ++i) {
-            dst_rgb[i * 3 + 0] = g_rgba[i * 4 + 0];
-            dst_rgb[i * 3 + 1] = g_rgba[i * 4 + 1];
-            dst_rgb[i * 3 + 2] = g_rgba[i * 4 + 2];
-            dst_a[i]           = g_rgba[i * 4 + 3];
-            dst_em[i * 3 + 0]  = g_em[i * 4 + 0];
-            dst_em[i * 3 + 1]  = g_em[i * 4 + 1];
-            dst_em[i * 3 + 2]  = g_em[i * 4 + 2];
-        }
-        if (desc->normal_hi) {
-            const float* g_norm = (const float*)[normBuf contents];
-            float* dst_n = desc->normal_hi;
-            for (size_t i = 0; i < n_px; ++i) {
-                dst_n[i * 3 + 0] = g_norm[i * 4 + 0];
-                dst_n[i * 3 + 1] = g_norm[i * 4 + 1];
-                dst_n[i * 3 + 2] = g_norm[i * 4 + 2];
-            }
-        }
-        if (desc->albedo_hi) {
-            memcpy(desc->albedo_hi, [albBuf contents], n_px * 4);
-        }
+        memcpy(desc->mat_hi, [g_mat_buf contents], n_px * sizeof(int32_t));
+        memcpy(desc->hit_hi, [g_hit_buf contents], n_px);
+        if (desc->albedo_hi) memcpy(desc->albedo_hi, [albBuf contents], n_px * 4);
         return 0;
     }
 }
 
-int ff_metal_init(const char* exe_dir) {
+int ff_gpu_init(const char* exe_dir) {
     if (g_pso) return 0;
     @autoreleasepool {
         g_dev = MTLCreateSystemDefaultDevice();
@@ -351,7 +220,7 @@ int ff_metal_init(const char* exe_dir) {
     }
 }
 
-void ff_metal_shutdown(void) {
+void ff_gpu_shutdown(void) {
     ff_register_gpu_renderer(NULL);
     @autoreleasepool {
         [g_ops_buf release];  g_ops_buf = nil;  g_ops_cap = 0;

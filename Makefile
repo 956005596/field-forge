@@ -36,6 +36,11 @@ METALLIB = native_cli/ff_shader.metallib
 endif
 endif
 
+ifeq ($(OS),Windows_NT)
+CXX_SRCS += native_cli/ff_opencl.cpp
+OPENCL_SHADER = native_cli/ff_shader.cl
+endif
+
 C_OBJS = $(patsubst native_cli/%.c,$(BUILD_DIR)/%.o,$(C_SRCS))
 CXX_OBJS = $(patsubst native_cli/%.cpp,$(BUILD_DIR)/%.o,$(CXX_SRCS))
 OBJC_OBJS = $(patsubst native_cli/%.m,$(BUILD_DIR)/%.o,$(OBJC_SRCS))
@@ -52,7 +57,10 @@ CXXFLAGS += $(WIN_FLAGS)
 LDFLAGS = -static -municode -Wl,--stack,16777216 -lz -lws2_32 -pthread
 endif
 
-all: $(TARGET)
+all: $(TARGET) $(OPENCL_SHADER)
+
+native_cli/ff_shader.cl: native_cli/ff_shader.metal tools/opencl_shader.py
+	python tools/opencl_shader.py
 
 $(BUILD_DIR):
 	mkdir -p $(BUILD_DIR)
@@ -75,4 +83,4 @@ $(TARGET): $(OBJS) $(METALLIB)
 	$(CXX) $(CXXFLAGS) $(OBJS) -o $(TARGET) $(LDFLAGS)
 
 clean:
-	rm -rf $(BUILD_DIR) $(TARGET) $(METALLIB) native_cli/ff_shader.air
+	rm -rf $(BUILD_DIR) $(TARGET) $(METALLIB) $(OPENCL_SHADER) native_cli/ff_shader.air

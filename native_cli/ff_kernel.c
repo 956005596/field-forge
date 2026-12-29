@@ -4,6 +4,7 @@
 #include <math.h>
 #include <pthread.h>
 #include <stdint.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -790,7 +791,15 @@ static int32_t g_num_custom_pal = 0;
 static float g_hit_flash = 0.0f;
 static float g_dissolve = 0.0f;
 static FFGpuRenderFn g_gpu_fn = NULL;
+#ifdef _WIN32
+// Avoid driver startup and shader compilation for ordinary CLI calls.
+static int g_gpu_enabled = -1;
+#else
 static int g_gpu_enabled = 1;
+#endif
+static int g_gpu_used = 0;
+
+int ff_gpu_used(void) { return g_gpu_used; }
 
 void ff_register_gpu_renderer(FFGpuRenderFn fn) {
     g_gpu_fn = fn;
@@ -800,15 +809,18 @@ void ff_set_gpu_enabled(int enabled) {
     g_gpu_enabled = enabled ? 1 : 0;
 }
 
-int ff_gpu_is_active(void) {
-    if (!g_gpu_fn || !g_gpu_enabled) return 0;
+int ff_gpu_requested(void) {
+    if (!g_gpu_enabled) return 0;
     const char* g = getenv("FF_GPU");
     if (g && strcmp(g, "0") == 0) return 0;
     if (g && strcmp(g, "1") == 0) return 1;
+    if (g_gpu_enabled < 0) return 0;
     const char* ac = getenv("FF_ACCEL");
     if (ac && ac[0]) return 0;
     return 1;
 }
+
+int ff_gpu_is_active(void) { return g_gpu_fn && ff_gpu_requested(); }
 
 static FFVolumetricAura g_vol_aura;
 
@@ -2979,7 +2991,13 @@ static void render_scene_impl(
         gdesc.em_hi = em_hi;
         gdesc.normal_hi = normal_hi;
         gdesc.albedo_hi = albedo_hi;
-        if (g_gpu_fn(&gdesc) == 0) gpu_done = 1;
+        if (g_gpu_fn(&gdesc) == 0) {
+            gpu_done = 1;
+            g_gpu_used = 1;
+        } else {
+            g_gpu_fn = NULL;
+            fprintf(stderr, "FF: GPU dispatch failed, switching to CPU.\n");
+        }
     }
 
     int use_adaptive = (!gpu_done && style == 0 && ssaa == 2 && cache && cache->adaptive_ssaa);
