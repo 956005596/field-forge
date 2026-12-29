@@ -27,7 +27,7 @@ export function bake(id,{thumbnails=false}={}){
       if(impact!=null&&!indices.includes(impact))throw Error('Missing impact pose for '+id);
       if(thumbnails)small[action]={fps,span,frames:[]};
       assets[action]={fps,span,poses:indices.map(index=>{
-        const r=JSON.parse(execFileSync(join(root,'ff'),['creature',recipe,'--anim',action,'--frame',String(index),'--size','480',
+        const r=JSON.parse(execFileSync(join(root,process.platform === 'win32' ? 'ff.exe' : 'ff'),['creature',recipe,'--anim',action,'--frame',String(index),'--size','480',
           '--out',join(temp,'color.png'),'--surface',join(temp,'surface.png'),'--wear',join(temp,'wear.png')]));
         if(r.touches_edge||r.wear_format!=='fracture_erosion_order_v1'||r.surface_format!=='normal_xy_finish_v1')
           throw Error('Bad creature export at '+id+' '+action+index);

@@ -14,7 +14,7 @@ const colors={
 };
 const palette=Object.fromEntries(Object.entries(colors).map(([key,c])=>[key,'#'+c]));
 function png(name,rows){
- const r=spawnSync(root+'ff',['sprite','-','--out',out+name+'.png'],{input:JSON.stringify({palette,rows}),encoding:'utf8',maxBuffer:8<<20});
+ const r=spawnSync(root+(process.platform === 'win32' ? 'ff.exe' : 'ff'),['sprite','-','--out',out+name+'.png'],{input:JSON.stringify({palette,rows}),encoding:'utf8',maxBuffer:8<<20});
  if(r.status!==0)throw Error(r.stdout+r.stderr);
 }
 function grid(w,h){
@@ -305,7 +305,7 @@ writeFileSync(out+'idle.json',JSON.stringify({image:'idle.png',size:[W,H],anchor
 const scratch=mkdtempSync(tmpdir()+'/archer-');
 const paths=frames.map((f,i)=>{
  const file=scratch+'/'+i+'.png';
- const r=spawnSync(root+'ff',['sprite','-','--out',file],{input:JSON.stringify({palette,rows:zoom(scene(f),6)})});
+ const r=spawnSync(root+(process.platform === 'win32' ? 'ff.exe' : 'ff'),['sprite','-','--out',file],{input:JSON.stringify({palette,rows:zoom(scene(f),6)})});
  if(r.status!==0)throw Error(r.stderr);
  return file;
 });

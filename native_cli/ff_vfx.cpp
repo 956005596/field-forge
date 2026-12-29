@@ -1,3 +1,4 @@
+#include "ff_platform.h"
 #include "ff_vfx.hpp"
 
 extern "C" {
@@ -194,7 +195,7 @@ struct GrayMask {
         if (!path || !*path) return false;
         size_t len = std::strlen(path);
         if (len >= 4 && std::strcmp(path + len - 4, ".pgm") == 0) {
-            FILE* f = std::fopen(path, "rb");
+            FILE* f = ff_open(path, "rb");
             if (!f) return false;
             char magic[8] = {};
             if (std::fscanf(f, "%7s", magic) != 1 || std::strcmp(magic, "P5") != 0) {
@@ -1115,25 +1116,8 @@ void render_one_frame(const VfxBlueprint& bp, int fi, uint8_t* out_cell) {
     }
 }
 
-bool mkdir_p_cpp(const std::string& path) {
-    if (path.empty()) return false;
-    std::string tmp = path;
-    for (size_t i = 1; i <= tmp.size(); ++i) {
-        if (i == tmp.size() || tmp[i] == '/') {
-            std::string sub = tmp.substr(0, i);
-            if (mkdir(sub.c_str(), 0755) != 0) {
-                struct stat st{};
-                if (errno != EEXIST || stat(sub.c_str(), &st) != 0 || !S_ISDIR(st.st_mode)) {
-                    return false;
-                }
-            }
-        }
-    }
-    return true;
-}
-
 void write_vfx_preview_html(const std::string& path, const VfxBlueprint& bp, const std::string& img_file) {
-    FILE* f = std::fopen(path.c_str(), "wb");
+    FILE* f = ff_open(path.c_str(), "wb");
     if (!f) return;
     const char* style_name = (bp.style == FF_VFX_STYLE_PIXEL) ? "pixel"
                            : (bp.style == FF_VFX_STYLE_CEL ? "cel"
@@ -1293,7 +1277,7 @@ int execute_vfx_build(VfxBlueprint& bp, const FFVfxOptions* opt) {
     }
 
     std::string out_dir = (opt && opt->out_dir && opt->out_dir[0]) ? opt->out_dir : "dist_fx";
-    if (!mkdir_p_cpp(out_dir)) {
+    if (ff_mkdirs(out_dir.c_str()) != 0) {
         std::fprintf(stderr, "ERROR: cannot create output directory %s\n", out_dir.c_str());
         return 1;
     }
@@ -1362,7 +1346,7 @@ int execute_vfx_build(VfxBlueprint& bp, const FFVfxOptions* opt) {
 
     // Write <id>_fx.json
     std::string json_path = out_dir + "/" + bp.id + "_fx.json";
-    if (FILE* jf = std::fopen(json_path.c_str(), "wb")) {
+    if (FILE* jf = ff_open(json_path.c_str(), "wb")) {
         std::fprintf(jf,
             "{\n"
             "  \"id\": \"%s\",\n"
@@ -1396,7 +1380,7 @@ int execute_vfx_build(VfxBlueprint& bp, const FFVfxOptions* opt) {
 
     // Write <id>_manifest.lua
     std::string lua_path = out_dir + "/" + bp.id + "_manifest.lua";
-    if (FILE* lf = std::fopen(lua_path.c_str(), "wb")) {
+    if (FILE* lf = ff_open(lua_path.c_str(), "wb")) {
         std::fprintf(lf,
             "-- Auto-compiled by Field-Forge C++17 VFX Core\n"
             "return {\n"

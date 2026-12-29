@@ -16,6 +16,30 @@ Field Forge is a local game asset toolkit. Its native CLI renders JSON blueprint
 
 ## 快速开始 / Quick start
 
+### Windows x64
+
+[下载 Windows 版](https://github.com/956005596/field-forge/releases/latest/download/field-forge-windows-x64.zip) 后完整解压，在解压目录打开 PowerShell。FF 使用 CPU 渲染，默认最多两个工作线程。运行示例脚本需要 Node.js 24。
+
+```powershell
+.\ff.exe describe
+New-Item -ItemType Directory -Force out
+.\ff.exe render blueprints/abyss_golem.ff.json --size 512x512 --out out/石像.png
+.\ff.exe build-fx slash --style pixel --out out/特效
+node blueprints/ivory-blade/attack.mjs --combo
+.\ff.exe serve previews/ivory-blade 8080
+```
+
+打开 [三连击预览](http://127.0.0.1:8080/combo.html)，按 Ctrl+C 停止服务。可用 `$env:FF_THREADS = "1"` 限制到单线程。
+
+在 MSYS2 UCRT64 终端中进入源码目录即可编译。每次推送到 main 时，[Windows 构建](https://github.com/956005596/field-forge/actions/workflows/windows.yml) 会验证独立运行、中文路径、导出和预览服务。
+
+```sh
+pacman -S --needed make mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-zlib
+make -j2
+```
+
+### macOS
+
 在 macOS 上使用 Apple Clang、Make 和 zlib。安装 Xcode Command Line Tools 或 Xcode，额外安装 Node.js 24 和 Python 3 可运行测试和示例脚本。使用 Metal 需要相应的编译工具。以下命令在仓库根目录执行。
 
 ```sh

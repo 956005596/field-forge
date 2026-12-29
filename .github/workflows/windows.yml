@@ -1,0 +1,47 @@
+name: Windows x64
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    env:
+      FF_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          install: make mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-zlib
+      - name: Compile native executable
+        shell: msys2 {0}
+        run: |
+          make -j2
+          objdump -p ff.exe | grep 'DLL Name'
+      - name: Test native CLI outside MSYS2
+        shell: pwsh
+        run: |
+          node --test --test-concurrency=1 tests/windows.mjs tests/authoring.mjs tests/channels_hd.mjs tests/custom_animations.mjs tests/creature.mjs tests/export.mjs tests/humanoid.mjs tests/material.mjs tests/scene.mjs tests/sprite.mjs tests/vfx_contact.mjs
+      - name: Check character animation
+        run: node blueprints/ivory-blade/attack.mjs --combo
+      - name: Package Windows x64
+        shell: pwsh
+        run: |
+          git archive --format=zip --output=source.zip HEAD README.md SKILL.md blueprints tools tests/support previews native_cli/scene_api.json native_cli/showcase_template.html
+          Expand-Archive source.zip -DestinationPath dist_windows
+          Copy-Item ff.exe dist_windows
+          node tests/windows.mjs dist_windows
+      - uses: actions/upload-artifact@v4
+        with:
+          name: field-forge-windows-x64
+          path: dist_windows/
+          if-no-files-found: error

@@ -15,7 +15,7 @@ function workspace(t) {
   const cwd = mkdtempSync(join(tmpdir(), 'ff-scene-test-'));
   t.after(() => rmSync(cwd, {recursive: true, force: true}));
   function run(args, {input, status = 0} = {}) {
-    const r = spawnSync(process.env.FF_BIN || join(root, 'ff'), args, {
+    const r = spawnSync(process.env.FF_BIN || join(root, process.platform === 'win32' ? 'ff.exe' : 'ff'), args, {
       cwd, encoding: 'utf8', input: input && JSON.stringify(input)
     });
     assert.equal(r.status, status, r.error?.message || r.stdout || r.stderr);

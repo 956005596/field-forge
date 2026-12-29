@@ -138,7 +138,7 @@ def main():
     parser.add_argument('blueprint',help='blueprint path or - for stdin')
     parser.add_argument('--out',required=True,type=Path)
     parser.add_argument('--cache-dir',required=True,type=Path)
-    parser.add_argument('--ff',type=Path,default=Path(__file__).resolve().parents[1]/'ff')
+    parser.add_argument('--ff',type=Path,default=Path(__file__).resolve().parents[1]/('ff.exe' if os.name == 'nt' else 'ff'))
     raw = sys.argv[1:]
     split = raw.index('--') if '--' in raw else len(raw)
     args = parser.parse_args(raw[:split])

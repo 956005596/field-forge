@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { inflateSync } from 'node:zlib';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const ff = process.env.FF_BIN || join(root, 'ff');
+const ff = process.env.FF_BIN || join(root, process.platform === 'win32' ? 'ff.exe' : 'ff');
 
 function workspace(t) {
   const cwd = mkdtempSync(join(tmpdir(), 'ff-gpu-test-'));

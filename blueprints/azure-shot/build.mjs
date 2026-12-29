@@ -48,7 +48,7 @@ function surface(){
  return {dot,line,oval,rect,stroke,p,rows:()=>p.map(a=>a.join(''))}
 }
 function save(name,rows){
- const r=spawnSync(root+'ff',['sprite','-','--out',dir+name+'.png'],{input:JSON.stringify({palette,rows}),encoding:'utf8',maxBuffer:16<<20});
+ const r=spawnSync(root+(process.platform === 'win32' ? 'ff.exe' : 'ff'),['sprite','-','--out',dir+name+'.png'],{input:JSON.stringify({palette,rows}),encoding:'utf8',maxBuffer:16<<20});
  if(r.status!==0)throw Error(r.stderr+r.stdout);
 }
 function stage(){

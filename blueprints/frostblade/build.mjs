@@ -6,7 +6,7 @@ import {palette,W,H,ground,canvas} from './ink.mjs';
 const root=fileURLToPath(new URL('../../',import.meta.url)),out=root+'previews/frostblade/';
 mkdirSync(out,{recursive:true});
 function png(path,rows){
- const r=spawnSync(root+'ff',['sprite','-','--out',out+path+'.png'],{input:JSON.stringify({palette,rows}),encoding:'utf8',maxBuffer:8<<20});
+ const r=spawnSync(root+(process.platform === 'win32' ? 'ff.exe' : 'ff'),['sprite','-','--out',out+path+'.png'],{input:JSON.stringify({palette,rows}),encoding:'utf8',maxBuffer:8<<20});
  if(r.status)throw Error(r.stdout+r.stderr);
 }
 const rest={x:96,y:101,lean:7,grip:[10,44],angle:26,off:[17,39],front:124,back:73,wind:1,wave:0};

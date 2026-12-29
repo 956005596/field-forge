@@ -2,7 +2,11 @@
 #define FF_PARALLEL_H
 
 #include <stdlib.h>
+#ifdef _WIN32
+#include <windows.h>
+#else
 #include <unistd.h>
+#endif
 #ifdef __APPLE__
 #include <pthread/qos.h>
 #endif
@@ -17,7 +21,11 @@ static inline int ff_thread_budget(int requested) {
         long n = strtol(env,&end,10);
         if (*end == '\0' && n >= 1 && n <= 10) limit = n;
     }
+#ifdef _WIN32
+    long hardware = (long)GetActiveProcessorCount(ALL_PROCESSOR_GROUPS);
+#else
     long hardware = sysconf(_SC_NPROCESSORS_ONLN);
+#endif
     if (hardware > 0 && hardware < limit) limit = hardware;
     if (requested < 1) return 1;
     return requested < limit ? requested : (int)limit;

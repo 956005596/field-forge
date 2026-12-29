@@ -16,14 +16,14 @@ const blueprint=JSON.parse(readFileSync(join(root,'blueprints/creatures/silver_m
 function isolated(t){
   const cwd=mkdtempSync(join(tmpdir(),'ff-creature-'));
   t.after(()=>rmSync(cwd,{recursive:true,force:true}));
-  const bin=join(cwd,'ff');
-  copyFileSync(join(root,'ff'),bin);
+  const bin=join(cwd,process.platform === 'win32' ? 'ff.exe' : 'ff');
+  copyFileSync(join(root,process.platform === 'win32' ? 'ff.exe' : 'ff'),bin);
   return (args=[],bp=blueprint,threads=2,invalid=false)=>{
     writeFileSync(join(cwd,'input.json'),JSON.stringify(bp));
     const out=join(cwd,'test.png');
     rmSync(out,{force:true});
     const r=spawnSync(bin,['creature','input.json','--out',out,...args],
-      {cwd,env:{FF_THREADS:String(threads)},encoding:'utf8'});
+      {cwd,env:{...process.env,FF_THREADS:String(threads)},encoding:'utf8'});
     if(invalid){assert.equal(r.status,1);return;}
     assert.equal(r.status,0,r.stderr);
     const report=JSON.parse(r.stdout);

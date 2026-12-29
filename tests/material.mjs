@@ -15,7 +15,7 @@ test('specular gain is opt-in and changes shading, not geometry, in both render 
     const mat={base:'#62564A',metallic:0.65,roughness:0.73,rim:'#A09586'};
     if(spec!==undefined) mat.specular_gain=spec;
     const input={name:'test',rig:'static',materials:{mat},parts:[{type:'sphere',r:1,mat:'mat'}]};
-    const r=spawnSync(process.env.FF_BIN || join(root,'ff'),
+    const r=spawnSync(process.env.FF_BIN || join(root,process.platform === 'win32' ? 'ff.exe' : 'ff'),
       ['render','-','--size','128x128','--out',name, ...opts],
       {cwd,input:JSON.stringify(input),encoding:'utf8'});
     assert.equal(r.status,0,r.error?.message || r.stderr || r.stdout);

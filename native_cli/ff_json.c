@@ -1,3 +1,4 @@
+#include "ff_platform.h"
 #include "ff_json.h"
 
 #include <ctype.h>
@@ -235,7 +236,7 @@ JVal* j_parse_str(const char* src, size_t len) {
 }
 
 JVal* j_parse_file(const char* path) {
-    FILE* f = fopen(path, "rb");
+    FILE* f = ff_open(path, "rb");
     if (!f) return NULL;
     fseek(f, 0, SEEK_END);
     long sz = ftell(f);

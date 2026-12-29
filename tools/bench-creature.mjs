@@ -21,7 +21,7 @@ function measure(args){
     for(const [name,{flags,threads}] of order){
       const path=join(cwd,name+'.png');
       const start=performance.now();
-      const out=execFileSync(join(root,'ff'),['creature',join(root,'blueprints/creatures/silver_moon.ff.json'),
+      const out=execFileSync(join(root,process.platform === 'win32' ? 'ff.exe' : 'ff'),['creature',join(root,'blueprints/creatures/silver_moon.ff.json'),
         '--out',path,...args,...flags],{cwd,encoding:'utf8',env:{...process.env,FF_THREADS:String(threads)}});
       const wall=performance.now()-start;
       const {render_ms, png_ms}=JSON.parse(out);

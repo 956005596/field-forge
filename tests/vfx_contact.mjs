@@ -13,7 +13,7 @@ function workspace(t) {
   const cwd = mkdtempSync(join(tmpdir(), 'ff-contact-'));
   t.after(() => rmSync(cwd, {recursive:true, force:true}));
   const run = (args, status = 0) => {
-    const r = spawnSync(join(root,'ff'), args, {cwd, encoding:'utf8', env:{...process.env,FF_THREADS:'1'}});
+    const r = spawnSync(join(root,process.platform === 'win32' ? 'ff.exe' : 'ff'), args, {cwd, encoding:'utf8', env:{...process.env,FF_THREADS:'1'}});
     assert.equal(r.status,status,r.error?.message || r.stderr || r.stdout);
     return r;
   };

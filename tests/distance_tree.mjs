@@ -8,7 +8,7 @@ import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
-const bin=process.env.FF_BIN || join(root,'ff');
+const bin=process.env.FF_BIN || join(root,process.platform === 'win32' ? 'ff.exe' : 'ff');
 function workspace(t){
   const cwd=mkdtempSync(join(tmpdir(),'ff-distance-'));
   t.after(()=>rmSync(cwd,{recursive:true,force:true}));

@@ -660,7 +660,7 @@ function sprite(id,action,frame){
 const actions={idle:7,walk:12,attack:beats[0].fps,hit:13,kneel:10,attack2:beats[1].fps,attack3:beats[2].fps};
 const names=Object.keys(actions);
 function compile(rows,pal,path){
- const r=spawnSync(root+'ff',['sprite','-','--out',out+path],{input:JSON.stringify({rows,palette:pal}),encoding:'utf8'});
+ const r=spawnSync(root+(process.platform === 'win32' ? 'ff.exe' : 'ff'),['sprite','-','--out',out+path],{input:JSON.stringify({rows,palette:pal}),encoding:'utf8'});
  if(r.status!==0)throw Error(r.stderr+r.stdout);
 }
 const roster=[];

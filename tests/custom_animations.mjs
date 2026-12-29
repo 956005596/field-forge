@@ -29,7 +29,7 @@ function workspace(t) {
   const path = f => join(cwd,f);
   const write = (bp = blueprint) => writeFileSync(path('probe.ff.json'),JSON.stringify(bp));
   const run = (verb,args,status = 0) => {
-    const q = spawnSync(join(root,'ff'),[verb,'probe.ff.json','--no-gpu',...args],{cwd,encoding:'utf8'});
+    const q = spawnSync(join(root,process.platform === 'win32' ? 'ff.exe' : 'ff'),[verb,'probe.ff.json','--no-gpu',...args],{cwd,encoding:'utf8'});
     assert.equal(q.status,status,q.error?.message || q.stderr || q.stdout);
     return q;
   };

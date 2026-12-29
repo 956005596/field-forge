@@ -1,3 +1,4 @@
+#include "ff_platform.h"
 #include "ff_solver.h"
 
 #include "ff_compiler.h"
@@ -495,7 +496,7 @@ int ff_export_voxel(const FFOp* ops, int n_ops, const float bmin[3], const float
 
     // Write voxel JSON
     if (json_path) {
-        FILE* f = fopen(json_path, "wb");
+        FILE* f = ff_open(json_path, "wb");
         if (!f) { perror(json_path); free(vox); return -1; }
         fprintf(f, "{\"version\":1,\"format\":\"field-forge-voxel-v1\",\"voxel_size\":%.1f,"
                    "\"grid_size\":[%d,%d,%d],\"palette\":[",

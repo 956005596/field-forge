@@ -12,7 +12,7 @@ function workspace(t) {
   t.after(()=>rmSync(cwd,{recursive:true,force:true}));
   function run(args,bp,status=0) {
     const input=typeof bp==='string'?bp:JSON.stringify(bp);
-    const r=spawnSync(join(root,'ff'),args,{cwd,input,encoding:'utf8'});
+    const r=spawnSync(join(root,process.platform === 'win32' ? 'ff.exe' : 'ff'),args,{cwd,input,encoding:'utf8'});
     assert.equal(r.status,status,r.error?.message || r.stderr || r.stdout);
     if(args[0]==='build') return;
     const report=JSON.parse(r.stdout);

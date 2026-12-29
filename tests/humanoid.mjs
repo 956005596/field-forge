@@ -10,7 +10,7 @@ import {decodeAtlas} from './support/atlas.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const hero=name=>JSON.parse(readFileSync(join(root,'blueprints/wanxiang_heroes/wx_'+name+'.ff.json')));
 function run(bp,args=[],status=0,cmd='inspect'){
-  const result=spawnSync(join(root,'ff'),[cmd,'-','--no-gpu',...args],{input:JSON.stringify(bp),encoding:'utf8'});
+  const result=spawnSync(join(root,process.platform === 'win32' ? 'ff.exe' : 'ff'),[cmd,'-','--no-gpu',...args],{input:JSON.stringify(bp),encoding:'utf8'});
   assert.equal(result.status,status,result.stdout+result.stderr);
   return JSON.parse(result.stdout);
 }

@@ -27,7 +27,7 @@ test('FF defaults to at most three workers, opt-in is bounded, thread count pres
   assert.equal(budget('1'),1);
   const bp={name:'fixture',rig:'static',parts:[{type:'box',size:[2,1,1],at:[.2,0,.15],rot_deg:[21,19,34]}]};
   function run(out,FF_THREADS){
-    const r=spawnSync(process.env.FF_BIN || join(root,'ff'),['render','-','--size','96x96','--out',out],
+    const r=spawnSync(process.env.FF_BIN || join(root,process.platform === 'win32' ? 'ff.exe' : 'ff'),['render','-','--size','96x96','--out',out],
       {cwd,env:{...base,FF_THREADS},encoding:'utf8',input:JSON.stringify(bp)});
     assert.equal(r.status,0,r.stderr||r.stdout);
     return readFileSync(join(cwd,out));

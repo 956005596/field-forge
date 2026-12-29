@@ -4,7 +4,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import {resolve,join} from 'node:path';
 import {decodeAtlas} from '../tests/support/atlas.mjs';
 
-const ff=fileURLToPath(new URL('../ff',import.meta.url));
+const ff=fileURLToPath(new URL(process.platform === 'win32' ? '../ff.exe' : '../ff',import.meta.url));
 const [source,destination,selected]=process.argv.slice(2);
 if(!source||!destination)throw Error('node tools/design-study.mjs <module.mjs> <directory> [selected-id]');
 const study=await import(pathToFileURL(resolve(source)));

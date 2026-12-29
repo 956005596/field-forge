@@ -12,7 +12,7 @@ test('sprite compiles exact palette colors and rejects invalid cells',t=>{
  const dir=mkdtempSync(join(tmpdir(),'ff-sprite-'));
  t.after(()=>rmSync(dir,{recursive:true,force:true}));
  const png=join(dir,'test.png');
- const run=(rows,palette={a:'#ed9341'})=>spawnSync(join(root,'ff'),['sprite','-','--out',png],{
+ const run=(rows,palette={a:'#ed9341'})=>spawnSync(join(root,process.platform === 'win32' ? 'ff.exe' : 'ff'),['sprite','-','--out',png],{
   input:JSON.stringify({rows,palette}),encoding:'utf8',cwd:dir
  });
  const ok=run(['.a','a.']);

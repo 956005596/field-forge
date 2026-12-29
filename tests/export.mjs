@@ -12,7 +12,7 @@ function workspace(t) {
   const cwd = mkdtempSync(join(tmpdir(), 'ff-test-'));
   t.after(() => rmSync(cwd, {recursive: true, force: true}));
   function run(args, status = 0) {
-    const result = spawnSync(join(root, 'ff'), args, {cwd, encoding: 'utf8'});
+    const result = spawnSync(join(root, process.platform === 'win32' ? 'ff.exe' : 'ff'), args, {cwd, encoding: 'utf8'});
     assert.equal(result.status, status, result.stderr || result.stdout);
     return result;
   }

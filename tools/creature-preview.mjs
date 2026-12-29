@@ -35,7 +35,7 @@ try {
   const clips={};
   for(const name of ['idle','attack','hit']){
     const file=join(temp,name+'.png');
-    const report=JSON.parse(execFileSync(join(root,'ff'),['creature',bp,'--anim',name,
+    const report=JSON.parse(execFileSync(join(root,process.platform === 'win32' ? 'ff.exe' : 'ff'),['creature',bp,'--anim',name,
       '--size','480','--out',file,...(dragon?['--surface',join(temp,name+'-surface.png')]:[])],{encoding:'utf8'}));
     if(report.touches_edge)throw Error('Clipped '+name);
     const {render_ms,png_ms,...metadata}=report;

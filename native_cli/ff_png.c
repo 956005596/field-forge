@@ -1,3 +1,4 @@
+#include "ff_platform.h"
 #include "ff_png.h"
 
 #include <math.h>
@@ -58,7 +59,7 @@ static int write_png_common(const char* path, const uint8_t* pixels, int w, int 
     free(raw);
     if (zrc != Z_OK) { free(comp); return -1; }
 
-    FILE* f = fopen(path, "wb");
+    FILE* f = ff_open(path, "wb");
     if (!f) { free(comp); return -1; }
 
     const uint8_t sig[8] = {137, 80, 78, 71, 13, 10, 26, 10};
@@ -102,7 +103,7 @@ static uint8_t paeth_pred(uint8_t a, uint8_t b, uint8_t c) {
 }
 
 uint8_t* ff_read_png_rgba(const char* path, int* out_w, int* out_h) {
-    FILE* f = fopen(path, "rb");
+    FILE* f = ff_open(path, "rb");
     if (!f) return NULL;
     fseek(f, 0, SEEK_END);
     long fsz = ftell(f);

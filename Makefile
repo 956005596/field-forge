@@ -7,6 +7,7 @@ LDFLAGS = -lm -lpthread -lz
 BUILD_DIR = native_cli/.build
 
 C_SRCS = \
+	native_cli/ff_platform.c \
 	native_cli/ff_scene.c \
 	native_cli/ff_v3_kernel.c \
 	native_cli/ff_bounds.c \
@@ -41,6 +42,14 @@ OBJC_OBJS = $(patsubst native_cli/%.m,$(BUILD_DIR)/%.o,$(OBJC_SRCS))
 OBJS = $(C_OBJS) $(CXX_OBJS) $(OBJC_OBJS)
 
 TARGET = ff
+ifeq ($(OS),Windows_NT)
+CC = gcc
+CXX = g++
+TARGET = ff.exe
+CFLAGS += -DWIN32_LEAN_AND_MEAN -DNOMINMAX -D_WIN32_WINNT=0x0601
+CXXFLAGS += -DWIN32_LEAN_AND_MEAN -DNOMINMAX -D_WIN32_WINNT=0x0601
+LDFLAGS = -static -municode -Wl,--stack,16777216 -lz -lws2_32 -pthread
+endif
 
 all: $(TARGET)
 

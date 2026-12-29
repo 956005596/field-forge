@@ -1,3 +1,4 @@
+#include "ff_platform.h"
 #include "ff_compiler.h"
 #include "ff_json.h"
 #include "ff_png.h"
@@ -12,7 +13,7 @@
 #include <ctype.h>
 #include <errno.h>
 #include <limits.h>
-#include <mach-o/dyld.h>
+
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -29,26 +30,10 @@ static const char* MOB_ORDER[6] = {
     "ember_imp",
 };
 
-static char g_exe_dir[PATH_MAX] = ".";
+#define FF_EXE_CAP 4096
+static char g_exe_dir[FF_EXE_CAP] = ".";
 
-static void init_exe_dir(void) {
-    char raw[PATH_MAX];
-    uint32_t sz = sizeof(raw);
-    if (_NSGetExecutablePath(raw, &sz) == 0) {
-        char res[PATH_MAX];
-        if (realpath(raw, res)) {
-            char* slash = strrchr(res, '/');
-            if (slash) *slash = '\0';
-            snprintf(g_exe_dir, sizeof(g_exe_dir), "%s", res);
-        }
-    }
-}
-
-static double now_sec(void) {
-    struct timespec ts;
-    clock_gettime(CLOCK_MONOTONIC, &ts);
-    return (double)ts.tv_sec + (double)ts.tv_nsec * 1e-9;
-}
+static double now_sec(void) { return ff_monotonic_seconds(); }
 
 // This executable handles one command per process. Never report a partial write as success.
 static void output_error(const char* path) {
@@ -57,7 +42,7 @@ static void output_error(const char* path) {
 }
 
 static FILE* open_output(const char* path) {
-    FILE* f = fopen(path, "wb");
+    FILE* f = ff_open(path, "wb");
     if (!f) output_error(path);
     return f;
 }
@@ -74,29 +59,16 @@ static void write_data(const char* path, const void* data, size_t len) {
 }
 
 static void mkdir_p(const char* path) {
-    char tmp[1024];
     // Leave space for the longest generated filename.
-    if (!*path || strlen(path) + 144 >= sizeof(tmp)) {
+    if (!*path || strlen(path) + 144 >= 1024) {
         errno = *path ? ENAMETOOLONG : EINVAL;
         output_error(path);
     }
-    strcpy(tmp, path);
-    for (char* p = tmp + 1; ; ++p) {
-        if (*p != '/' && *p != '\0') continue;
-        char end = *p;
-        *p = '\0';
-        if (mkdir(tmp, 0755) != 0) {
-            struct stat st;
-            if (errno != EEXIST || stat(tmp, &st) != 0) output_error(tmp);
-            if (!S_ISDIR(st.st_mode)) { errno = ENOTDIR; output_error(tmp); }
-        }
-        if (!end) break;
-        *p = '/';
-    }
+    if (ff_mkdirs(path) != 0) output_error(path);
 }
 
 static char* read_text_file(const char* path, size_t* out_len) {
-    FILE* f = fopen(path, "rb");
+    FILE* f = ff_open(path, "rb");
     if (!f) return NULL;
     fseek(f, 0, SEEK_END);
     long sz = ftell(f);
@@ -976,11 +948,11 @@ static int compile_one_mob(const JVal* bp, const JVal* skin_override, const char
             free(emissive_sheets[di]);
         }
 
-        struct stat st;
-        if (stat(sp, &st) != 0) output_error(sp);
+        int64_t bytes = ff_file_size(sp);
+        if (bytes < 0) output_error(sp);
         FFCriticReport view;
         ff_evaluate_frames(mob_id, (const uint8_t* const*)idle_frames[di], n_idle[di], HS, HS,
-                           out_res->grounded, ground_y[di], arena_bg_rgb, st.st_size / 1024.0f, &view);
+                           out_res->grounded, ground_y[di], arena_bg_rgb, bytes / 1024.0f, &view);
         merge_report(&out_res->critic, &view, di);
         for (int i = 0; i < n_idle[di]; ++i) free(idle_frames[di][i]);
         free(sheet_rgbas[di]);
@@ -1136,9 +1108,13 @@ static void write_channels_json(FILE* ms, uint32_t channels, const char* normal_
 static char* build_meta_json_str(const MobBuildResult* mobs, int n_mobs,
                                  double compile_sec, int total_frames,
                                  const uint8_t arena_bg_rgb[3]) {
-    size_t cap = 0;
     char* buf = NULL;
+#ifdef _WIN32
+    FILE* ms = ff_temp_stream();
+#else
+    size_t cap = 0;
     FILE* ms = open_memstream(&buf, &cap);
+#endif
     if (!ms) output_error("metadata");
     fprintf(ms, "{\n  \"compile_sec\": %.2f,\n  \"total_frames\": %d,\n  \"arena_floor_rgb\": [%u, %u, %u],\n  \"mobs\": [\n",
             compile_sec, total_frames, arena_bg_rgb[0], arena_bg_rgb[1], arena_bg_rgb[2]);
@@ -1233,6 +1209,14 @@ static char* build_meta_json_str(const MobBuildResult* mobs, int n_mobs,
         fprintf(ms, "    }%s\n", (i + 1 < n_mobs) ? "," : "");
     }
     fprintf(ms, "  ]\n}\n");
+#ifdef _WIN32
+    if (fflush(ms) != 0) output_error("metadata");
+    long length = ftell(ms);
+    if (length < 0 || fseek(ms,0,SEEK_SET) != 0) output_error("metadata");
+    buf = malloc((size_t)length+1);
+    if (!buf || fread(buf,1,(size_t)length,ms) != (size_t)length) output_error("metadata");
+    buf[length] = 0;
+#endif
     finish_output(ms, "metadata");
     return buf;
 }
@@ -1465,18 +1449,17 @@ static int cmd_build_mobs(const char* bp_dir, const char* out_dir, int include_c
     uint8_t arena_bg_rgb[3];
     compute_arena_median_rgb(arena_rgb, 1120, 560, arena_bg_rgb);
 
-    char heaven_out[1024], heaven_exe[PATH_MAX + 64];
+    char heaven_out[1024], heaven_exe[FF_EXE_CAP + 64];
     snprintf(heaven_out, sizeof(heaven_out), "%s/bg_heaven_v4.png", out_dir);
     snprintf(heaven_exe, sizeof(heaven_exe), "%s/dist_mobs/bg_heaven_v4.png", g_exe_dir);
-    struct stat hst;
-    if (stat(heaven_out, &hst) != 0 && stat(heaven_exe, &hst) == 0)
+    if (ff_file_size(heaven_out) < 0 && ff_file_size(heaven_exe) >= 0)
         copy_file(heaven_exe, heaven_out);
 
     MobBuildResult mobs[6];
     int total_frames = 0;
     for (int i = 0; i < 6; ++i) {
         double t0 = now_sec();
-        char bp_path[PATH_MAX + 128];
+        char bp_path[FF_EXE_CAP + 128];
         snprintf(bp_path, sizeof(bp_path), "%s/%s.ff.json", bp_dir, MOB_ORDER[i]);
         JVal* bp = j_parse_file(bp_path);
         if (!bp) {
@@ -1517,7 +1500,7 @@ static int cmd_build_mobs(const char* bp_dir, const char* out_dir, int include_c
     free(heaven_rgba);
     free(arena_rgb);
 
-    char exe_tmpl[PATH_MAX + 64], html_path[1024];
+    char exe_tmpl[FF_EXE_CAP + 64], html_path[1024];
     snprintf(exe_tmpl, sizeof(exe_tmpl), "%s/native_cli/showcase_template.html", g_exe_dir);
     char* tmpl = read_text_file(exe_tmpl, NULL);
     const char* marker = "__MOBS_META_JSON__";
@@ -2027,14 +2010,18 @@ static void print_help(void) {
            "  ./ff help\n");
 }
 
+#ifdef _WIN32
+int ff_main(int argc, char** argv) {
+#else
 int main(int argc, char** argv) {
-    init_exe_dir();
+#endif
+    if (ff_exe_dir(g_exe_dir,sizeof(g_exe_dir)) != 0) strcpy(g_exe_dir,".");
     if (argc < 2 || strcmp(argv[1], "help") == 0 || strcmp(argv[1], "--help") == 0) {
         print_help();
         return 0;
     }
     if (!strcmp(argv[1],"describe")) {
-        char path[PATH_MAX+48];
+        char path[FF_EXE_CAP+48];
         snprintf(path,sizeof(path),"%s/native_cli/scene_api.json",g_exe_dir);
         char* api=read_text_file(path,NULL);
         if (!api) { puts("{\"ok\":false,\"error\":\"missing native_cli/scene_api.json\"}"); return 1; }
@@ -2051,7 +2038,7 @@ int main(int argc, char** argv) {
         return rc;
     }
     if (strcmp(argv[1], "build-mobs") == 0) {
-        char default_bp[PATH_MAX + 32];
+        char default_bp[FF_EXE_CAP + 32];
         snprintf(default_bp, sizeof(default_bp), "%s/blueprints/mobs", g_exe_dir);
         const char* bp_dir = default_bp;
         const char* out_dir = "dist_mobs";

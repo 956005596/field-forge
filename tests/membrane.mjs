@@ -13,7 +13,7 @@ function cli(t) {
   const cwd=mkdtempSync(join(tmpdir(),'ff-membrane-test-'));
   t.after(()=>rmSync(cwd,{recursive:true,force:true}));
   function run(command, bp, args=[], expected=0) {
-    const result=spawnSync(process.env.FF_BIN || join(root,'ff'),[command,'-',...args],
+    const result=spawnSync(process.env.FF_BIN || join(root,process.platform === 'win32' ? 'ff.exe' : 'ff'),[command,'-',...args],
       {cwd,input:JSON.stringify(bp),encoding:'utf8'});
     assert.equal(result.status,expected,result.error?.message || result.stdout || result.stderr);
     return JSON.parse(result.stdout);

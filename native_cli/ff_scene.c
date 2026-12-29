@@ -1,3 +1,4 @@
+#include "ff_platform.h"
 #include "ff_scene.h"
 #include "ff_compiler.h"
 #include "ff_png.h"
@@ -29,12 +30,22 @@ static JVal* read_input(const char* path) {
     if (strcmp(path,"-")) return j_parse_file(path);
     size_t len=0;
     char* buf=NULL;
-    FILE* mem=open_memstream(&buf,&len);
-    if (!mem) return NULL;
+    size_t capacity=0;
     char block[4096];
     size_t n;
-    while ((n=fread(block,1,sizeof(block),stdin))) fwrite(block,1,n,mem);
-    fclose(mem);
+    while ((n=fread(block,1,sizeof(block),stdin)) != 0) {
+        if (len > SIZE_MAX-n-1) { free(buf); return NULL; }
+        if (len+n+1 > capacity) {
+            capacity = (len+n+1 <= SIZE_MAX/2) ? (len+n+1)*2 : len+n+1;
+            char* next = realloc(buf,capacity);
+            if (!next) { free(buf); return NULL; }
+            buf=next;
+        }
+        memcpy(buf+len,block,n);
+        len+=n;
+    }
+    if (!len || ferror(stdin)) { free(buf); return NULL; }
+    buf[len]=0;
     JVal* bp=j_parse_str(buf,len);
     free(buf);
     return bp;
@@ -307,9 +318,7 @@ static int point(const JVal* p) {
 }
 
 static double scene_now_ms(void) {
-    struct timespec ts;
-    clock_gettime(CLOCK_MONOTONIC, &ts);
-    return (double)ts.tv_sec * 1000.0 + (double)ts.tv_nsec * 1e-6;
+    return ff_monotonic_seconds() * 1000.0;
 }
 
 static uint16_t glyph3x5(char ch) {

@@ -344,7 +344,7 @@ export function save(name,rows){
  const dest=out+name+'.png';
  const path=out+name+'.ff.json';
  writeFileSync(path,JSON.stringify({palette,rows}));
- execFileSync(root+'ff',['sprite',path,'--out',dest],{env:{...process.env,FF_THREADS:'1'}});
+ execFileSync(root+(process.platform === 'win32' ? 'ff.exe' : 'ff'),['sprite',path,'--out',dest],{env:{...process.env,FF_THREADS:'1'}});
  const {w,h,rgba}=decodeAtlas(dest);
  assert.equal(w,width);assert.equal(h,height);
  for(let i=0;i<w;i++)for(const n of [i,w*(h-1)+i])assert.equal(rgba[n*4+3],0);

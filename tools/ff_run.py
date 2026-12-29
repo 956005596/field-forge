@@ -17,7 +17,7 @@ import uuid
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-FF_BIN = REPO_ROOT / "ff"
+FF_BIN = REPO_ROOT / ("ff.exe" if os.name == "nt" else "ff")
 QUEUE_DIR = REPO_ROOT / ".gpu_queue"
 PENDING_DIR = QUEUE_DIR / "pending"
 DONE_DIR = QUEUE_DIR / "done"

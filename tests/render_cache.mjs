@@ -48,7 +48,7 @@ test('cold, warm, and rebuilt cache publish the full render bundle to requested 
     assert.equal(r.status, 0, r.stderr || r.stdout);
     return JSON.parse(r.stdout);
   };
-  const direct = spawnSync(join(root, 'ff'),['render', bp, '--out','direct.png',...flags],{cwd,encoding:'utf8'});
+  const direct = spawnSync(join(root, process.platform === 'win32' ? 'ff.exe' : 'ff'),['render', bp, '--out','direct.png',...flags],{cwd,encoding:'utf8'});
   assert.equal(direct.status, 0, direct.stderr || direct.stdout);
   const directReport = JSON.parse(direct.stdout);
   const reference = Object.fromEntries(['png', ...names].map(ch =>
