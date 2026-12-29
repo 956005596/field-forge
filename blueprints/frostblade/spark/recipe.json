@@ -1,0 +1,67 @@
+{
+  "format": "pixel-effect-recipe",
+  "version": 4,
+  "name": "碰撞火花",
+  "settings": {
+    "preset": "pixelfx",
+    "size": 128,
+    "frames": 16,
+    "fps": 30,
+    "scale": 100,
+    "count": 24,
+    "seed": 4,
+    "color": "#ffe26b",
+    "accent": "#ffffff",
+    "oneShot": true,
+    "pixelfx": {
+      "id": "impacts/hit-spark",
+      "version": "fe7103c",
+      "recolor": true,
+      "palette": [
+        "#513814",
+        "#db9022",
+        "#f3a634",
+        "#ffb445",
+        "#ffcb7e",
+        "#ffe0b1",
+        "#ffffff"
+      ],
+      "options": {
+        "height": 33,
+        "aim": 0.25
+      }
+    },
+    "animation": {
+      "type": "none",
+      "turns": 1,
+      "fromScale": 25,
+      "toScale": 115,
+      "burstAt": 60,
+      "burstPower": 75
+    },
+    "composition": {
+      "name": "碰撞火花",
+      "modules": [
+        {
+          "id": "module-1",
+          "name": "扩散光环",
+          "visible": true,
+          "shape": "ring",
+          "motion": "burst",
+          "colorSource": "accent",
+          "color": "#7ee4c3",
+          "count": 1,
+          "size": 3,
+          "spread": 70,
+          "trail": 0,
+          "angle": 0,
+          "x": 0,
+          "y": 0,
+          "delay": 0,
+          "duration": 100,
+          "fade": "soft"
+        }
+      ]
+    }
+  }
+}

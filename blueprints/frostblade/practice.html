@@ -1,0 +1,171 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雪照 · 月下试剑</title>
+<style>
+*{box-sizing:border-box;touch-action:manipulation}body{margin:0;background:radial-gradient(ellipse at top,#18263c,#070d17 80%);min-height:100svh;display:grid;place-items:center;color:#dbeeff;font:15px system-ui;user-select:none}
+main{width:min(96vw,880px);padding:10px 0}header,footer,nav{display:flex;align-items:center;gap:7px}header{margin-bottom:10px}h1{font:bold 23px serif;letter-spacing:3px;margin:0 auto 0 0}
+button{background:#18283c;color:#dcedff;font:inherit;font-weight:600;border:1px solid #354962;border-radius:7px;min-height:44px;padding:0 13px;cursor:pointer}button:active{transform:translateY(2px)}button:disabled{opacity:.45}
+section{position:relative;border-radius:9px;overflow:hidden;border:1px solid #39526d}canvas{width:100%;display:block;image-rendering:pixelated}
+output{position:absolute;left:4%;top:6%;color:#ffd68b;font-weight:bold;font-size:clamp(14px,2.7vw,24px);text-shadow:0 1px 4px #000}
+nav{margin:12px 0}#attack{flex:1;background:linear-gradient(115deg,#80e7f6,#bce3fe);color:#112841;font-size:19px;height:55px}#attack.queued{background:#ffdb96}
+footer{color:#99b3cc;font-size:13px;justify-content:space-between}b{color:#ffe4a7}small{font-size:13px;color:#8ec2d5}a{color:inherit}
+@media(max-width:540px){button{padding:0 9px;font-size:14px}h1{font-size:18px}small{display:none}footer{font-size:12px}}
+@media(max-height:540px) and (orientation:landscape){main{width:min(94vw,calc((100svh - 123px)*1.9));padding:0}footer{display:none}nav,header{margin:4px 0}}
+</style>
+<main><header><h1>月下试剑 <small>雪照</small></h1><button id="sound">音效关</button><button id="pause">暂停</button></header>
+<section><canvas width="420" height="224"></canvas><output>准备中…</output></section>
+<nav><button id="range">拉远</button><button id="reset">复位</button><button id="attack" disabled>出剑</button></nav>
+<footer><span>见「接」再按 · J 或空格</span><b id="hint"></b></footer></main>
+<script>
+const {assets,meta,fx}=/*PACK*/;
+const $=q=>document.querySelector(q),g=$('canvas').getContext('2d');
+const sprites=assets.map(src=>{const im=new Image;im.src=src;return im});
+const bg=document.createElement('canvas');bg.width=432;bg.height=236;
+const pen=bg.getContext('2d'),sky=pen.createLinearGradient(0,0,0,190);
+sky.addColorStop(0,'#101a36');sky.addColorStop(.65,'#426794');sky.addColorStop(1,'#c99193');
+function bar(c,x,y,w,h){pen.fillStyle=c;pen.fillRect(x,y,w,h)}
+bar(sky,0,0,432,236);
+for(let i=-25;i<=25;i++){let r=Math.round(Math.sqrt(625-i*i));bar('#ffedcd',222-r,51+i,2*r,1)}
+for(let i=0;i<3;i++)for(let x=0;x<432;x++){
+ const y=Math.round(111+i*24+13*Math.sin(x*.047+i*4)+7*Math.cos(.12*x+i)+2*Math.sin(.56*x));
+ bar(['#465a80','#283f63','#192943'][i],x,y,1,195-y)
+}
+for(let x=6;x<431;x+=42){bar('#112039',x,157,6,38);bar('#577292',x-1,156,8,2)}
+bar('#17243f',0,164,432,5);bar('#697792',0,164,432,1);
+for(let x of [18,414]){
+ bar('#101831',x-5,0,10,199);bar('#253552',x-4,0,3,198);
+ const a=x===18?42:390;
+ bar('#101831',x-34,17,68,6);bar('#11192b',a,23,1,19);bar('#592539',a-7,42,15,26);
+ bar('#d64b3a',a-6,44,13,22);bar('#ffc268',a-4,46,9,18);bar('#ffebac',a-2,48,5,14);bar('#af3d3a',a-1,68,3,10)
+}
+bar('#15223a',0,194,432,42);
+for(const y of [194,200,211,226]){
+ bar('#34465e',0,y,432,1);
+ for(let x=(y%5)*16;x<432;x+=73)bar('#0e192a',x,y+1,2,5)
+}
+const [ax,ay]=meta.anchor,ground=200,hero=124,home=257;
+const moves=[
+ {wind:90,stop:30,shake:1,flash:33,push:5,stun:320,chain:220,end:435},
+ {wind:110,stop:45,shake:2,flash:38,push:4,stun:495,chain:245,end:470},
+ {wind:180,stop:90,shake:5,flash:50,push:68,stun:670,chain:Infinity,end:610}
+];
+let ready=false,paused=false,far=false,clock=0,step=0,age=0,hold=0,buffer=0,hit=false,count=0,events=[],last=0;
+const enemy=()=>far?336:home,move=()=>moves[step-1],latest=()=>events.at(-1);
+let audio,enabled=false;
+function tone(f,end,duration,volume,type){
+ if(!enabled)return;
+ const osc=audio.createOscillator(),gain=audio.createGain(),now=audio.currentTime;
+ osc.type=type;osc.frequency.setValueAtTime(f,now);osc.frequency.exponentialRampToValueAtTime(end,now+duration);
+ gain.gain.setValueAtTime(volume,now);gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
+ osc.connect(gain).connect(audio.destination);osc.start();osc.stop(now+duration)
+}
+function reset(){
+ step=age=hold=buffer=count=0;events=[];hit=false;paused=false;$('#pause').textContent='暂停';
+ $('#range').textContent=far?'靠近':'拉远';$('output').textContent=far?'距离过远':'试试三连击';
+}
+function start(n){
+ step=n;age=buffer=0;hit=false;
+ if(n===1){count=0;$('output').textContent='斜斩'}
+ tone(510,72,.115,.045,'triangle')
+}
+function attack(){
+ if(!ready||paused)return;
+ if(!step)start(1);
+ else if(step<3){
+  if(!hold&&age>=move().chain)start(step+1);
+  else if(move().chain-age+hold<=150)buffer=150
+ }
+}
+function reaction(){
+ const e=latest();
+ if(!e)return {x:enemy(),h:0,pose:Math.floor(clock/460)%2};
+ const t=clock-e.time,dt=Math.max(0,t-e.stop);
+ if(dt>=e.stun)return {x:enemy(),h:0,pose:0};
+ const u=dt/e.stun,f=Math.min(1,(1-u)*4);
+ const x=e.x+(e.push*(1-(1-Math.min(1,u*2))**3));
+ const a=Math.min(1,u/(e.n===2?.89:.65));
+ return {x:enemy()+(x-enemy())*f,h:e.height*(1-a)+(e.n===1?0:e.n===2?30:18)*4*a*(1-a),
+ pose:e.n===1?(u<.42?3:2):e.n===2?4:u<.65?5:6}
+}
+function contact(){
+ const clip=meta.clips[step],{hand,tip}=clip.sockets[clip.impact],target=reaction();
+ const x=target.x-14,ratio=(x-hero+ax-hand[0])/(tip[0]-hand[0]);
+ const y=ground-ay+hand[1]+ratio*(tip[1]-hand[1]);
+ hit=ratio>=0&&ratio<=1&&y>=ground-target.h-130&&y<=ground-target.h-28;
+ if(!hit){count=0;$('output').textContent='挥空';return}
+ const m=move();hold=m.stop;count++;
+ events.push({...m,n:step,time:clock,x:target.x,height:target.h,cx:x,cy:y});
+ $('output').textContent=count+' 连击 · '+['后仰','浮空','击飞'][step-1];
+ tone(174+step*15,42,.12+step*.04,.24,'sine');tone(1520,370,.075,.045,'sawtooth')
+}
+function update(dt){
+ clock+=dt;events=events.filter(e=>clock-e.time<900);
+ if(!step)return;
+ const queued=buffer>0;buffer=Math.max(0,buffer-dt);
+ if(hold>0){hold=Math.max(0,hold-dt);return}
+ const m=move(),prev=age;age+=dt;
+ if(prev<m.wind&&age>=m.wind)contact();
+ if(queued&&age>=m.chain){start(step+1);return}
+ if(age>=m.end){step=age=buffer=0}
+}
+const mask=document.createElement('canvas');mask.width=256;mask.height=192;
+const mg=mask.getContext('2d');
+function render(){
+ const e=latest(),t=e?clock-e.time:Infinity,foe=reaction();
+ const amp=e?e.shake*Math.max(0,1-t/155)**2:0;
+ const dx=Math.round(amp*Math.cos(t*.145)||0),dy=Math.round(amp*.5*Math.sin(t*.18)||0);
+ g.save();g.translate(dx,dy);g.imageSmoothingEnabled=false;
+ g.drawImage(bg,-6,-6);
+ function shadow(x,r){
+  g.fillStyle='#090f20';g.beginPath();g.ellipse(x,ground,r,5,0,0,Math.PI*2);g.fill()
+ }
+ shadow(hero+10,51);shadow(foe.x,40-foe.h*.4);
+ mg.globalCompositeOperation='source-over';mg.clearRect(0,0,256,192);
+ mg.drawImage(sprites[2],foe.pose*256,0,256,192,0,0,256,192);
+ if(e&&t<e.flash){mg.globalCompositeOperation='source-atop';mg.fillStyle='#fff6dd';mg.fillRect(0,0,256,192)}
+ g.save();g.translate(Math.round(foe.x),ground-Math.round(foe.h));g.scale(-1,1);g.drawImage(mask,-ax,-ay);g.restore();
+ const c=meta.clips[step],m=move();
+ let frame=Math.floor(clock/100)%12,returning=false;
+ if(step){
+  const end=step===3?m.end:m.end-140;
+  frame=age<m.wind?Math.floor(age/m.wind*c.impact):Math.min(c.frames-1,c.impact+Math.floor((age-m.wind)/(end-m.wind)*(c.frames-c.impact)));
+  returning=step<3&&age>=end;
+  if(returning)frame=(step-1)*5+Math.min(4,Math.floor((age-end)/28))
+ }
+ const recoil=e?Math.round(e.n*1.5*Math.sin(Math.PI*Math.min(1,t/145))):0;
+ function layer(n){g.drawImage(sprites[n],frame*256,n===4?0:step*192,256,192,hero-ax-recoil,ground-ay,256,192)}
+ layer(returning?4:0);
+ if(step&&!returning)layer(1);
+ // This spark rises 25 pixels above its ground pivot on frame zero.
+ for(const v of events){
+  const a=fx.frames[Math.floor((clock-v.time)*fx.fps/1000)];if(!a)continue;
+  g.save();g.translate(Math.round(v.cx),Math.round(v.cy));g.rotate([.67,-.8,0][v.n-1]);
+  const size=[1.05,1.45,2.05][v.n-1];g.scale(size,size);
+  g.drawImage(sprites[3],a.x,a.y,a.width,a.height,-fx.pivot[0],-fx.pivot[1]+25,a.width,a.height);g.restore()
+ }
+ g.restore();
+ $('#attack').classList.toggle('queued',!!buffer);
+ const canChain=step&&step<3&&m.chain-age+hold<=150;
+ $('#attack').textContent=paused?'已暂停':buffer?'已接招':canChain?['接反撩','接贯刺'][step-1]:step?c.label:'出剑';
+ $('#hint').textContent=paused?'暂停中':step?c.label:far?'靠近后再试':'斜斩 · 反撩 · 贯刺'
+}
+function pause(){if(!ready)return;paused=!paused;$('#pause').textContent=paused?'继续':'暂停';render()}
+$('#pause').onclick=pause;
+$('#range').onclick=()=>{far=!far;reset()};
+$('#reset').onclick=()=>{far=false;reset()};
+$('#sound').onclick=()=>{audio??=new AudioContext();audio.resume();enabled=!enabled;$('#sound').textContent=enabled?'音效开':'音效关';tone(680,460,.1,.04,'sine')};
+$('#attack').onpointerdown=e=>{if(e.button===0)attack()};
+$('#attack').onclick=e=>{if(!e.detail)attack()};
+addEventListener('keydown',e=>{
+ if(e.code==='Space'||e.code==='KeyJ'){e.preventDefault();if(!e.repeat)attack()}
+ if(e.code==='KeyP'&&!e.repeat)pause()
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&!paused)pause()});
+function tick(now){
+ let dt=Math.min(100,now-last);last=now;
+ if(!paused){while(dt>0){const h=Math.min(1,dt);update(h);dt-=h}render()}
+ requestAnimationFrame(tick)
+}
+Promise.all(sprites.map(im=>im.decode())).then(()=>{
+ ready=true;reset();$('#attack').disabled=false;last=performance.now();requestAnimationFrame(tick)
+}).catch(()=>{$('output').textContent='素材加载失败'});
+</script></html>

@@ -1,0 +1,1044 @@
+{
+  "name": "star_tide",
+  "display_zh": "星潮观测院",
+  "category": "building",
+  "materials": {
+    "limestone": {
+      "base": "#E3CEAB",
+      "rim": "#FBF3D7",
+      "specular_gain": 0.1
+    },
+    "night": {
+      "base": "#232E58",
+      "rim": "#4675A1",
+      "metallic": 0.25,
+      "specular_gain": 0.3
+    },
+    "jade": {
+      "base": "#178587",
+      "rim": "#56E6DE",
+      "metallic": 0.36,
+      "roughness": 0.4
+    },
+    "trim": {
+      "base": "#DE8E34",
+      "rim": "#FFE390",
+      "metallic": 0.62,
+      "roughness": 0.35
+    },
+    "glass": {
+      "base": "#FFB549",
+      "emissive": [
+        0.86,
+        0.35,
+        0.08
+      ],
+      "specular_gain": 0.2
+    },
+    "star": {
+      "base": "#99FFFF",
+      "emissive": [
+        0.25,
+        0.65,
+        0.77
+      ],
+      "rim": "#FFFFFF"
+    },
+    "blue": {
+      "base": "#244881",
+      "rim": "#518DD6",
+      "specular_gain": 0.16
+    },
+    "pearl": {
+      "base": "#A5DCE2",
+      "rim": "#F0E6B6",
+      "specular_gain": 0.12
+    },
+    "ink": {
+      "base": "#101538",
+      "rim": "#30374C",
+      "specular_gain": 0.1
+    }
+  },
+  "defs": {
+    "lantern": {
+      "children": [
+        {
+          "type": "cylinder",
+          "at": [
+            0,
+            0.12,
+            0
+          ],
+          "r": 1.2,
+          "height": 0.24,
+          "mat": "night"
+        },
+        {
+          "type": "cylinder",
+          "at": [
+            0,
+            0.31,
+            0
+          ],
+          "r": 1.14,
+          "height": 0.14,
+          "mat": "trim"
+        },
+        {
+          "type": "cylinder",
+          "at": [
+            0,
+            1.22,
+            0
+          ],
+          "r": 0.98,
+          "height": 1.72,
+          "mat": "night"
+        },
+        {
+          "repeat": {
+            "count": 8,
+            "turn_deg": [
+              0,
+              45,
+              0
+            ]
+          },
+          "children": [
+            {
+              "type": "box",
+              "at": [
+                0,
+                1.27,
+                0.96
+              ],
+              "size": [
+                0.27,
+                1.16,
+                0.11
+              ],
+              "mat": "glass",
+              "rad": 0.045
+            }
+          ]
+        },
+        {
+          "type": "cylinder",
+          "at": [
+            0,
+            2.06,
+            0
+          ],
+          "r": 1.15,
+          "height": 0.16,
+          "mat": "trim"
+        },
+        {
+          "type": "cylinder",
+          "at": [
+            0,
+            2.22,
+            0
+          ],
+          "r": 1.26,
+          "height": 0.18,
+          "mat": "night"
+        },
+        {
+          "type": "ellipsoid",
+          "at": [
+            0,
+            2.28,
+            0
+          ],
+          "radii": [
+            1.12,
+            1.16,
+            1.12
+          ],
+          "mat": "jade",
+          "rot_deg": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "torus",
+          "at": [
+            0,
+            2.47,
+            0
+          ],
+          "major_r": 1.1,
+          "minor_r": 0.053,
+          "mat": "trim",
+          "rot_deg": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "cone",
+          "base_center": [
+            0,
+            3.27,
+            0
+          ],
+          "height": 0.88,
+          "r_base": 0.26,
+          "r_tip": 0.04,
+          "mat": "trim"
+        },
+        {
+          "type": "sphere",
+          "at": [
+            0,
+            4.13,
+            0
+          ],
+          "r": 0.13,
+          "mat": "star"
+        }
+      ]
+    },
+    "orrery": {
+      "children": [
+        {
+          "type": "sphere",
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "r": 0.55,
+          "mat": "star"
+        },
+        {
+          "type": "torus",
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "major_r": 1.1,
+          "minor_r": 0.095,
+          "mat": "trim",
+          "rot_deg": [
+            82,
+            0,
+            20
+          ]
+        },
+        {
+          "type": "torus",
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "major_r": 1.58,
+          "minor_r": 0.085,
+          "mat": "trim",
+          "rot_deg": [
+            28,
+            15,
+            -24
+          ]
+        },
+        {
+          "type": "torus",
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "major_r": 1.88,
+          "minor_r": 0.065,
+          "mat": "trim",
+          "rot_deg": [
+            115,
+            -12,
+            -42
+          ]
+        },
+        {
+          "type": "sphere",
+          "at": [
+            1.45,
+            -0.56,
+            -0.48
+          ],
+          "r": 0.21,
+          "mat": "glass"
+        },
+        {
+          "type": "sphere",
+          "at": [
+            -1.1,
+            1.35,
+            -0.66
+          ],
+          "r": 0.24,
+          "mat": "glass"
+        }
+      ]
+    }
+  },
+  "camera": {
+    "width": 576,
+    "height": 576,
+    "azimuth_deg": 28,
+    "elevation_deg": 21,
+    "ortho_height": 20.1,
+    "target": [
+      0.22,
+      5.98,
+      0.35
+    ]
+  },
+  "anchors": {
+    "entry": [
+      0,
+      0,
+      6.5
+    ],
+    "clock": [
+      0,
+      12.55,
+      0
+    ],
+    "left_tower": [
+      -5.3,
+      1,
+      0
+    ]
+  },
+  "parts": [
+    {
+      "id": "terrace",
+      "children": [
+        {
+          "type": "box",
+          "at": [
+            0,
+            0.32,
+            0
+          ],
+          "size": [
+            14.9,
+            0.64,
+            9.9
+          ],
+          "mat": "night",
+          "rad": 0.24
+        },
+        {
+          "type": "box",
+          "at": [
+            0,
+            0.71,
+            0
+          ],
+          "size": [
+            14.5,
+            0.19,
+            9.5
+          ],
+          "mat": "trim",
+          "rad": 0.06
+        },
+        {
+          "type": "box",
+          "at": [
+            0,
+            0.96,
+            0
+          ],
+          "size": [
+            14.3,
+            0.36,
+            9.4
+          ],
+          "mat": "limestone",
+          "rad": 0.06
+        },
+        {
+          "type": "box",
+          "at": [
+            -5.5,
+            1.26,
+            4.2
+          ],
+          "size": [
+            3,
+            0.38,
+            0.44
+          ],
+          "mat": "night",
+          "rad": 0.06,
+          "repeat": {
+            "count": 2,
+            "step": [
+              11,
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "stairs",
+      "children": [
+        {
+          "type": "box",
+          "at": [
+            0,
+            0.114,
+            6.35
+          ],
+          "size": [
+            5.6,
+            0.228,
+            0.54
+          ],
+          "mat": "limestone",
+          "rad": 0.04
+        },
+        {
+          "type": "box",
+          "at": [
+            0,
+            0.228,
+            5.92
+          ],
+          "size": [
+            5.6,
+            0.456,
+            0.54
+          ],
+          "mat": "limestone",
+          "rad": 0.04
+        },
+        {
+          "type": "box",
+          "at": [
+            0,
+            0.342,
+            5.489999999999999
+          ],
+          "size": [
+            5.6,
+            0.684,
+            0.54
+          ],
+          "mat": "limestone",
+          "rad": 0.04
+        },
+        {
+          "type": "box",
+          "at": [
+            0,
+            0.456,
+            5.06
+          ],
+          "size": [
+            5.6,
+            0.912,
+            0.54
+          ],
+          "mat": "limestone",
+          "rad": 0.04
+        },
+        {
+          "type": "box",
+          "at": [
+            0,
+            0.5700000000000001,
+            4.63
+          ],
+          "size": [
+            5.6,
+            1.1400000000000001,
+            0.54
+          ],
+          "mat": "limestone",
+          "rad": 0.04
+        }
+      ]
+    },
+    {
+      "id": "hall",
+      "children": [
+        {
+          "type": "box",
+          "at": [
+            0,
+            3.02,
+            0
+          ],
+          "size": [
+            8,
+            3.82,
+            6.67
+          ],
+          "mat": "limestone",
+          "rad": 0.18
+        },
+        {
+          "type": "box",
+          "at": [
+            0,
+            1.44,
+            0
+          ],
+          "size": [
+            8.43,
+            0.62,
+            6.94
+          ],
+          "mat": "night",
+          "rad": 0.06
+        },
+        {
+          "type": "box",
+          "at": [
+            0,
+            4.88,
+            0
+          ],
+          "size": [
+            8.6,
+            0.34,
+            7.17
+          ],
+          "mat": "trim",
+          "rad": 0.06
+        },
+        {
+          "type": "roof",
+          "at": [
+            0,
+            5.62,
+            0
+          ],
+          "size": [
+            9.42,
+            1.47,
+            7.86
+          ],
+          "top": [
+            6.15,
+            4.9
+          ],
+          "mat": "jade"
+        },
+        {
+          "type": "box",
+          "at": [
+            0,
+            5,
+            0
+          ],
+          "size": [
+            9.55,
+            0.18,
+            7.98
+          ],
+          "mat": "night",
+          "rad": 0.06
+        },
+        {
+          "type": "box",
+          "at": [
+            -3.5,
+            3.01,
+            3.32
+          ],
+          "size": [
+            0.45,
+            3.85,
+            0.6
+          ],
+          "mat": "night",
+          "rad": 0.06,
+          "repeat": {
+            "count": 6,
+            "step": [
+              1.4,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "rot_deg": [
+            0,
+            90,
+            0
+          ],
+          "repeat": {
+            "count": 2,
+            "turn_deg": [
+              0,
+              180,
+              0
+            ]
+          },
+          "children": [
+            {
+              "type": "box",
+              "at": [
+                -2.4,
+                3.14,
+                4.02
+              ],
+              "size": [
+                0.68,
+                1.96,
+                0.17
+              ],
+              "mat": "night",
+              "rad": 0.06,
+              "repeat": {
+                "count": 5,
+                "step": [
+                  1.2,
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "type": "box",
+              "at": [
+                -2.4,
+                3.14,
+                4.13
+              ],
+              "size": [
+                0.42,
+                1.56,
+                0.14
+              ],
+              "mat": "glass",
+              "rad": 0.06,
+              "repeat": {
+                "count": 5,
+                "step": [
+                  1.2,
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "type": "box",
+              "at": [
+                0,
+                2.03,
+                4.08
+              ],
+              "size": [
+                6.6,
+                0.15,
+                0.25
+              ],
+              "mat": "trim",
+              "rad": 0.06
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "at": [
+            -2.8,
+            3.14,
+            3.34
+          ],
+          "size": [
+            0.58,
+            1.8,
+            0.17
+          ],
+          "mat": "glass",
+          "rad": 0.06,
+          "repeat": {
+            "count": 5,
+            "step": [
+              1.4,
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "portal",
+      "at": [
+        0,
+        1.15,
+        3.9
+      ],
+      "children": [
+        {
+          "type": "box",
+          "at": [
+            0,
+            1.33,
+            0
+          ],
+          "size": [
+            3.64,
+            2.64,
+            1.68
+          ],
+          "mat": "night",
+          "rad": 0.06
+        },
+        {
+          "type": "cylinder",
+          "at": [
+            0,
+            2.6,
+            0
+          ],
+          "r": 1.82,
+          "height": 1.68,
+          "mat": "night",
+          "rot_deg": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "box",
+          "at": [
+            0,
+            1.08,
+            0.86
+          ],
+          "size": [
+            2.38,
+            2.16,
+            0.2
+          ],
+          "mat": "trim",
+          "rad": 0.06
+        },
+        {
+          "type": "cylinder",
+          "at": [
+            0,
+            2.16,
+            0.86
+          ],
+          "r": 1.19,
+          "height": 0.2,
+          "mat": "trim",
+          "rot_deg": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "box",
+          "at": [
+            0,
+            1.02,
+            0.97
+          ],
+          "size": [
+            1.91,
+            2.07,
+            0.18
+          ],
+          "mat": "glass",
+          "rad": 0.06
+        },
+        {
+          "type": "cylinder",
+          "at": [
+            0,
+            2.02,
+            0.97
+          ],
+          "r": 0.96,
+          "height": 0.18,
+          "mat": "glass",
+          "rot_deg": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "box",
+          "at": [
+            -0.47,
+            1.37,
+            1.08
+          ],
+          "size": [
+            0.09,
+            2.6,
+            0.1
+          ],
+          "mat": "night",
+          "rad": 0.025,
+          "repeat": {
+            "count": 3,
+            "step": [
+              0.47,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "type": "octahedron",
+          "at": [
+            0,
+            3.8,
+            0.91
+          ],
+          "size": 0.37,
+          "mat": "star"
+        }
+      ]
+    },
+    {
+      "id": "twin_towers",
+      "use": "lantern",
+      "at": [
+        -5.52,
+        1.14,
+        -0.54
+      ],
+      "scale": 1.48,
+      "repeat": {
+        "count": 2,
+        "step": [
+          11.04,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "lamps",
+      "use": "lantern",
+      "at": [
+        -3.25,
+        1.14,
+        4.21
+      ],
+      "scale": 0.46,
+      "repeat": {
+        "count": 2,
+        "step": [
+          6.5,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "dome",
+      "children": [
+        {
+          "type": "cylinder",
+          "at": [
+            0,
+            6.32,
+            0
+          ],
+          "r": 3.33,
+          "height": 0.4,
+          "mat": "night"
+        },
+        {
+          "type": "cylinder",
+          "at": [
+            0,
+            6.6,
+            0
+          ],
+          "r": 3.16,
+          "height": 0.23,
+          "mat": "trim"
+        },
+        {
+          "type": "cylinder",
+          "at": [
+            0,
+            7.25,
+            0
+          ],
+          "r": 2.99,
+          "height": 1.26,
+          "mat": "night"
+        },
+        {
+          "repeat": {
+            "count": 16,
+            "turn_deg": [
+              0,
+              22.5,
+              0
+            ]
+          },
+          "children": [
+            {
+              "type": "box",
+              "at": [
+                0,
+                7.27,
+                2.97
+              ],
+              "size": [
+                0.38,
+                0.98,
+                0.1
+              ],
+              "mat": "glass",
+              "rad": 0.04
+            }
+          ]
+        },
+        {
+          "type": "cylinder",
+          "at": [
+            0,
+            7.96,
+            0
+          ],
+          "r": 3.23,
+          "height": 0.24,
+          "mat": "trim"
+        },
+        {
+          "children": [
+            {
+              "type": "ellipsoid",
+              "at": [
+                0,
+                8,
+                0
+              ],
+              "radii": [
+                3.14,
+                2.94,
+                3.14
+              ],
+              "mat": "night",
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "repeat": {
+                "count": 5,
+                "turn_deg": [
+                  0,
+                  72,
+                  0
+                ]
+              },
+              "children": [
+                {
+                  "type": "torus",
+                  "at": [
+                    0,
+                    8,
+                    0
+                  ],
+                  "major_r": 3.12,
+                  "minor_r": 0.057,
+                  "mat": "trim",
+                  "rot_deg": [
+                    90,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "at": [
+                0,
+                9.67,
+                0
+              ],
+              "size": [
+                7,
+                3.4,
+                7
+              ],
+              "mat": "night",
+              "rad": 0.06,
+              "op": "intersect"
+            }
+          ]
+        },
+        {
+          "type": "torus",
+          "at": [
+            0,
+            8.51,
+            0
+          ],
+          "major_r": 3.08,
+          "minor_r": 0.093,
+          "mat": "trim",
+          "rot_deg": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "cylinder",
+          "at": [
+            0,
+            10.86,
+            0
+          ],
+          "r": 1.08,
+          "height": 0.24,
+          "mat": "trim"
+        },
+        {
+          "type": "cylinder",
+          "at": [
+            0,
+            11.1,
+            0
+          ],
+          "r": 0.75,
+          "height": 0.3,
+          "mat": "night"
+        }
+      ]
+    },
+    {
+      "id": "astrolabe",
+      "use": "orrery",
+      "at": [
+        0,
+        12.55,
+        0
+      ],
+      "scale": 0.93
+    }
+  ]
+}

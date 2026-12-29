@@ -1,0 +1,33 @@
+{
+  "name": "astral_relic",
+  "display_zh": "星辉圣核遗物",
+  "role_zh": "遗物·奥术宝石核心",
+  "category": "weapon",
+  "rig": "static",
+  "params": {},
+  "critic": {
+    "ground_lock": false,
+    "auto_frame": true,
+    "target_contrast": 2.4
+  },
+  "materials": {
+    "relic_gold":  { "base": "#E4B242", "metallic": 0.90, "roughness": 0.20, "rim": "#FFF8C8", "pattern": "metal_edge", "pattern_scale": 5.0 },
+    "astral_gem":  { "base": "#5AE8FF", "metallic": 0.08, "roughness": 0.10, "emissive": [0.36, 1.15, 1.50], "rim": "#FFFFFF", "pattern": "crystal_band", "pattern_scale": 6.0 },
+    "deep_velvet": { "base": "#26204A", "metallic": 0.25, "roughness": 0.45, "rim": "#8A7CFF" }
+  },
+  "parts": [
+    {
+      "id": "relic_root",
+      "type": "group",
+      "euler": [0.18, 0.35, 0.0],
+      "children": [
+        { "type": "octahedron", "center": [0.0, 0.0, 0.0], "size": 0.34, "mat": "astral_gem" },
+        { "type": "torus", "op": "union", "euler": [0.45, 0.20, 0.0], "center": [0.0, 0.0, 0.0], "major_r": 0.46, "minor_r": 0.042, "mat": "relic_gold" },
+        { "type": "torus", "op": "union", "euler": [-0.65, 0.50, 0.80], "center": [0.0, 0.0, 0.0], "major_r": 0.56, "minor_r": 0.032, "mat": "deep_velvet" },
+        { "type": "cone", "op": "union", "base_center": [0.0, 0.44, 0.0], "height": 0.22, "r_base": 0.07, "r_tip": 0.01, "mat": "relic_gold" },
+        { "type": "cone", "op": "union", "euler": [3.14159, 0.0, 0.0], "base_center": [0.0, -0.44, 0.0], "height": 0.22, "r_base": 0.07, "r_tip": 0.01, "mat": "relic_gold" },
+        { "type": "sphere", "op": "union", "mirror_x": true, "center": [0.48, 0.0, 0.0], "r": 0.068, "mat": "astral_gem" }
+      ]
+    }
+  ]
+}

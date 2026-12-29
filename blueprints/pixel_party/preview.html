@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>风栖渡 · 像素小队</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111322;color:#faf1d5;font:15px system-ui}
+main{margin:6vh auto;width:min(96%,1280px)}header,nav,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:0 12px}
+h1{font:700 clamp(24px,4vw,38px) serif;letter-spacing:.1em;margin:0}small,footer{color:#a5accb;font:13px monospace}small{margin-left:auto}
+nav{margin:24px 0 18px}button{border:1px solid #42455f;background:#1e2135;color:#dcdef2;padding:8px 16px;font:inherit;cursor:pointer;border-radius:4px}button[aria-pressed=true]{background:#ffd17b;color:#211d31;border-color:#ffd17b}button:hover{border-color:#ffd17b}
+section{display:grid;grid-template-columns:repeat(4,1fr);background:linear-gradient(#222742,#404766 70%,#323955 70%,#1a1e33 100%);border:1px solid #3a3f5d;border-radius:8px;overflow:hidden}
+article{min-width:0;text-align:center;padding:20px 0 24px}canvas{display:block;width:100%;image-rendering:pixelated}b{font:600 21px serif;letter-spacing:.12em}span{color:#c2c6df;margin-left:10px;font-size:13px}footer{margin-top:18px}a{color:#ffda94;text-decoration:none}output{margin-left:auto}
+@media(max-width:760px){section{grid-template-columns:repeat(2,1fr);background-size:100% 50%}nav{gap:5px;margin:16px 0;padding:0 4px}button{padding:7px 9px;font-size:13px}main{margin:3vh auto}article{padding:10px 0 18px}small{font-size:11px}b{font-size:17px}}
+</style>
+<main><header><h1>风栖渡</h1><small>FIELD FORGE　/　80 × 72 PX</small></header><nav></nav><section></section>
+<footer><a href="party.json">图集数据 ↗</a><output></output></footer></main>
+<script>
+const data=/*PARTY*/,nav=document.querySelector('nav'),stage=document.querySelector('section'),out=document.querySelector('output');
+let mode='combo',key=data.combo[0],frame=0,paused=false,last=0;
+const clips={combo:'三连击',attack:'一段',attack2:'二段',attack3:'三段',idle:'待机',walk:'行走',hit:'受击',kneel:'跪地'};
+const actors=data.roster.map(m=>{
+ const card=document.createElement('article');
+ card.innerHTML='<a href="'+m.sheet+'" download><canvas width="80" height="72"></canvas><b>'+m.label+'</b><span>'+m.role+'</span></a>';
+ stage.append(card);
+ const img=new Image();img.src=m.sheet;
+ return {img,ctx:card.querySelector('canvas').getContext('2d'),caption:card.querySelector('span'),m};
+});
+function button(label,action){const b=document.createElement('button');b.textContent=label;b.onclick=action;nav.append(b);return b}
+const buttons=Object.entries(clips).map(([name,label],i)=>button(label,()=>{
+ mode=name;key=name==='combo'?data.combo[0]:name;frame=0;last=performance.now();
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));paint();
+}));
+function advance(){
+ if(++frame<data.animations[key].frames)return;
+ frame=0;
+ if(mode==='combo')key=data.combo[(data.combo.indexOf(key)+1)%data.combo.length];
+}
+function paint(){
+ const a=data.animations[key];
+ const stageIndex=data.combo.indexOf(key);
+ for(const {ctx,img,caption,m} of actors){
+  caption.textContent=stageIndex<0?m.role:m.moves[stageIndex];
+  ctx.clearRect(0,0,80,72);ctx.fillStyle='#10112688';ctx.fillRect(26,64,26,3);ctx.fillRect(22,65,34,1);
+  if(img.naturalWidth)ctx.drawImage(img,frame*80,a.row*72,80,72,0,0,80,72);
+ }
+ out.textContent=(stageIndex<0?'':clips[key]+' · ')+(frame+1)+' / '+a.frames+'　'+a.fps+' FPS';
+}
+const play=button('暂停',()=>{paused=!paused;last=performance.now();play.textContent=paused?'播放':'暂停'});
+button('下一帧',()=>{if(!paused)play.click();advance();paint()});
+function tick(t){
+ if(!paused){
+  if(t-last>500)last=t;
+  let changed=false;
+  while(t-last>=1000/data.animations[key].fps){
+   last+=1000/data.animations[key].fps;advance();changed=true;
+  }
+  if(changed)paint();
+ }
+ requestAnimationFrame(tick);
+}
+buttons[0].click();
+Promise.all(actors.map(a=>a.img.decode())).then(()=>{last=performance.now();paint();requestAnimationFrame(tick)});
+</script></html>

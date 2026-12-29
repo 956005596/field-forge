@@ -1,0 +1,1594 @@
+{
+  "name": "ashen_sovereign",
+  "display_zh": "烬冠石王",
+  "role_zh": "奇幻Boss·古石战君",
+  "category": "boss",
+  "rig": "declarative",
+  "grounded": true,
+  "pixel_size": 64,
+  "params": {},
+  "animations": {
+    "idle": {
+      "frames": 6,
+      "fps": 8
+    },
+    "attack": {
+      "frames": 6,
+      "fps": 10
+    }
+  },
+  "materials": {
+    "basalt_stone": {
+      "base": "#363E4F",
+      "rim": "#7D8CA8",
+      "metallic": 0.08,
+      "roughness": 0.84,
+      "specular_gain": 0.14,
+      "surface": "chiseled_stone",
+      "relief": 0.78,
+      "relief_scale": 6.2
+    },
+    "abyss_slate": {
+      "base": "#1E2432",
+      "rim": "#54627E",
+      "metallic": 0.1,
+      "roughness": 0.86,
+      "specular_gain": 0.12,
+      "surface": "chiseled_stone",
+      "relief": 0.72,
+      "relief_scale": 7.0
+    },
+    "royal_cape": {
+      "base": "#B02432",
+      "rim": "#F2766B",
+      "metallic": 0.06,
+      "roughness": 0.68,
+      "surface": "cloth_drape",
+      "relief": 0.8,
+      "relief_scale": 4.6
+    },
+    "ash_tabard": {
+      "base": "#CFC4B4",
+      "rim": "#FFF3E0",
+      "metallic": 0.05,
+      "roughness": 0.74,
+      "surface": "cloth_drape",
+      "relief": 0.74,
+      "relief_scale": 5.2
+    },
+    "forged_iron": {
+      "base": "#5C6372",
+      "rim": "#CFD8E6",
+      "metallic": 0.84,
+      "roughness": 0.3,
+      "specular_gain": 0.62,
+      "surface": "hammered_metal",
+      "relief": 0.7,
+      "relief_scale": 7.2
+    },
+    "antique_gold": {
+      "base": "#C89238",
+      "rim": "#FFE7A3",
+      "metallic": 0.88,
+      "roughness": 0.26,
+      "specular_gain": 0.68,
+      "surface": "hammered_metal",
+      "relief": 0.64,
+      "relief_scale": 6.8
+    },
+    "void_under": {
+      "base": "#141219",
+      "rim": "#3B3348",
+      "metallic": 0.06,
+      "roughness": 0.92
+    },
+    "ember_core": {
+      "base": "#FF7A24",
+      "rim": "#FFF2B2",
+      "metallic": 0.05,
+      "roughness": 0.14,
+      "emissive": [
+        1.55,
+        0.58,
+        0.12
+      ],
+      "specular_gain": 0.25
+    }
+  },
+  "skeleton": {
+    "bones": [
+      {
+        "name": "hips",
+        "pos": [
+          0.0,
+          0.76,
+          0.0
+        ],
+        "rot": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "chest",
+        "parent": "hips",
+        "pos": [
+          0.0,
+          0.46,
+          0.02
+        ],
+        "rot": [
+          0.06,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "head",
+        "parent": "chest",
+        "pos": [
+          0.0,
+          0.4,
+          0.05
+        ],
+        "rot": [
+          -0.04,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "halo",
+        "parent": "chest",
+        "pos": [
+          0.0,
+          0.48,
+          -0.26
+        ],
+        "rot": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "l_shoulder",
+        "parent": "chest",
+        "pos": [
+          -0.44,
+          0.22,
+          0.0
+        ],
+        "rot": [
+          0.16,
+          0.0,
+          -0.2
+        ]
+      },
+      {
+        "name": "l_hand",
+        "parent": "l_shoulder",
+        "pos": [
+          -0.16,
+          -0.44,
+          0.18
+        ],
+        "rot": [
+          -0.25,
+          0.12,
+          0.12
+        ]
+      },
+      {
+        "name": "r_shoulder",
+        "parent": "chest",
+        "pos": [
+          0.44,
+          0.22,
+          0.02
+        ],
+        "rot": [
+          0.12,
+          -0.1,
+          0.3
+        ]
+      },
+      {
+        "name": "r_hand",
+        "parent": "r_shoulder",
+        "pos": [
+          0.22,
+          -0.4,
+          0.18
+        ],
+        "rot": [
+          -0.08,
+          -0.12,
+          -0.18
+        ]
+      },
+      {
+        "name": "sword",
+        "parent": "r_hand",
+        "pos": [
+          0.08,
+          0.04,
+          0.06
+        ],
+        "rot": [
+          0.12,
+          -0.18,
+          -0.68
+        ]
+      },
+      {
+        "name": "l_foot",
+        "pos": [
+          -0.22,
+          0.1,
+          0.04
+        ],
+        "rot": [
+          0.0,
+          0.1,
+          0.0
+        ]
+      },
+      {
+        "name": "r_foot",
+        "pos": [
+          0.22,
+          0.1,
+          -0.04
+        ],
+        "rot": [
+          0.0,
+          -0.12,
+          0.0
+        ]
+      }
+    ],
+    "scalars": {
+      "ember_pulse": 0.1
+    }
+  },
+  "tracks": {
+    "idle": [
+      {
+        "target": "bone:hips.pos.y",
+        "wave": "sin",
+        "amp": 0.025,
+        "freq": 1.0
+      },
+      {
+        "target": "bone:chest.rot.x",
+        "wave": "sin",
+        "amp": 0.035,
+        "freq": 1.0,
+        "bias": 0.08
+      },
+      {
+        "target": "bone:halo.pos.y",
+        "wave": "cos",
+        "amp": 0.028,
+        "freq": 1.0
+      },
+      {
+        "target": "bone:halo.rot.z",
+        "wave": "sin",
+        "amp": 0.1,
+        "freq": 1.0
+      },
+      {
+        "target": "bone:l_shoulder.rot.x",
+        "wave": "sin",
+        "amp": 0.06,
+        "freq": 1.0,
+        "phase": 0.25
+      },
+      {
+        "target": "bone:r_shoulder.rot.x",
+        "wave": "sin",
+        "amp": -0.05,
+        "freq": 1.0
+      }
+    ],
+    "attack": [
+      {
+        "target": "bone:chest.rot.x",
+        "keys": [
+          [
+            0.0,
+            0.08
+          ],
+          [
+            0.35,
+            -0.18
+          ],
+          [
+            0.62,
+            0.34
+          ],
+          [
+            1.0,
+            0.08
+          ]
+        ]
+      },
+      {
+        "target": "bone:r_shoulder.rot.x",
+        "keys": [
+          [
+            0.0,
+            0.24
+          ],
+          [
+            0.35,
+            -1.25
+          ],
+          [
+            0.62,
+            0.95
+          ],
+          [
+            1.0,
+            0.24
+          ]
+        ]
+      },
+      {
+        "target": "bone:l_shoulder.rot.x",
+        "keys": [
+          [
+            0.0,
+            0.16
+          ],
+          [
+            0.35,
+            0.55
+          ],
+          [
+            0.62,
+            -0.45
+          ],
+          [
+            1.0,
+            0.16
+          ]
+        ]
+      }
+    ]
+  },
+  "hurtbox": [
+    [
+      -0.68,
+      0.0,
+      -0.52
+    ],
+    [
+      0.68,
+      1.98,
+      0.52
+    ]
+  ],
+  "parts": [
+    {
+      "id": "torso_and_armor",
+      "type": "group",
+      "children": [
+        {
+          "type": "round_box",
+          "attach_bone": "hips",
+          "center": [
+            0.0,
+            0.04,
+            0.0
+          ],
+          "half_extents": [
+            0.24,
+            0.16,
+            0.18
+          ],
+          "rad": 0.05,
+          "mat": "abyss_slate"
+        },
+        {
+          "type": "round_box",
+          "op": "union",
+          "attach_bone": "hips",
+          "center": [
+            0.0,
+            0.09,
+            0.02
+          ],
+          "half_extents": [
+            0.28,
+            0.055,
+            0.21
+          ],
+          "rad": 0.022,
+          "mat": "antique_gold"
+        },
+        {
+          "type": "octahedron",
+          "op": "union",
+          "attach_bone": "hips",
+          "center": [
+            0.0,
+            0.09,
+            0.24
+          ],
+          "size": 0.085,
+          "mat": "forged_iron"
+        },
+        {
+          "type": "octahedron",
+          "op": "union",
+          "attach_bone": "hips",
+          "center": [
+            0.0,
+            0.09,
+            0.28
+          ],
+          "size": 0.046,
+          "mat": "ember_core"
+        },
+        {
+          "type": "tapered_capsule",
+          "op": "union",
+          "a": "@hips",
+          "b": "@chest",
+          "ra": 0.21,
+          "rb": 0.31,
+          "mat": "abyss_slate"
+        },
+        {
+          "type": "round_box",
+          "op": "union",
+          "attach_bone": "chest",
+          "center": [
+            0.0,
+            0.06,
+            0.02
+          ],
+          "half_extents": [
+            0.36,
+            0.24,
+            0.24
+          ],
+          "rad": 0.075,
+          "mat": "basalt_stone"
+        },
+        {
+          "type": "group",
+          "op": "union",
+          "attach_bone": "chest",
+          "mirror_x": true,
+          "children": [
+            {
+              "type": "round_box",
+              "center": [
+                0.16,
+                0.1,
+                0.21
+              ],
+              "half_extents": [
+                0.16,
+                0.11,
+                0.085
+              ],
+              "rad": 0.028,
+              "euler": [
+                0.0,
+                0.0,
+                0.18
+              ],
+              "mat": "basalt_stone"
+            },
+            {
+              "type": "round_box",
+              "op": "union",
+              "center": [
+                0.17,
+                0.18,
+                0.25
+              ],
+              "half_extents": [
+                0.14,
+                0.026,
+                0.055
+              ],
+              "rad": 0.01,
+              "euler": [
+                0.0,
+                0.0,
+                0.18
+              ],
+              "mat": "antique_gold"
+            },
+            {
+              "type": "round_box",
+              "op": "union",
+              "center": [
+                0.15,
+                -0.06,
+                0.19
+              ],
+              "half_extents": [
+                0.13,
+                0.065,
+                0.065
+              ],
+              "rad": 0.02,
+              "euler": [
+                0.0,
+                0.0,
+                0.12
+              ],
+              "mat": "abyss_slate"
+            }
+          ]
+        },
+        {
+          "type": "torus",
+          "op": "union",
+          "attach_bone": "chest",
+          "euler_origin": [
+            0.0,
+            0.06,
+            0.26
+          ],
+          "euler": [
+            1.57,
+            0.0,
+            0.0
+          ],
+          "center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "major_r": 0.125,
+          "minor_r": 0.032,
+          "mat": "forged_iron"
+        },
+        {
+          "type": "torus",
+          "op": "union",
+          "attach_bone": "chest",
+          "euler_origin": [
+            0.0,
+            0.06,
+            0.28
+          ],
+          "euler": [
+            1.57,
+            0.0,
+            0.0
+          ],
+          "center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "major_r": 0.11,
+          "minor_r": 0.014,
+          "mat": "antique_gold"
+        },
+        {
+          "type": "octahedron",
+          "op": "union",
+          "attach_bone": "chest",
+          "center": [
+            0.0,
+            0.06,
+            0.29
+          ],
+          "size": 0.095,
+          "mat": "ember_core"
+        },
+        {
+          "type": "ellipsoid",
+          "op": "union",
+          "attach_bone": "chest",
+          "center": [
+            0.0,
+            0.24,
+            -0.02
+          ],
+          "radii": [
+            0.42,
+            0.12,
+            0.26
+          ],
+          "mat": "royal_cape"
+        }
+      ]
+    },
+    {
+      "id": "cloth_drapery",
+      "type": "group",
+      "op": "union",
+      "children": [
+        {
+          "type": "cape_sheet",
+          "attach_bone": "chest",
+          "anchor": [
+            0.0,
+            0.24,
+            -0.14
+          ],
+          "drop_len": 1.24,
+          "top_hw": 0.38,
+          "bot_hw": 0.72,
+          "z_curve_amp": 0.32,
+          "wave_amp": 0.085,
+          "wave_phase": "@cape_phase",
+          "mat": "royal_cape"
+        },
+        {
+          "type": "cone",
+          "op": "union",
+          "attach_bone": "hips",
+          "base_center": [
+            0.0,
+            -0.52,
+            0.16
+          ],
+          "height": 0.56,
+          "r_base": 0.17,
+          "r_tip": 0.11,
+          "mat": "ash_tabard"
+        },
+        {
+          "type": "round_box",
+          "op": "union",
+          "attach_bone": "hips",
+          "center": [
+            0.0,
+            -0.22,
+            0.19
+          ],
+          "half_extents": [
+            0.135,
+            0.26,
+            0.036
+          ],
+          "rad": 0.016,
+          "mat": "ash_tabard"
+        },
+        {
+          "type": "round_box",
+          "op": "union",
+          "attach_bone": "hips",
+          "center": [
+            0.0,
+            -0.22,
+            0.215
+          ],
+          "half_extents": [
+            0.042,
+            0.24,
+            0.018
+          ],
+          "rad": 0.008,
+          "mat": "royal_cape"
+        },
+        {
+          "type": "group",
+          "op": "union",
+          "attach_bone": "hips",
+          "mirror_x": true,
+          "children": [
+            {
+              "type": "round_box",
+              "center": [
+                0.24,
+                -0.16,
+                0.02
+              ],
+              "half_extents": [
+                0.065,
+                0.22,
+                0.15
+              ],
+              "rad": 0.022,
+              "euler": [
+                0.0,
+                0.0,
+                -0.16
+              ],
+              "mat": "royal_cape"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "head_and_crown",
+      "type": "group",
+      "op": "union",
+      "attach_bone": "head",
+      "children": [
+        {
+          "type": "sphere",
+          "center": [
+            0.0,
+            0.02,
+            0.02
+          ],
+          "r": 0.15,
+          "mat": "void_under"
+        },
+        {
+          "type": "round_box",
+          "op": "union",
+          "center": [
+            0.0,
+            0.06,
+            -0.02
+          ],
+          "half_extents": [
+            0.17,
+            0.17,
+            0.17
+          ],
+          "rad": 0.065,
+          "mat": "forged_iron"
+        },
+        {
+          "type": "round_box",
+          "op": "sub",
+          "center": [
+            0.0,
+            0.01,
+            0.15
+          ],
+          "half_extents": [
+            0.115,
+            0.072,
+            0.07
+          ],
+          "rad": 0.02,
+          "mat": "forged_iron"
+        },
+        {
+          "type": "round_box",
+          "op": "union",
+          "center": [
+            0.0,
+            -0.08,
+            0.13
+          ],
+          "half_extents": [
+            0.11,
+            0.055,
+            0.06
+          ],
+          "rad": 0.02,
+          "mat": "basalt_stone"
+        },
+        {
+          "type": "group",
+          "op": "union",
+          "mirror_x": true,
+          "children": [
+            {
+              "type": "ellipsoid",
+              "center": [
+                0.055,
+                0.015,
+                0.145
+              ],
+              "radii": [
+                0.036,
+                0.015,
+                0.02
+              ],
+              "euler": [
+                0.0,
+                0.0,
+                0.22
+              ],
+              "mat": "ember_core"
+            }
+          ]
+        },
+        {
+          "type": "torus",
+          "op": "union",
+          "euler_origin": [
+            0.0,
+            0.2,
+            0.0
+          ],
+          "euler": [
+            1.57,
+            0.0,
+            0.0
+          ],
+          "center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "major_r": 0.185,
+          "minor_r": 0.028,
+          "mat": "antique_gold"
+        },
+        {
+          "type": "cone",
+          "op": "union",
+          "base_center": [
+            0.0,
+            0.21,
+            0.14
+          ],
+          "height": 0.24,
+          "r_base": 0.048,
+          "r_tip": 0.008,
+          "mat": "antique_gold"
+        },
+        {
+          "type": "octahedron",
+          "op": "union",
+          "center": [
+            0.0,
+            0.25,
+            0.17
+          ],
+          "size": 0.045,
+          "mat": "ember_core"
+        },
+        {
+          "type": "group",
+          "op": "union",
+          "mirror_x": true,
+          "children": [
+            {
+              "type": "cone",
+              "euler_origin": [
+                0.12,
+                0.2,
+                0.06
+              ],
+              "euler": [
+                0.0,
+                0.0,
+                -0.28
+              ],
+              "base_center": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "height": 0.22,
+              "r_base": 0.04,
+              "r_tip": 0.007,
+              "mat": "forged_iron"
+            },
+            {
+              "type": "tapered_capsule",
+              "op": "union",
+              "a": [
+                0.15,
+                0.15,
+                -0.02
+              ],
+              "b": [
+                0.34,
+                0.34,
+                -0.08
+              ],
+              "ra": 0.048,
+              "rb": 0.022,
+              "mat": "basalt_stone"
+            },
+            {
+              "type": "tapered_capsule",
+              "op": "union",
+              "a": [
+                0.34,
+                0.34,
+                -0.08
+              ],
+              "b": [
+                0.28,
+                0.52,
+                0.02
+              ],
+              "ra": 0.022,
+              "rb": 0.006,
+              "mat": "antique_gold"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iron_halo",
+      "type": "group",
+      "op": "union",
+      "attach_bone": "halo",
+      "children": [
+        {
+          "type": "torus",
+          "euler_origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "euler": [
+            1.57,
+            0.0,
+            0.0
+          ],
+          "center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "major_r": 0.42,
+          "minor_r": 0.028,
+          "mat": "forged_iron"
+        },
+        {
+          "type": "torus",
+          "op": "union",
+          "euler_origin": [
+            0.0,
+            0.0,
+            0.02
+          ],
+          "euler": [
+            1.57,
+            0.0,
+            0.0
+          ],
+          "center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "major_r": 0.37,
+          "minor_r": 0.012,
+          "mat": "ember_core"
+        },
+        {
+          "type": "cone",
+          "op": "union",
+          "base_center": [
+            0.0,
+            0.42,
+            0.0
+          ],
+          "height": 0.18,
+          "r_base": 0.042,
+          "r_tip": 0.006,
+          "mat": "antique_gold"
+        },
+        {
+          "type": "group",
+          "op": "union",
+          "mirror_x": true,
+          "children": [
+            {
+              "type": "cone",
+              "euler_origin": [
+                0.3,
+                0.3,
+                0.0
+              ],
+              "euler": [
+                0.0,
+                0.0,
+                -0.78
+              ],
+              "base_center": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "height": 0.16,
+              "r_base": 0.036,
+              "r_tip": 0.006,
+              "mat": "forged_iron"
+            },
+            {
+              "type": "cone",
+              "op": "union",
+              "euler_origin": [
+                0.42,
+                0.02,
+                0.0
+              ],
+              "euler": [
+                0.0,
+                0.0,
+                -1.52
+              ],
+              "base_center": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "height": 0.15,
+              "r_base": 0.034,
+              "r_tip": 0.006,
+              "mat": "antique_gold"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arms_and_pauldrons",
+      "type": "group",
+      "op": "union",
+      "children": [
+        {
+          "type": "group",
+          "attach_bone": "l_shoulder",
+          "children": [
+            {
+              "type": "round_box",
+              "center": [
+                -0.04,
+                0.06,
+                0.0
+              ],
+              "half_extents": [
+                0.22,
+                0.16,
+                0.21
+              ],
+              "rad": 0.055,
+              "euler": [
+                0.0,
+                0.0,
+                0.22
+              ],
+              "mat": "basalt_stone"
+            },
+            {
+              "type": "round_box",
+              "op": "union",
+              "center": [
+                -0.05,
+                0.15,
+                0.0
+              ],
+              "half_extents": [
+                0.24,
+                0.045,
+                0.22
+              ],
+              "rad": 0.018,
+              "euler": [
+                0.0,
+                0.0,
+                0.22
+              ],
+              "mat": "antique_gold"
+            },
+            {
+              "type": "cone",
+              "op": "union",
+              "euler_origin": [
+                -0.14,
+                0.18,
+                0.0
+              ],
+              "euler": [
+                0.0,
+                0.0,
+                0.45
+              ],
+              "base_center": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "height": 0.28,
+              "r_base": 0.065,
+              "r_tip": 0.008,
+              "mat": "forged_iron"
+            },
+            {
+              "type": "octahedron",
+              "op": "union",
+              "center": [
+                -0.06,
+                0.06,
+                0.21
+              ],
+              "size": 0.062,
+              "mat": "ember_core"
+            },
+            {
+              "type": "tapered_capsule",
+              "op": "union",
+              "a": [
+                0.0,
+                -0.02,
+                0.0
+              ],
+              "b": [
+                -0.12,
+                -0.38,
+                0.16
+              ],
+              "ra": 0.105,
+              "rb": 0.092,
+              "mat": "abyss_slate"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "op": "union",
+          "attach_bone": "l_hand",
+          "children": [
+            {
+              "type": "round_box",
+              "center": [
+                0.0,
+                0.06,
+                0.0
+              ],
+              "half_extents": [
+                0.125,
+                0.14,
+                0.125
+              ],
+              "rad": 0.036,
+              "mat": "forged_iron"
+            },
+            {
+              "type": "round_box",
+              "op": "union",
+              "center": [
+                0.0,
+                -0.06,
+                0.04
+              ],
+              "half_extents": [
+                0.115,
+                0.11,
+                0.12
+              ],
+              "rad": 0.035,
+              "mat": "basalt_stone"
+            },
+            {
+              "type": "octahedron",
+              "op": "union",
+              "center": [
+                0.0,
+                -0.04,
+                0.19
+              ],
+              "size": 0.088,
+              "mat": "ember_core"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "op": "union",
+          "attach_bone": "r_shoulder",
+          "children": [
+            {
+              "type": "round_box",
+              "center": [
+                0.04,
+                0.06,
+                0.0
+              ],
+              "half_extents": [
+                0.22,
+                0.16,
+                0.21
+              ],
+              "rad": 0.055,
+              "euler": [
+                0.0,
+                0.0,
+                -0.22
+              ],
+              "mat": "basalt_stone"
+            },
+            {
+              "type": "round_box",
+              "op": "union",
+              "center": [
+                0.05,
+                0.15,
+                0.0
+              ],
+              "half_extents": [
+                0.24,
+                0.045,
+                0.22
+              ],
+              "rad": 0.018,
+              "euler": [
+                0.0,
+                0.0,
+                -0.22
+              ],
+              "mat": "antique_gold"
+            },
+            {
+              "type": "cone",
+              "op": "union",
+              "euler_origin": [
+                0.14,
+                0.18,
+                0.0
+              ],
+              "euler": [
+                0.0,
+                0.0,
+                -0.45
+              ],
+              "base_center": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "height": 0.28,
+              "r_base": 0.065,
+              "r_tip": 0.008,
+              "mat": "forged_iron"
+            },
+            {
+              "type": "octahedron",
+              "op": "union",
+              "center": [
+                0.06,
+                0.06,
+                0.21
+              ],
+              "size": 0.062,
+              "mat": "ember_core"
+            },
+            {
+              "type": "tapered_capsule",
+              "op": "union",
+              "a": [
+                0.0,
+                -0.02,
+                0.0
+              ],
+              "b": [
+                0.12,
+                -0.38,
+                0.2
+              ],
+              "ra": 0.105,
+              "rb": 0.092,
+              "mat": "abyss_slate"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "op": "union",
+          "attach_bone": "r_hand",
+          "children": [
+            {
+              "type": "round_box",
+              "center": [
+                0.0,
+                0.06,
+                0.0
+              ],
+              "half_extents": [
+                0.125,
+                0.14,
+                0.125
+              ],
+              "rad": 0.036,
+              "mat": "forged_iron"
+            },
+            {
+              "type": "round_box",
+              "op": "union",
+              "center": [
+                0.0,
+                -0.06,
+                0.04
+              ],
+              "half_extents": [
+                0.115,
+                0.11,
+                0.12
+              ],
+              "rad": 0.035,
+              "mat": "basalt_stone"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ashen_greatsword",
+      "type": "group",
+      "op": "union",
+      "attach_bone": "sword",
+      "children": [
+        {
+          "type": "tapered_capsule",
+          "a": [
+            0.0,
+            -0.32,
+            0.0
+          ],
+          "b": [
+            0.0,
+            0.14,
+            0.0
+          ],
+          "ra": 0.032,
+          "rb": 0.036,
+          "mat": "void_under"
+        },
+        {
+          "type": "octahedron",
+          "op": "union",
+          "center": [
+            0.0,
+            -0.36,
+            0.0
+          ],
+          "size": 0.072,
+          "mat": "antique_gold"
+        },
+        {
+          "type": "round_box",
+          "op": "union",
+          "center": [
+            0.0,
+            0.16,
+            0.0
+          ],
+          "half_extents": [
+            0.24,
+            0.048,
+            0.056
+          ],
+          "rad": 0.018,
+          "mat": "antique_gold"
+        },
+        {
+          "type": "octahedron",
+          "op": "union",
+          "center": [
+            0.0,
+            0.16,
+            0.055
+          ],
+          "size": 0.055,
+          "mat": "ember_core"
+        },
+        {
+          "type": "round_box",
+          "op": "union",
+          "center": [
+            0.0,
+            0.68,
+            0.0
+          ],
+          "half_extents": [
+            0.105,
+            0.5,
+            0.026
+          ],
+          "rad": 0.012,
+          "mat": "forged_iron"
+        },
+        {
+          "type": "round_box",
+          "op": "union",
+          "center": [
+            0.0,
+            0.66,
+            0.022
+          ],
+          "half_extents": [
+            0.024,
+            0.42,
+            0.012
+          ],
+          "rad": 0.006,
+          "mat": "ember_core"
+        },
+        {
+          "type": "round_box",
+          "op": "union",
+          "center": [
+            0.0,
+            0.66,
+            -0.022
+          ],
+          "half_extents": [
+            0.024,
+            0.42,
+            0.012
+          ],
+          "rad": 0.006,
+          "mat": "ember_core"
+        },
+        {
+          "type": "cone",
+          "op": "union",
+          "base_center": [
+            0.0,
+            1.16,
+            0.0
+          ],
+          "height": 0.28,
+          "r_base": 0.105,
+          "r_tip": 0.008,
+          "mat": "forged_iron"
+        }
+      ]
+    },
+    {
+      "id": "legs_and_greaves",
+      "type": "group",
+      "op": "union",
+      "children": [
+        {
+          "type": "tapered_capsule",
+          "a": "@hips",
+          "b": "@l_foot",
+          "ra": 0.135,
+          "rb": 0.115,
+          "mat": "abyss_slate"
+        },
+        {
+          "type": "tapered_capsule",
+          "op": "union",
+          "a": "@hips",
+          "b": "@r_foot",
+          "ra": 0.135,
+          "rb": 0.115,
+          "mat": "abyss_slate"
+        },
+        {
+          "type": "group",
+          "op": "union",
+          "attach_bone": "l_foot",
+          "children": [
+            {
+              "type": "round_box",
+              "center": [
+                0.0,
+                0.02,
+                0.06
+              ],
+              "half_extents": [
+                0.135,
+                0.095,
+                0.18
+              ],
+              "rad": 0.032,
+              "mat": "basalt_stone"
+            },
+            {
+              "type": "round_box",
+              "op": "union",
+              "center": [
+                0.0,
+                0.18,
+                0.02
+              ],
+              "half_extents": [
+                0.13,
+                0.14,
+                0.14
+              ],
+              "rad": 0.035,
+              "mat": "basalt_stone"
+            },
+            {
+              "type": "round_box",
+              "op": "union",
+              "center": [
+                0.0,
+                0.28,
+                0.04
+              ],
+              "half_extents": [
+                0.145,
+                0.04,
+                0.15
+              ],
+              "rad": 0.015,
+              "mat": "antique_gold"
+            },
+            {
+              "type": "octahedron",
+              "op": "union",
+              "center": [
+                0.0,
+                0.28,
+                0.19
+              ],
+              "size": 0.062,
+              "mat": "forged_iron"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "op": "union",
+          "attach_bone": "r_foot",
+          "children": [
+            {
+              "type": "round_box",
+              "center": [
+                0.0,
+                0.02,
+                0.06
+              ],
+              "half_extents": [
+                0.135,
+                0.095,
+                0.18
+              ],
+              "rad": 0.032,
+              "mat": "basalt_stone"
+            },
+            {
+              "type": "round_box",
+              "op": "union",
+              "center": [
+                0.0,
+                0.18,
+                0.02
+              ],
+              "half_extents": [
+                0.13,
+                0.14,
+                0.14
+              ],
+              "rad": 0.035,
+              "mat": "basalt_stone"
+            },
+            {
+              "type": "round_box",
+              "op": "union",
+              "center": [
+                0.0,
+                0.28,
+                0.04
+              ],
+              "half_extents": [
+                0.145,
+                0.04,
+                0.15
+              ],
+              "rad": 0.015,
+              "mat": "antique_gold"
+            },
+            {
+              "type": "octahedron",
+              "op": "union",
+              "center": [
+                0.0,
+                0.28,
+                0.19
+              ],
+              "size": 0.062,
+              "mat": "forged_iron"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "name": "solar_archmage",
+  "display_zh": "初火大祭司",
+  "role_zh": "主角·圣焰法系",
+  "category": "hero",
+  "rig": "declarative",
+  "grounded": true,
+  "pixel_size": 48,
+  "params": {},
+  "animations": {
+    "idle": { "frames": 6, "fps": 10 },
+    "walk": { "frames": 6, "fps": 12 },
+    "attack": { "frames": 6, "fps": 12 }
+  },
+  "materials": {
+    "ivory_robe":   { "base": "#EDE4D3", "metallic": 0.10, "roughness": 0.68, "rim": "#FFF8E4", "pattern": "fabric_wave", "pattern_scale": 4.2 },
+    "crimson_sash": { "base": "#A8202C", "metallic": 0.14, "roughness": 0.58, "rim": "#FF7A66", "pattern": "fabric_wave", "pattern_scale": 4.8 },
+    "sun_gold":     { "base": "#E8B43C", "metallic": 0.88, "roughness": 0.22, "rim": "#FFF7C2", "pattern": "metal_edge",  "pattern_scale": 5.0 },
+    "shadow_hood":  { "base": "#1B1520", "metallic": 0.05, "roughness": 0.90, "rim": "#5A4458" },
+    "solar_core":   { "base": "#FFD45A", "metallic": 0.08, "roughness": 0.12, "emissive": [1.35, 0.86, 0.22], "rim": "#FFFFFF", "pattern": "crystal_band", "pattern_scale": 5.5 },
+    "dark_bronze":  { "base": "#3B2A24", "metallic": 0.45, "roughness": 0.48, "rim": "#9E7860" }
+  },
+  "skeleton": {
+    "bones": [
+      { "name": "hips",   "pos": [0.0, 0.44, 0.0],    "rot": [0.0, 0.0, 0.0] },
+      { "name": "chest",  "parent": "hips",  "pos": [0.0, 0.34, 0.0],  "rot": [0.0, 0.0, 0.0] },
+      { "name": "head",   "parent": "chest", "pos": [0.0, 0.28, 0.01], "rot": [0.0, 0.0, 0.0] },
+      { "name": "halo",   "parent": "head",  "pos": [0.0, 0.18, -0.14],"rot": [0.0, 0.0, 0.0] },
+      { "name": "l_arm",  "parent": "chest", "pos": [-0.21, 0.16, 0.02],"rot": [0.22, 0.0, -0.22] },
+      { "name": "r_arm",  "parent": "chest", "pos": [0.21, 0.16, 0.04], "rot": [0.28, 0.0, 0.18] },
+      { "name": "staff",  "parent": "r_arm", "pos": [0.04, -0.22, 0.18],"rot": [-0.20, 0.0, 0.0] },
+      { "name": "l_foot", "pos": [-0.10, 0.06, 0.02], "rot": [0.0, 0.0, 0.0] },
+      { "name": "r_foot", "pos": [0.10, 0.06, -0.02], "rot": [0.0, 0.0, 0.0] }
+    ],
+    "scalars": {
+      "orb_scale": 0.105,
+      "casting": 0.0
+    }
+  },
+  "tracks": {
+    "idle": [
+      { "target": "bone:hips.pos.y",   "wave": "sin", "amp": 0.022, "freq": 1.0 },
+      { "target": "bone:halo.pos.y",   "wave": "cos", "amp": 0.025, "freq": 1.0 },
+      { "target": "bone:halo.rot.z",   "wave": "sin", "amp": 0.14,  "freq": 1.0 },
+      { "target": "bone:l_arm.rot.x",  "wave": "sin", "amp": 0.08,  "freq": 1.0, "phase": 0.25 },
+      { "target": "bone:r_arm.rot.x",  "wave": "sin", "amp": -0.06, "freq": 1.0 }
+    ],
+    "walk": [
+      { "target": "bone:hips.pos.y",   "wave": "sin", "amp": 0.036, "freq": 2.0 },
+      { "target": "bone:chest.rot.x",  "wave": "sin", "amp": 0.05,  "freq": 2.0, "bias": -0.08 },
+      { "target": "bone:l_arm.rot.x",  "wave": "sin", "amp": 0.34,  "freq": 1.0 },
+      { "target": "bone:r_arm.rot.x",  "wave": "sin", "amp": -0.24, "freq": 1.0 },
+      { "target": "bone:l_foot.pos.z", "wave": "sin", "amp": 0.14,  "freq": 1.0 },
+      { "target": "bone:r_foot.pos.z", "wave": "sin", "amp": -0.14, "freq": 1.0 },
+      { "target": "bone:l_foot.pos.y", "wave": "pos_sin", "amp": 0.08, "freq": 1.0 },
+      { "target": "bone:r_foot.pos.y", "wave": "pos_sin", "amp": 0.08, "freq": 1.0, "phase": 0.5 }
+    ],
+    "attack": [
+      { "target": "bone:chest.rot.x",  "keys": [[0.0, 0.0], [0.30, 0.18], [0.60, -0.22], [1.0, 0.0]] },
+      { "target": "bone:r_arm.rot.x",  "keys": [[0.0, 0.28], [0.30, 0.95], [0.58, -0.82], [1.0, 0.28]] },
+      { "target": "bone:l_arm.rot.x",  "keys": [[0.0, 0.22], [0.32, 0.62], [0.60, -0.70], [1.0, 0.22]] },
+      { "target": "scalar:orb_scale",  "keys": [[0.0, 0.105], [0.35, 0.135], [0.58, 0.175], [1.0, 0.105]] },
+      { "target": "scalar:casting",    "mode": "set", "keys": [[0.0, 0.0], [0.40, 0.0], [0.44, 1.0], [0.76, 1.0], [0.80, 0.0], [1.0, 0.0]] }
+    ]
+  },
+  "hurtbox": [[-0.36, 0.0, -0.34], [0.36, 1.56, 0.34]],
+  "parts": [
+    {
+      "id": "robe_body",
+      "type": "group",
+      "children": [
+        { "type": "cone", "attach_bone": "hips", "base_center": [0.0, -0.38, 0.0], "height": 0.44, "r_base": 0.27, "r_tip": 0.15, "mat": "ivory_robe" },
+        { "type": "tapered_capsule", "op": "union", "a": "@hips", "b": "@chest", "ra": 0.15, "rb": 0.185, "mat": "ivory_robe" },
+        { "type": "torus", "op": "union", "attach_bone": "hips", "euler": [1.57, 0.0, 0.0], "center": [0.0, -0.02, 0.0], "major_r": 0.16, "minor_r": 0.028, "mat": "sun_gold" },
+        { "type": "round_box", "op": "union", "attach_bone": "chest", "center": [0.0, 0.01, 0.17], "half_extents": [0.06, 0.16, 0.024], "rad": 0.012, "mat": "crimson_sash" },
+        { "type": "octahedron", "op": "union", "attach_bone": "chest", "center": [0.0, 0.08, 0.19], "size": 0.055, "mat": "solar_core" },
+        { "type": "ellipsoid", "op": "union", "attach_bone": "chest", "center": [0.0, 0.15, 0.0], "radii": [0.28, 0.095, 0.19], "mat": "crimson_sash" },
+        {
+          "type": "group",
+          "op": "union",
+          "attach_bone": "chest",
+          "mirror_x": true,
+          "children": [
+            { "type": "round_box", "center": [0.22, 0.16, 0.01], "half_extents": [0.09, 0.048, 0.088], "rad": 0.022, "mat": "sun_gold" },
+            { "type": "cone", "op": "union", "euler": [0.0, 0.0, -0.5], "base_center": [0.26, 0.20, 0.0], "height": 0.12, "r_base": 0.036, "r_tip": 0.006, "mat": "sun_gold" }
+          ]
+        },
+        {
+          "type": "cape_sheet",
+          "op": "union",
+          "attach_bone": "chest",
+          "anchor": [0.0, 0.14, -0.08],
+          "drop_len": 0.68,
+          "top_hw": 0.17,
+          "bot_hw": 0.32,
+          "z_curve_amp": 0.18,
+          "wave_amp": 0.048,
+          "wave_phase": "@cape_phase",
+          "mat": "crimson_sash"
+        }
+      ]
+    },
+    {
+      "id": "head_and_crown",
+      "type": "group",
+      "op": "union",
+      "attach_bone": "head",
+      "children": [
+        { "type": "sphere", "center": [0.0, 0.03, 0.02], "r": 0.142, "mat": "shadow_hood" },
+        { "type": "ellipsoid", "op": "union", "center": [0.0, 0.06, -0.03], "radii": [0.185, 0.19, 0.18], "mat": "ivory_robe" },
+        { "type": "sphere", "op": "sub", "center": [0.0, 0.03, 0.14], "r": 0.12, "mat": "ivory_robe" },
+        {
+          "type": "group",
+          "op": "union",
+          "mirror_x": true,
+          "children": [
+            { "type": "ellipsoid", "center": [0.048, 0.03, 0.138], "radii": [0.030, 0.018, 0.022], "mat": "solar_core" }
+          ]
+        },
+        { "type": "torus", "op": "union", "euler_origin": [0.0, 0.17, 0.0], "euler": [1.57, 0.0, 0.0], "center": [0.0, 0.0, 0.0], "major_r": 0.165, "minor_r": 0.024, "mat": "sun_gold" },
+        { "type": "cone", "op": "union", "base_center": [0.0, 0.18, 0.14], "height": 0.15, "r_base": 0.042, "r_tip": 0.008, "mat": "sun_gold" },
+        { "type": "octahedron", "op": "union", "center": [0.0, 0.20, 0.16], "size": 0.042, "mat": "solar_core" }
+      ]
+    },
+    {
+      "id": "sun_halo",
+      "type": "group",
+      "op": "union",
+      "attach_bone": "halo",
+      "children": [
+        { "type": "torus", "euler_origin": [0.0, 0.0, 0.0], "euler": [1.57, 0.0, 0.0], "center": [0.0, 0.0, 0.0], "major_r": 0.25, "minor_r": 0.024, "mat": "sun_gold" },
+        { "type": "cone", "op": "union", "base_center": [0.0, 0.24, 0.0], "height": 0.11, "r_base": 0.032, "r_tip": 0.006, "mat": "solar_core" },
+        { "type": "cone", "op": "union", "mirror_x": true, "euler_origin": [0.18, 0.17, 0.0], "euler": [0.0, 0.0, -0.78], "base_center": [0.0, 0.0, 0.0], "height": 0.11, "r_base": 0.028, "r_tip": 0.005, "mat": "sun_gold" }
+      ]
+    },
+    {
+      "id": "arms_and_staff",
+      "type": "group",
+      "op": "union",
+      "children": [
+        { "type": "tapered_capsule", "attach_bone": "l_arm", "a": [0.0, 0.0, 0.0], "b": [-0.04, -0.22, 0.18], "ra": 0.068, "rb": 0.054, "mat": "ivory_robe" },
+        { "type": "sphere", "op": "union", "attach_bone": "l_arm", "center": [-0.04, -0.24, 0.22], "r": 0.055, "mat": "sun_gold" },
+        { "type": "octahedron", "op": "union", "when": ["==", "@casting", 1.0], "attach_bone": "l_arm", "center": [-0.04, -0.22, 0.35], "size": 0.085, "mat": "solar_core" },
+        { "type": "tapered_capsule", "op": "union", "attach_bone": "r_arm", "a": [0.0, 0.0, 0.0], "b": [0.04, -0.22, 0.18], "ra": 0.068, "rb": 0.054, "mat": "ivory_robe" },
+        { "type": "sphere", "op": "union", "attach_bone": "r_arm", "center": [0.04, -0.22, 0.18], "r": 0.055, "mat": "sun_gold" },
+        {
+          "type": "group",
+          "op": "union",
+          "attach_bone": "staff",
+          "children": [
+            { "type": "tapered_capsule", "a": [0.0, -0.34, -0.10], "b": [0.0, 0.64, 0.22], "ra": 0.026, "rb": 0.034, "mat": "dark_bronze" },
+            { "type": "torus", "op": "union", "euler_origin": [0.0, 0.68, 0.24], "euler": [0.35, 0.0, 0.0], "center": [0.0, 0.0, 0.0], "major_r": 0.125, "minor_r": 0.024, "mat": "sun_gold" },
+            { "type": "octahedron", "op": "union", "center": [0.0, 0.68, 0.24], "size": "@orb_scale", "mat": "solar_core" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "boots",
+      "type": "group",
+      "op": "union",
+      "children": [
+        { "type": "round_box", "attach_bone": "l_foot", "center": [0.0, -0.02, 0.04], "half_extents": [0.055, 0.042, 0.09], "rad": 0.018, "mat": "dark_bronze" },
+        { "type": "round_box", "op": "union", "attach_bone": "r_foot", "center": [0.0, -0.02, 0.04], "half_extents": [0.055, 0.042, 0.09], "rad": 0.018, "mat": "dark_bronze" }
+      ]
+    }
+  ]
+}

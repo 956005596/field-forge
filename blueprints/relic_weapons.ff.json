@@ -1,0 +1,96 @@
+{
+  "name": "relic_weapons",
+  "display_zh": "神兵与法器生成器",
+  "category": "weapon",
+  "rig": "static",
+  "params": {
+    "kind": "ember_greatsword"
+  },
+  "critic": {
+    "ground_lock": false,
+    "auto_frame": true,
+    "target_contrast": 2.4
+  },
+  "genome_space": {
+    "presets": [
+      {
+        "id": "weapon_01_greatsword",
+        "display_zh": "01 · 余烬大剑",
+        "display_en": "Ember Greatsword",
+        "params": { "kind": "ember_greatsword" }
+      },
+      {
+        "id": "weapon_02_waraxe",
+        "display_zh": "02 · 极寒战斧",
+        "display_en": "Frost War-Axe",
+        "params": { "kind": "frost_waraxe" }
+      },
+      {
+        "id": "weapon_03_staff",
+        "display_zh": "03 · 星界法杖",
+        "display_en": "Arcane Staff",
+        "params": { "kind": "arcane_staff" }
+      },
+      {
+        "id": "weapon_04_shield",
+        "display_zh": "04 · 符文重盾",
+        "display_en": "Runic Shield",
+        "params": { "kind": "runic_shield" }
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "ember_greatsword",
+      "type": "group",
+      "when": ["==", "$kind", "ember_greatsword"],
+      "euler": [-1.25, 0.0, 0.45],
+      "children": [
+        { "type": "capsule", "a": [0, 0, -0.45], "b": [0, 0, -0.10], "r": 0.036, "mat": "leather" },
+        { "type": "octahedron", "op": "union", "center": [0, 0, -0.49], "size": 0.075, "mat": "trim_gold" },
+        { "type": "round_box", "op": "union", "center": [0, 0, -0.08], "half_extents": [0.24, 0.04, 0.04], "rad": 0.015, "mat": "trim_gold" },
+        { "type": "blade", "op": "union", "origin": [0, 0, 0], "z_start": -0.05, "z_end": 1.15, "base_width": 0.115, "tip_taper": 0.68, "thickness": 0.028, "mat": "dark_steel" },
+        { "type": "capsule", "op": "union", "a": [0, 0, 0.02], "b": [0, 0, 0.92], "r": 0.032, "mat": "glow_ember" }
+      ]
+    },
+    {
+      "id": "frost_waraxe",
+      "type": "group",
+      "when": ["==", "$kind", "frost_waraxe"],
+      "euler": [0, 0.35, -0.35],
+      "children": [
+        { "type": "tapered_capsule", "a": [0, -0.75, 0], "b": [0, 0.62, 0], "ra": 0.036, "rb": 0.044, "mat": "wood_char" },
+        { "type": "round_box", "op": "union", "center": [0, 0.42, 0], "half_extents": [0.08, 0.14, 0.06], "rad": 0.02, "mat": "frost_stone" },
+        { "type": "axe_head", "op": "union", "origin": [0.0, 0.42, 0], "r_outer": 0.44, "r_inner": 0.05, "half_thick": 0.034, "angle_span": 0.72, "mat": "frost_ice" },
+        { "type": "axe_head", "op": "union", "euler": [0, 3.14159, 0], "origin": [0.0, 0.42, 0], "r_outer": 0.32, "r_inner": 0.05, "half_thick": 0.030, "angle_span": 0.65, "mat": "dark_steel" },
+        { "type": "cone", "op": "union", "base_center": [0, 0.56, 0], "height": 0.28, "r_base": 0.065, "r_tip": 0.006, "mat": "frost_ice" }
+      ]
+    },
+    {
+      "id": "arcane_staff",
+      "type": "group",
+      "when": ["==", "$kind", "arcane_staff"],
+      "euler": [0, 0.25, -0.30],
+      "children": [
+        { "type": "tapered_capsule", "a": [0, -0.82, 0], "b": [0, 0.48, 0], "ra": 0.032, "rb": 0.048, "mat": "void_shell" },
+        { "type": "torus", "op": "union", "euler_origin": [0, 0.64, 0], "euler": [1.57, 0, 0], "center": [0, 0, 0], "major_r": 0.21, "minor_r": 0.032, "mat": "trim_gold" },
+        { "type": "octahedron", "op": "union", "center": [0, 0.64, 0], "size": 0.13, "mat": "void_violet" },
+        { "type": "cone", "op": "union", "mirror_x": true, "euler_origin": [0.16, 0.56, 0], "euler": [0, 0, -0.35], "base_center": [0, 0, 0], "height": 0.26, "r_base": 0.045, "r_tip": 0.005, "mat": "trim_gold" }
+      ]
+    },
+    {
+      "id": "runic_shield",
+      "type": "group",
+      "when": ["==", "$kind", "runic_shield"],
+      "euler": [0.12, -0.25, 0],
+      "children": [
+        { "type": "round_box", "center": [0, 0, 0], "half_extents": [0.42, 0.54, 0.06], "rad": 0.04, "mat": "dark_steel" },
+        { "type": "round_box", "op": "union", "center": [0, 0, 0.02], "half_extents": [0.45, 0.57, 0.03], "rad": 0.02, "mat": "trim_gold" },
+        { "type": "round_box", "op": "sub", "center": [0, 0, 0.05], "half_extents": [0.34, 0.46, 0.05], "rad": 0.02, "mat": "trim_gold" },
+        { "type": "round_box", "op": "union", "center": [0, 0, 0.01], "half_extents": [0.35, 0.47, 0.04], "rad": 0.02, "mat": "obsidian" },
+        { "type": "octahedron", "op": "union", "center": [0, 0.04, 0.08], "size": 0.16, "mat": "arcane_gold" },
+        { "type": "torus", "op": "union", "euler_origin": [0, 0.04, 0.06], "euler": [1.57, 0, 0], "center": [0, 0, 0], "major_r": 0.23, "minor_r": 0.024, "mat": "trim_gold" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>猎魂图鉴 · 无尽猎魂</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#f5d798;--line:#594534;--ivory:#fff4e0}
+body{margin:0;min-height:100dvh;display:grid;align-items:center;background:radial-gradient(ellipse at 50% 0%,#272238,#101120 49%,#080812 90%);color:var(--ivory);font:14px system-ui,"PingFang SC",sans-serif}
+main{width:min(100%,1360px,calc((100dvh - 194px)*1.90));min-width:min(760px,100%);margin:auto;padding:clamp(16px,3.1vh,40px) clamp(14px,3vw,46px) 18px}
+header{text-align:center;margin-bottom:clamp(14px,2.2vh,24px)}
+h1{margin:0;display:flex;align-items:center;justify-content:center;gap:18px;letter-spacing:.2em;text-indent:.2em;font:600 clamp(26px,4.2vh,42px)/1.35 "Songti SC",STSong,serif;text-shadow:0 2px 12px #000}
+h1 svg{width:clamp(44px,10vw,114px);fill:var(--gold)}
+h1 svg:last-child{transform:rotate(180deg)}
+header p{font-size:13px;margin:6px auto 0;color:#c4bdcc;letter-spacing:.12em}
+#roster{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.4vw,18px)}
+a{position:relative;isolation:isolate;overflow:hidden;display:block;color:inherit;text-decoration:none;aspect-ratio:1.27;border-radius:12px;border:1px solid color-mix(in srgb,var(--accent) 45%,#25182e);box-shadow:0 7px 18px #0005;
+ background:linear-gradient(174deg,var(--base),var(--sky) 24%,var(--mist) 69%,var(--base) 82%)}
+a:focus-visible,a:hover{outline:2px solid var(--accent);outline-offset:2px}
+a:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 64%,#09091633 72%,#070814db 89%,#080814 100%);box-shadow:inset 0 2px 36px 1px #08061985}
+.halo{position:absolute;width:46%;aspect-ratio:1;border-radius:50%;top:7%;left:27%;background:linear-gradient(135deg,var(--accent),var(--mist));box-shadow:0 0 22px var(--mist),0 0 64px var(--mist);opacity:.85}
+.halo:before,.halo:after{content:"";position:absolute;inset:-7%;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:50%}
+.halo:after{inset:-12%;border-style:dashed;opacity:.45}
+.land{position:absolute;inset:0;width:100%;height:100%;fill:var(--base)}
+canvas{position:absolute;inset:-4% 0 auto;width:100%;height:88%;object-fit:contain;filter:drop-shadow(0 5px 3px #0605106b)}
+.family{position:absolute;top:7%;left:5%;font-size:12px;letter-spacing:.12em;color:var(--accent);text-shadow:0 2px 4px #090817;z-index:1}
+.arrow{position:absolute;top:6%;right:5%;width:18px;height:18px;stroke:var(--accent);stroke-width:1.5;fill:none;z-index:1}
+.caption{position:absolute;left:6%;right:6%;bottom:5%;z-index:2;display:flex;align-items:baseline;justify-content:space-between;gap:3px;text-shadow:0 2px 5px #090611}
+strong{font:600 clamp(18px,1.7vw,26px)/1.2 "Songti SC",STSong,serif;letter-spacing:.11em}
+.move{font-size:13px;color:var(--accent);letter-spacing:.08em}
+footer{display:flex;gap:clamp(12px,3vw,36px);align-items:center;justify-content:center;margin:clamp(14px,2.8vh,30px) auto 0}
+button,select{border:0;font:inherit;background:none;color:#cbc6d0;cursor:pointer;min-height:42px;min-width:42px;touch-action:manipulation}
+button:focus-visible,select:focus-visible{outline:2px solid var(--gold)}
+#play{display:grid;place-items:center;color:#2c1b26;background:linear-gradient(#fff1c7,#e8aa5b);border-radius:50%;box-shadow:0 0 18px #f7b55325}
+#play svg{width:18px;fill:currentColor}
+#tabs{display:flex;gap:1px;border-radius:10px;border:1px solid #534251;background:#131323;padding:3px}
+#tabs button{border-radius:7px;min-height:36px;min-width:clamp(54px,10vw,88px)}
+#tabs button[aria-pressed=true]{background:#40313b;color:#ffdd9c;box-shadow:inset 0 0 0 1px #856342}
+select{padding:0 3px;color:var(--gold)}option{background:#141021}
+[hidden]{display:none!important}
+#notice{position:fixed;inset:0;display:grid;place-items:center;background:#0a0b17;z-index:3;color:var(--gold)}
+@media(max-aspect-ratio:1/1){
+  main{max-width:min(860px,calc((100dvh - 165px)*.65));min-width:min(100%,365px);padding:clamp(12px,2.5vh,26px) 3.4vw max(12px,env(safe-area-inset-bottom))}
+  #roster{grid-template-columns:repeat(2,1fr);gap:2.8vw}
+  a{aspect-ratio:.92;border-radius:10px}
+  .caption{align-items:center;flex-direction:column;bottom:5%}
+  strong{font-size:clamp(17px,4.6vw,25px);letter-spacing:.12em;text-indent:.12em}
+  .move,.family{font-size:clamp(11px,2.65vw,14px)}
+  .family{top:6%;left:7%}.arrow{width:14px;right:6%}
+  header p{font-size:12px}canvas{height:79%;top:1%}footer{margin-top:2vh;gap:3vw}
+  h1{font-size:27px}.halo{top:17%;width:53%;left:23.5%}
+}
+@media(max-height:750px) and (orientation:portrait){
+  main{min-width:min(100%,312px);padding-top:10px}
+  header{margin-bottom:10px}header p{margin-top:2px}
+  #roster{gap:8px}a{aspect-ratio:1.05}.caption{bottom:4%;gap:1px}
+  strong{font-size:16px}canvas{top:-2%}footer{margin-top:10px}
+}
+@media(max-height:600px) and (orientation:portrait){
+  a{aspect-ratio:1.15}h1{font-size:22px}header p{font-size:11px}button,select{min-height:38px}
+  .move{display:none}.family{font-size:10px}canvas{top:0;height:81%}
+}
+@media(orientation:landscape) and (max-height:620px){
+  main{width:min(100%,calc((100dvh - 110px)*2.48));min-width:min(100%,500px);padding:5px 14px}
+  header{margin-bottom:6px}h1{font-size:20px}header p{display:none}
+  #roster{gap:8px}a{aspect-ratio:1.55;border-radius:8px}
+  .caption{align-items:center;justify-content:center;bottom:4%}
+  .family{font-size:10px}.arrow{width:12px}.move{display:none}
+  strong{font-size:clamp(14px,3.6vh,20px)}
+  footer{margin-top:6px}canvas{top:-2%;height:86%}
+  button,select{min-height:36px}#play{width:36px;min-width:36px}#tabs button{min-height:30px}
+}
+</style></head>
+<body><main>
+<header>
+<h1><svg viewBox="0 0 105 12" aria-hidden="true"><path d="M0 6 78 5 88 2 93 6 88 10 78 7ZM94 6 99 1 104 6 99 11Z"/></svg>猎魂图鉴<svg viewBox="0 0 105 12" aria-hidden="true"><path d="M0 6 78 5 88 2 93 6 88 10 78 7ZM94 6 99 1 104 6 99 11Z"/></svg></h1>
+<p>点选首领，查看招式与千连击演练</p>
+</header>
+<section aria-label="首领" id="roster"></section>
+<template id="entry">
+<a><div class="halo"></div>
+<svg aria-hidden="true" class="land" viewBox="0 0 400 310" preserveAspectRatio="none">
+<path opacity=".25" d="M0 111 33 129 67 76 100 142 150 118 199 164 236 132 268 146 320 78 352 118 393 64 400 80V310H0Z"/>
+<path opacity=".45" d="M0 66 34 130 46 119 104 195 135 175 200 213 263 179 300 188 362 113 371 131 400 88V310H0Z"/>
+<path opacity=".78" d="M0 125 11 146 14 172 19 110 24 147 29 139 35 186 49 168 55 197 91 221 156 235 299 211 327 222 364 173 371 134 377 141 386 86 393 158 400 126V310H0Z"/>
+<path fill="var(--mist)" d="M0 238 83 218 185 204 254 221 325 213 400 231V310H0Z"/>
+<path fill="var(--accent)" opacity=".5" d="M0 238 83 218 185 204 121 222 157 219 39 244ZM268 225 325 213 400 231 309 226 347 235 224 243Z"/>
+<path d="M0 229 75 244 97 242 159 265 283 239 270 251 400 230V310H0Z"/>
+<ellipse cx="200" cy="218" rx="133" ry="14" opacity=".4"/>
+</svg>
+<span class="family"></span>
+<svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4H6M16 4V14"/></svg>
+<canvas width="300" height="240"></canvas>
+<div class="caption"><strong></strong><span class="move"></span></div>
+</a></template>
+<footer>
+<button id="play" aria-label="暂停"><svg id="pause" viewBox="0 0 20 20"><path d="M4 2H8V18H4ZM12 2H16V18H12Z"/></svg><svg hidden id="resume" viewBox="0 0 20 20"><path d="M4 2V18L18 10Z"/></svg></button>
+<div id="tabs" role="group" aria-label="动作"><button data-key="both" aria-pressed="true">连播</button><button data-key="idle">待机</button><button data-key="attack">攻击</button></div>
+<select id="rate" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option></select>
+</footer>
+<div id="notice" role="status">正在载入猎魂图鉴…</div>
+</main>
+<script>
+(async()=>{
+  const cards=/*cards*/;
+  const el=id=>document.getElementById(id);
+  let mode='both',playing=true,last=0,position=0;
+  for(const card of cards){
+    const a=el('entry').content.firstElementChild.cloneNode(true);
+    a.href=card.id+'.html';
+    a.setAttribute('aria-label',card.name+' · '+card.move);
+    for(const prop of ['sky','accent','mist','base'])a.style.setProperty('--'+prop,card[prop]);
+    for(const prop of ['family','move'])a.querySelector('.'+prop).textContent=card[prop];
+    a.querySelector('strong').textContent=card.name;
+    card.ctx=a.querySelector('canvas').getContext('2d');
+    el('roster').append(a);
+  }
+  const frames=cards.flatMap(c=>Object.values(c.clips).flatMap(clip=>clip.frames));
+  await Promise.all(frames.map(async f=>{
+    const img=new Image();
+    img.src=f.url;delete f.url;await img.decode();f.img=img;
+  }));
+  function render(){
+    const idle=mode==='idle'||(mode==='both'&&position<2);
+    for(const c of cards){
+      const clip=idle?c.clips.idle:c.clips.attack;
+      const time=idle?position:position%1;
+      const f=clip.frames.findLast(v=>v.index<=time*clip.fps+1.e-5);
+      if(f===c.current)continue;
+      c.current=f;
+      c.ctx.clearRect(0,0,300,240);c.ctx.drawImage(f.img,0,0);
+    }
+  }
+  function tick(now){
+    if(playing&&last){
+      const length=mode==='both'?3:mode==='idle'?2:1;
+      position=(position+Math.max(0,now-last)*.001*el('rate').value)%length;
+      render();
+    }
+    last=now;requestAnimationFrame(tick);
+  }
+  function play(value){
+    playing=value;last=0;el('play').setAttribute('aria-label',playing?'暂停':'播放');
+    el('pause').toggleAttribute('hidden',!playing);el('resume').toggleAttribute('hidden',playing);
+  }
+  el('tabs').onclick=e=>{
+    if(!e.target.dataset.key)return;
+    mode=e.target.dataset.key;position=0;
+    for(const b of el('tabs').children)b.setAttribute('aria-pressed',b===e.target);
+    play(true);render();
+  };
+  el('play').onclick=()=>play(!playing);
+  document.addEventListener('visibilitychange',()=>{last=0});
+  render();el('notice').hidden=true;requestAnimationFrame(tick);
+})().catch(e=>{document.getElementById('notice').textContent='图鉴载入失败 · '+e.message});
+</script></body></html>

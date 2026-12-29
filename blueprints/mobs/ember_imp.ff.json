@@ -1,0 +1,161 @@
+{
+  "name": "ember_imp",
+  "display_zh": "烈焰法徒小鬼",
+  "role_zh": "地牢远程法怪",
+  "category": "mob",
+  "rig": "imp_caster",
+  "grounded": true,
+  "params": {},
+  "animations": {
+    "idle": { "frames": 6, "fps": 9 },
+    "walk": { "frames": 6, "fps": 12 },
+    "attack": { "frames": 6, "fps": 12 }
+  },
+  "parts": [
+    {
+      "id": "body_mantle",
+      "type": "group",
+      "children": [
+        { "type": "cone", "attach_bone": "hips", "base_center": [0, -0.24, -0.02], "height": 0.34, "r_base": 0.25, "r_tip": 0.15, "mat": "crimson_cape" },
+        { "type": "round_box", "op": "sub", "attach_bone": "hips", "center": [0, -0.15, 0.16], "half_extents": [0.11, 0.16, 0.15], "rad": 0.02, "mat": "crimson_cape" },
+        { "type": "tapered_capsule", "op": "union", "a": "@hips", "b": "@chest", "ra": 0.12, "rb": 0.16, "mat": "magma_crust" },
+        { "type": "ellipsoid", "op": "union", "attach_bone": "chest", "center": [0, 0.05, -0.01], "radii": [0.25, 0.10, 0.17], "mat": "crimson_cape" },
+        {
+          "type": "group",
+          "op": "union",
+          "attach_bone": "chest",
+          "mirror_x": true,
+          "children": [
+            { "type": "round_box", "center": [0.20, 0.06, 0.0], "half_extents": [0.075, 0.045, 0.075], "rad": 0.018, "mat": "trim_gold" },
+            { "type": "cone", "op": "union", "base_center": [0.23, 0.09, 0.0], "height": 0.11, "r_base": 0.036, "r_tip": 0.006, "mat": "trim_gold" }
+          ]
+        },
+        { "type": "torus", "op": "union", "attach_bone": "hips", "center": [0, 0.06, 0], "major_r": 0.165, "minor_r": 0.024, "mat": "trim_gold" },
+        { "type": "octahedron", "op": "union", "attach_bone": "chest", "center": [0, 0.04, 0.165], "size": 0.06, "mat": "magma_glow" },
+        {
+          "type": "cape_sheet",
+          "op": "union",
+          "attach_bone": "chest",
+          "anchor": [0, 0.06, -0.07],
+          "drop_len": 0.54,
+          "top_hw": 0.14,
+          "bot_hw": 0.27,
+          "z_curve_amp": 0.18,
+          "wave_amp": 0.045,
+          "wave_phase": "@cape_phase",
+          "mat": "crimson_cape"
+        }
+      ]
+    },
+    {
+      "id": "horned_head",
+      "type": "group",
+      "op": "union",
+      "attach_bone": "head",
+      "children": [
+        { "type": "ellipsoid", "center": [0, 0.04, -0.02], "radii": [0.185, 0.195, 0.195], "mat": "crimson_cape" },
+        { "type": "tapered_capsule", "op": "smin", "k": 0.05, "a": [0, 0.13, -0.08], "b": [0, 0.36, -0.35], "ra": 0.125, "rb": 0.02, "mat": "crimson_cape" },
+        { "type": "ellipsoid", "op": "sub", "center": [0, 0.01, 0.145], "radii": [0.13, 0.115, 0.11], "mat": "crimson_cape" },
+        { "type": "sphere", "op": "union", "center": [0, 0.01, 0.045], "r": 0.135, "mat": "magma_crust" },
+        { "type": "torus", "op": "union", "euler_origin": [0, 0.03, 0.08], "euler": [1.35, 0, 0], "center": [0, 0, 0], "major_r": 0.155, "minor_r": 0.02, "mat": "trim_gold" },
+        {
+          "type": "group",
+          "op": "union",
+          "mirror_x": true,
+          "children": [
+            { "type": "ellipsoid", "euler_origin": [0.055, 0.032, 0.16], "euler": [0, 0, -0.26], "center": [0, 0, 0], "radii": [0.035, 0.018, 0.022], "mat": "arcane_gold" }
+          ]
+        },
+        { "type": "octahedron", "op": "union", "mirror_x": true, "center": [0.034, -0.045, 0.16], "size": 0.02, "mat": "bone" },
+        { "type": "tapered_capsule", "op": "union", "mirror_x": true, "a": [0.14, 0.03, -0.01], "b": [0.31, 0.11, -0.07], "ra": 0.032, "rb": 0.008, "mat": "magma_crust" },
+        { "type": "sphere", "op": "union", "mirror_x": true, "center": [0.105, 0.15, 0.02], "r": 0.052, "mat": "trim_gold" },
+        { "type": "tapered_capsule", "op": "union", "mirror_x": true, "a": [0.10, 0.15, 0.02], "b": [0.24, 0.25, -0.03], "ra": 0.046, "rb": 0.030, "mat": "bone" },
+        { "type": "tapered_capsule", "op": "smin", "k": 0.018, "mirror_x": true, "a": [0.24, 0.25, -0.03], "b": [0.29, 0.43, 0.07], "ra": 0.030, "rb": 0.008, "mat": "bone" }
+      ]
+    },
+    {
+      "id": "wing_left",
+      "type": "group",
+      "op": "union",
+      "attach_bone": "l_wing",
+      "children": [
+        { "type": "tapered_capsule", "a": [0, 0, 0], "b": [-0.28, 0.24, -0.08], "ra": 0.036, "rb": 0.024, "mat": "obsidian" },
+        { "type": "tapered_capsule", "op": "union", "a": [-0.28, 0.24, -0.08], "b": [-0.48, 0.06, -0.14], "ra": 0.024, "rb": 0.012, "mat": "obsidian" },
+        { "type": "tapered_capsule", "op": "union", "a": [-0.28, 0.24, -0.08], "b": [-0.30, 0.34, -0.05], "ra": 0.022, "rb": 0.006, "mat": "bone" },
+        { "type": "tapered_capsule", "op": "union", "a": [-0.28, 0.24, -0.08], "b": [-0.24, -0.06, -0.11], "ra": 0.018, "rb": 0.008, "mat": "obsidian" },
+        { "type": "tapered_capsule", "op": "union", "a": [-0.04, 0.01, -0.01], "b": [-0.20, 0.14, -0.06], "ra": 0.014, "rb": 0.008, "mat": "magma_glow" },
+        { "type": "ellipsoid", "op": "union", "euler_origin": [-0.18, 0.07, -0.06], "euler": [0.18, 0.20, 0.48], "center": [0, 0, 0], "radii": [0.18, 0.10, 0.018], "mat": "crimson_cape" },
+        { "type": "ellipsoid", "op": "union", "euler_origin": [-0.34, 0.05, -0.11], "euler": [0.18, 0.24, -0.28], "center": [0, 0, 0], "radii": [0.15, 0.085, 0.016], "mat": "crimson_cape" }
+      ]
+    },
+    {
+      "id": "wing_right",
+      "type": "group",
+      "op": "union",
+      "attach_bone": "r_wing",
+      "children": [
+        { "type": "tapered_capsule", "a": [0, 0, 0], "b": [0.28, 0.24, -0.08], "ra": 0.036, "rb": 0.024, "mat": "obsidian" },
+        { "type": "tapered_capsule", "op": "union", "a": [0.28, 0.24, -0.08], "b": [0.48, 0.06, -0.14], "ra": 0.024, "rb": 0.012, "mat": "obsidian" },
+        { "type": "tapered_capsule", "op": "union", "a": [0.28, 0.24, -0.08], "b": [0.30, 0.34, -0.05], "ra": 0.022, "rb": 0.006, "mat": "bone" },
+        { "type": "tapered_capsule", "op": "union", "a": [0.28, 0.24, -0.08], "b": [0.24, -0.06, -0.11], "ra": 0.018, "rb": 0.008, "mat": "obsidian" },
+        { "type": "tapered_capsule", "op": "union", "a": [0.04, 0.01, -0.01], "b": [0.20, 0.14, -0.06], "ra": 0.014, "rb": 0.008, "mat": "magma_glow" },
+        { "type": "ellipsoid", "op": "union", "euler_origin": [0.18, 0.07, -0.06], "euler": [0.18, -0.20, -0.48], "center": [0, 0, 0], "radii": [0.18, 0.10, 0.018], "mat": "crimson_cape" },
+        { "type": "ellipsoid", "op": "union", "euler_origin": [0.34, 0.05, -0.11], "euler": [0.18, -0.24, 0.28], "center": [0, 0, 0], "radii": [0.15, 0.085, 0.016], "mat": "crimson_cape" }
+      ]
+    },
+    {
+      "id": "demon_tail",
+      "type": "group",
+      "op": "union",
+      "children": [
+        { "type": "tapered_capsule", "a": "@hips", "b": "@tail_1", "ra": 0.042, "rb": 0.032, "mat": "magma_crust" },
+        { "type": "tapered_capsule", "op": "smin", "k": 0.02, "a": "@tail_1", "b": "@tail_2", "ra": 0.032, "rb": 0.024, "mat": "magma_crust" },
+        { "type": "tapered_capsule", "op": "smin", "k": 0.02, "a": "@tail_2", "b": "@tail_tip", "ra": 0.024, "rb": 0.018, "mat": "magma_crust" },
+        { "type": "octahedron", "op": "union", "center": "@tail_tip", "size": 0.075, "mat": "magma_glow" }
+      ]
+    },
+    {
+      "id": "limbs",
+      "type": "group",
+      "op": "union",
+      "children": [
+        { "type": "tapered_capsule", "a": "@l_shoulder", "b": "@l_elbow", "ra": 0.052, "rb": 0.044, "mat": "magma_crust" },
+        { "type": "tapered_capsule", "op": "smin", "k": 0.018, "a": "@l_elbow", "b": "@l_hand", "ra": 0.044, "rb": 0.036, "mat": "magma_crust" },
+        { "type": "sphere", "op": "union", "center": "@l_hand", "r": 0.046, "mat": "trim_gold" },
+        { "type": "tapered_capsule", "op": "union", "a": "@r_shoulder", "b": "@r_elbow", "ra": 0.052, "rb": 0.044, "mat": "magma_crust" },
+        { "type": "tapered_capsule", "op": "smin", "k": 0.018, "a": "@r_elbow", "b": "@r_hand", "ra": 0.044, "rb": 0.036, "mat": "magma_crust" },
+        { "type": "sphere", "op": "union", "center": "@r_hand", "r": 0.046, "mat": "trim_gold" },
+        { "type": "octahedron", "op": "union", "center": "@l_spark", "size": "@l_spark_r", "mat": "magma_glow" },
+        { "type": "tapered_capsule", "op": "union", "a": "@l_hip", "b": "@l_knee", "ra": 0.068, "rb": 0.050, "mat": "magma_crust" },
+        { "type": "tapered_capsule", "op": "smin", "k": 0.02, "a": "@l_knee", "b": "@l_foot", "ra": 0.050, "rb": 0.036, "mat": "magma_crust" },
+        { "type": "sphere", "op": "union", "center": "@l_knee", "r": 0.052, "mat": "trim_gold" },
+        { "type": "round_box", "op": "union", "center": "@l_foot", "half_extents": [0.062, 0.032, 0.088], "rad": 0.014, "mat": "obsidian" },
+        { "type": "cone", "op": "union", "euler_origin": "@l_foot", "euler": [1.57, 0, 0], "base_center": [-0.032, 0.09, -0.01], "height": 0.055, "r_base": 0.016, "r_tip": 0.003, "mat": "bone" },
+        { "type": "cone", "op": "union", "euler_origin": "@l_foot", "euler": [1.57, 0, 0], "base_center": [0.032, 0.09, -0.01], "height": 0.055, "r_base": 0.016, "r_tip": 0.003, "mat": "bone" },
+        { "type": "tapered_capsule", "op": "union", "a": "@r_hip", "b": "@r_knee", "ra": 0.068, "rb": 0.050, "mat": "magma_crust" },
+        { "type": "tapered_capsule", "op": "smin", "k": 0.02, "a": "@r_knee", "b": "@r_foot", "ra": 0.050, "rb": 0.036, "mat": "magma_crust" },
+        { "type": "sphere", "op": "union", "center": "@r_knee", "r": 0.052, "mat": "trim_gold" },
+        { "type": "round_box", "op": "union", "center": "@r_foot", "half_extents": [0.062, 0.032, 0.088], "rad": 0.014, "mat": "obsidian" },
+        { "type": "cone", "op": "union", "euler_origin": "@r_foot", "euler": [1.57, 0, 0], "base_center": [-0.032, 0.09, -0.01], "height": 0.055, "r_base": 0.016, "r_tip": 0.003, "mat": "bone" },
+        { "type": "cone", "op": "union", "euler_origin": "@r_foot", "euler": [1.57, 0, 0], "base_center": [0.032, 0.09, -0.01], "height": 0.055, "r_base": 0.016, "r_tip": 0.003, "mat": "bone" }
+      ]
+    },
+    {
+      "id": "fire_staff",
+      "type": "group",
+      "op": "union",
+      "attach_bone": "staff",
+      "children": [
+        { "type": "capsule", "a": [0, 0, -0.32], "b": [0, 0, 0.56], "r": 0.023, "mat": "wood_char" },
+        { "type": "torus", "op": "union", "euler_origin": [0, 0, 0.18], "euler": [1.5708, 0, 0], "center": [0, 0, 0], "major_r": 0.036, "minor_r": 0.014, "mat": "trim_gold" },
+        { "type": "torus", "op": "union", "euler_origin": [0, 0, 0.52], "euler": [1.5708, 0, 0], "center": [0, 0, 0], "major_r": 0.044, "minor_r": 0.016, "mat": "trim_gold" },
+        { "type": "tapered_capsule", "op": "union", "mirror_x": true, "a": [0.02, 0, 0.54], "b": [0.13, 0, 0.67], "ra": 0.026, "rb": 0.020, "mat": "trim_gold" },
+        { "type": "tapered_capsule", "op": "smin", "k": 0.015, "mirror_x": true, "a": [0.13, 0, 0.67], "b": [0.07, 0, 0.84], "ra": 0.020, "rb": 0.008, "mat": "trim_gold" },
+        { "type": "octahedron", "op": "union", "center": [0, 0, 0.72], "size": "@orb_r", "mat": "magma_glow" },
+        { "type": "sphere", "op": "union", "center": [0, 0, 0.72], "r": 0.046, "mat": "arcane_gold" },
+        { "type": "octahedron", "op": "union", "when": ["==", "@casting", 1.0], "center": [0, 0, 0.96], "size": 0.125, "mat": "magma_glow" },
+        { "type": "tapered_capsule", "op": "union", "when": ["==", "@casting", 1.0], "a": [0, 0, 0.76], "b": [0, 0, 0.95], "ra": 0.025, "rb": 0.055, "mat": "arcane_gold" }
+      ]
+    }
+  ]
+}

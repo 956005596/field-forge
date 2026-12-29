@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Field-Forge · 6 大原型小怪群战与选品测试台</title>
+  <style>
+    :root {
+      --bg: #0b0e17;
+      --panel: #131826;
+      --card: #192033;
+      --border: #2a3452;
+      --text: #eef2fc;
+      --muted: #939fbc;
+      --gold: #fbbf24;
+      --accent: #38bdf8;
+      --pass: #4ade80;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      padding: 18px 22px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      gap: 10px;
+    }
+    h1 { margin: 0; font-size: 20px; color: var(--gold); }
+    .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .pill {
+      background: #172740;
+      border: 1px solid #2d5182;
+      color: var(--accent);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 1120px) { .grid { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .panel h2 { margin: 0 0 10px 0; font-size: 15px; color: var(--accent); }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    button {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--accent); }
+    button.active {
+      background: #1d3c64;
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #090c14;
+    }
+    .pixelated { image-rendering: pixelated; }
+    .mob-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .mcard {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .mcard.selected { border-color: var(--gold); background: #1e243a; }
+    .mcard canvas { border: none; background: transparent; margin: 0 auto 6px auto; max-width: 112px; }
+    .mtitle { font-size: 12px; font-weight: 600; }
+    .mrole { font-size: 11px; color: var(--muted); }
+    .inspect-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .ibox {
+      background: #0e121e;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+      text-align: center;
+    }
+    .ibox img, .ibox canvas { max-width: 128px; margin: 0 auto 4px auto; border: none; background: transparent; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Field-Forge · 6 大原型小怪图鉴与群战舞台</h1>
+      <div class="sub">无美工手绘 · 6 套独立仿生骨架（弹跳史莱姆 / 六足蛛魔 / 飞翼智天使 / 枪盾卫士 / 骸骨剑士 / 烈焰小鬼）· 自动过接地与对比度质检</div>
+    </div>
+    <div class="pill" id="topPill"></div>
+  </header>
+
+  <div class="grid">
+    <div class="panel">
+      <h2>一、实时 6 怪同台巡逻 / 混战舞台（支持一键切换 2.5D 高清与 48px 像素画风）</h2>
+      <div class="toolbar">
+        <button id="btnIdle" onclick="setMode('idle')">全部待机</button>
+        <button id="btnWalk" class="active" onclick="setMode('walk')">群体巡逻移动</button>
+        <button id="btnAtk" onclick="setMode('attack')">齐发攻击动作</button>
+        <button id="btnHit" onclick="setMode('hit')">受击反馈</button>
+        <button id="btnDeath" onclick="setMode('death')">倒地消散</button>
+        <button id="btnStyle" onclick="toggleStyle()">画风：2.5D 高清软阴影</button>
+        <button id="btnBg" class="active" onclick="toggleBg()">背景：暗黑竞技场</button>
+        <button id="btnBox" onclick="toggleBox()">调试：锚点与判定框</button>
+      </div>
+      <canvas id="swarmCanvas" width="1120" height="560"></canvas>
+    </div>
+
+    <div class="panel">
+      <h2>二、6 种小怪单怪特写检验（点选卡片查看 3 种形态与质检分）</h2>
+      <div class="mob-cards" id="mobCards"></div>
+      <div class="inspect-row" id="inspector">
+        <div class="ibox">
+          <canvas id="ins25d" width="128" height="128"></canvas>
+          <div class="mrole" id="insLabel25d">2.5D 动作特写</div>
+        </div>
+        <div class="ibox">
+          <canvas id="insPix" class="pixelated" width="48" height="48"></canvas>
+          <div class="mrole">48px 像素镜头</div>
+        </div>
+        <div class="ibox">
+          <img id="insVox" src="" alt="体素预览" />
+          <div class="mrole" id="insVoxLbl">3D 体素</div>
+        </div>
+      </div>
+      <div class="sub" id="insStats" style="margin-top:10px;"></div>
+    </div>
+  </div>
+
+  <script>
+    const DATA = __MOBS_META_JSON__;
+    document.getElementById("topPill").textContent =
+      `6 种小怪 · 共 ${DATA.total_frames} 帧 (2.5D + 48px) + 6 份体素 · 耗时 ${DATA.compile_sec}s`;
+
+    const imgs = {};
+    const toLoad = { arena: "bg_arena.png", heaven: "bg_heaven_v4.png" };
+    DATA.mobs.forEach(m => {
+      toLoad[`s_${m.id}`] = m.sheet;
+      toLoad[`p_${m.id}`] = m.pixel_sheet;
+    });
+    let loaded = 0;
+    const total = Object.keys(toLoad).length;
+    for (const [k, src] of Object.entries(toLoad)) {
+      const im = new Image();
+      im.onload = () => { loaded++; if (loaded === total) requestAnimationFrame(loop); };
+      im.onerror = () => { loaded++; if (loaded === total) requestAnimationFrame(loop); };
+      im.src = src;
+      imgs[k] = im;
+    }
+
+    let mode = "walk";
+    let pixelStyle = false;
+    let useHeaven = false;
+    let showBox = false;
+    let selectedMobIdx = 0;
+
+    ["Idle", "Walk", "Atk", "Hit", "Death"].forEach((id, i) => {
+      const key = ["idle", "walk", "attack", "hit", "death"][i];
+      document.getElementById("btn" + id).hidden = !DATA.mobs.every(m => m.animations[key]);
+    });
+    function setMode(m) {
+      mode = m;
+      document.getElementById("btnIdle").classList.toggle("active", m === "idle");
+      document.getElementById("btnWalk").classList.toggle("active", m === "walk");
+      document.getElementById("btnAtk").classList.toggle("active", m === "attack");
+      document.getElementById("btnHit").classList.toggle("active", m === "hit");
+      document.getElementById("btnDeath").classList.toggle("active", m === "death");
+    }
+    function toggleStyle() {
+      pixelStyle = !pixelStyle;
+      const b = document.getElementById("btnStyle");
+      b.classList.toggle("active", pixelStyle);
+      b.textContent = `画风：${pixelStyle ? "48px 像素" : "2.5D 高清软阴影"}`;
+    }
+    function toggleBg() {
+      useHeaven = !useHeaven;
+      const b = document.getElementById("btnBg");
+      b.textContent = `背景：${useHeaven ? "天堂之巅 v4" : "暗黑竞技场"}`;
+    }
+    function toggleBox() {
+      showBox = !showBox;
+      document.getElementById("btnBox").classList.toggle("active", showBox);
+    }
+
+    // Mob swarm entities (sprites face screen-left unflipped, so dir=-1 faces right)
+    const entities = [
+      { idx: 0, x: 240, y: 240, vx: 65, vy: 18, dir: -1 },
+      { idx: 1, x: 480, y: 310, vx: -52, vy: 14, dir: 1 },
+      { idx: 2, x: 760, y: 260, vx: 78, vy: -16, dir: -1 },
+      { idx: 3, x: 320, y: 420, vx: 60, vy: -18, dir: -1 },
+      { idx: 4, x: 640, y: 440, vx: -72, vy: 14, dir: 1 },
+      { idx: 5, x: 880, y: 370, vx: -58, vy: -15, dir: 1 },
+    ];
+
+    // Populate mob cards
+    const cardsEl = document.getElementById("mobCards");
+    DATA.mobs.forEach((m, i) => {
+      const div = document.createElement("div");
+      div.className = "mcard" + (i === 0 ? " selected" : "");
+      div.innerHTML = `
+        <canvas id="mc_${i}" width="128" height="128"></canvas>
+        <div class="mtitle">${m.display_zh}</div>
+        <div class="mrole">${m.role_zh} · ${m.critic.quality_score}分</div>
+      `;
+      div.onclick = () => selectMob(i);
+      cardsEl.appendChild(div);
+    });
+
+    function selectMob(i) {
+      selectedMobIdx = i;
+      document.querySelectorAll(".mcard").forEach((el, k) => el.classList.toggle("selected", k === i));
+      const m = DATA.mobs[i];
+      document.getElementById("insVox").src = m.voxel_preview;
+      document.getElementById("insVoxLbl").textContent = `3D 体素 (${m.voxel_count})`;
+      document.getElementById("insStats").textContent =
+        `【${m.display_zh}】图集 ${m.critic.file_size_kb} KB · 接地误差 ${m.critic.ground_err_px} px · 对比度 ${m.critic.contrast_p75}:1 · 质检 [${m.critic.verdict}]`;
+    }
+    selectMob(0);
+
+    const swarmCtx = document.getElementById("swarmCanvas").getContext("2d");
+    const ins25dCtx = document.getElementById("ins25d").getContext("2d");
+    const insPixCtx = document.getElementById("insPix").getContext("2d");
+    let lastTs = performance.now();
+
+    function loop(ts) {
+      const dt = Math.min(0.05, (ts - lastTs) * 0.001);
+      lastTs = ts;
+      const t = ts * 0.001;
+
+      // Update entity patrol
+      if (mode === "walk") {
+        for (const e of entities) {
+          e.x += e.vx * dt;
+          e.y += e.vy * dt;
+          if (e.x < 170 || e.x > 950) { e.vx *= -1; e.x = Math.max(170, Math.min(950, e.x)); }
+          if (e.y < 210 || e.y > 495) { e.vy *= -1; e.y = Math.max(210, Math.min(495, e.y)); }
+          // Sprites face screen-left unflipped (+1); flip (-1) when moving right (vx >= 0)
+          e.dir = e.vx >= 0 ? -1 : 1;
+        }
+      }
+
+      // Draw background
+      swarmCtx.clearRect(0, 0, 1120, 560);
+      const bgIm = useHeaven && imgs.heaven.naturalWidth ? imgs.heaven : imgs.arena;
+      if (bgIm && bgIm.complete) swarmCtx.drawImage(bgIm, 0, 0, 1120, 560);
+
+      // Sort by Y
+      const sorted = [...entities].sort((a, b) => a.y - b.y);
+      for (const e of sorted) {
+        const m = DATA.mobs[e.idx];
+        const spec = m.animations[mode];
+        const fi = Math.floor(t * spec.fps + e.idx) % spec.frames;
+
+        // Shadow
+        swarmCtx.fillStyle = "rgba(10, 14, 24, 0.36)";
+        swarmCtx.beginPath();
+        swarmCtx.ellipse(e.x, e.y, 30, 10, 0, 0, Math.PI * 2);
+        swarmCtx.fill();
+
+        const sc = 1.12;
+        const size = 128 * sc;
+        const ax = m.foot_anchor_px[0] * sc;
+        const ay = m.foot_anchor_px[1] * sc;
+
+        swarmCtx.save();
+        swarmCtx.translate(e.x, e.y);
+        swarmCtx.scale(e.dir, 1);
+        if (pixelStyle) {
+          swarmCtx.imageSmoothingEnabled = false;
+          const cell = m.pixel_size[0];
+          swarmCtx.drawImage(imgs[`p_${m.id}`], fi * cell, spec.row * cell, cell, cell, -ax, -ay, size, size);
+        } else {
+          swarmCtx.imageSmoothingEnabled = true;
+          swarmCtx.drawImage(imgs[`s_${m.id}`], fi * 128, spec.row * 128, 128, 128, -ax, -ay, size, size);
+        }
+
+        if (showBox) {
+          const rec = spec.records[fi];
+          const hb = rec.hurtbox_px;
+          swarmCtx.strokeStyle = "#38bdf8";
+          swarmCtx.lineWidth = 1.5;
+          swarmCtx.strokeRect(hb[0]*sc - ax, hb[1]*sc - ay, hb[2]*sc, hb[3]*sc);
+          if (rec.weapon_hitbox_px) {
+            const wb = rec.weapon_hitbox_px;
+            swarmCtx.strokeStyle = "#f87171";
+            swarmCtx.lineWidth = 2;
+            swarmCtx.strokeRect(wb[0]*sc - ax, wb[1]*sc - ay, wb[2]*sc, wb[3]*sc);
+          }
+          swarmCtx.fillStyle = "#4ade80";
+          swarmCtx.beginPath();
+          swarmCtx.arc(0, 0, 4, 0, Math.PI * 2);
+          swarmCtx.fill();
+        }
+        swarmCtx.restore();
+      }
+
+      // Update mini cards & inspector
+      DATA.mobs.forEach((m, i) => {
+        const c = document.getElementById(`mc_${i}`).getContext("2d");
+        const sp = m.animations[mode];
+        const fi = Math.floor(t * sp.fps) % sp.frames;
+        c.clearRect(0, 0, 128, 128);
+        c.drawImage(imgs[`s_${m.id}`], fi * 128, sp.row * 128, 128, 128, 0, 0, 128, 128);
+      });
+
+      const sm = DATA.mobs[selectedMobIdx];
+      const ssp = sm.animations[mode];
+      const sfi = Math.floor(t * ssp.fps) % ssp.frames;
+      ins25dCtx.clearRect(0, 0, 128, 128);
+      ins25dCtx.drawImage(imgs[`s_${sm.id}`], sfi * 128, ssp.row * 128, 128, 128, 0, 0, 128, 128);
+      insPixCtx.imageSmoothingEnabled = false;
+      const ps = sm.pixel_size[0];
+      insPixCtx.clearRect(0, 0, 48, 48);
+      insPixCtx.drawImage(imgs[`p_${sm.id}`], sfi * ps, ssp.row * ps, ps, ps, 0, 0, 48, 48);
+
+      requestAnimationFrame(loop);
+    }
+  </script>
+</body>
+</html>

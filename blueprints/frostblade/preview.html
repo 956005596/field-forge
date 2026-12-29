@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雪照 · 白发剑客</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;background:#090f1b;color:#ebf4ff;display:grid;place-items:center;font:14px system-ui}
+main{width:min(768px,96vw);padding:14px 0}header,footer,nav{display:flex;align-items:center;gap:6px}
+header,footer{justify-content:space-between}h1{font: bold 23px serif;letter-spacing:4px;margin:0 0 14px}
+small,output{color:#91bcd4;font:13px monospace;letter-spacing:1px}
+canvas{display:block;width:100%;image-rendering:pixelated;outline:1px solid #344560}
+nav{margin:14px 0}button{color:#cfe0ed;background:#152033;border:1px solid #2c4057;border-radius:5px;font:inherit;min-height:42px;cursor:pointer;padding:0 9px}
+nav button{flex:1;padding:0}button:hover{border-color:#75dce7}button[aria-pressed=true]{background:#91e3ed;color:#0c192f}
+label{cursor:pointer;accent-color:#85dae9}footer div{display:flex;gap:6px}
+</style>
+<main><header><h1>雪照 <small>白发剑客</small></h1><a style="color:#91e3ed" href="practice.html">试剑</a><output></output></header>
+<canvas width="256" height="192"></canvas>
+<nav><button>三连击</button></nav>
+<footer><div><button id="pause">暂停</button><button id="step">下一帧</button><button id="speed">原速</button></div><label><input id="fx" type="checkbox" checked> 刀光</label></footer></main>
+<script>
+const data=/*DATA*/, $=s=>document.querySelector(s),g=$('canvas').getContext('2d');
+const images=data.layers.map(src=>{const im=new Image;im.src=src;return im});
+const stage=document.createElement('canvas');stage.width=256;stage.height=192;
+const bg=stage.getContext('2d'),sky=bg.createLinearGradient(0,0,0,162);
+sky.addColorStop(0,'#101b32');sky.addColorStop(1,'#567692');
+bg.fillStyle=sky;bg.fillRect(0,0,256,192);
+function box(c,x,y,w,h){bg.fillStyle=c;bg.fillRect(x,y,w,h)}
+for(let i=-16;i<=16;i++){
+ const r=Math.round(Math.sqrt(256-i*i));box('#829db5',195-r,39+i,2*r,1)
+}
+for(let i=0;i<3;i++)for(let x=0;x<256;x++){
+ const y=Math.round(87+i*22+15*Math.sin(.046*x+i*4)+6*Math.cos(.116*x+i)+2*Math.sin(.52*x));
+ box(['#364f6c','#283f59','#1d3049'][i],x,y,1,164-y)
+}
+for(let x=0;x<256;x+=32){box('#14223a',x,139,5,26);box('#334962',x-1,138,7,2)}
+box('#172740',0,144,256,4);box('#3c556f',0,144,256,1);
+box('#142139',0,162,256,30);
+for(const y of [162,167,177,191]){
+ box('#33485e',0,y,256,1);
+ for(let x=(y%4)*12;x<256;x+=58)box('#0f1c30',x,y+1,2,4)
+}
+let mode=0,row=0,i=0,playing=true,speed=1,elapsed=0,ready=false;
+function paint(){
+ g.drawImage(stage,0,0);
+ g.fillStyle='#0b1427';g.beginPath();g.ellipse(row?112:96,174,row?57:44,4,0,0,Math.PI*2);g.fill();
+ images.forEach((img,k)=>{if(!k||$('#fx').checked)g.drawImage(img,i*256,row*192,256,192,0,0,256,192)});
+ const clip=data.clips[row];$('output').textContent=clip.label+'  '+String(i+1).padStart(2,'0')+' / '+clip.frames;
+}
+function advance(){
+ if(++i===data.clips[row].frames){i=0;if(!mode)row=(row+1)%4}
+}
+function play(on){playing=on;$('#pause').textContent=on?'暂停':'播放'}
+data.clips.forEach(c=>{const b=document.createElement('button');b.textContent=c.label;$('nav').append(b)});
+const buttons=[...document.querySelectorAll('nav button')];
+buttons.forEach((b,n)=>b.onclick=()=>{
+ mode=n;row=n?n-1:1;i=elapsed=0;play(true);
+ buttons.forEach(a=>a.setAttribute('aria-pressed',a===b));paint()
+});
+$('#pause').onclick=()=>play(!playing);
+$('#step').onclick=()=>{play(false);elapsed=0;advance();paint()};
+$('#speed').onclick=()=>{speed=speed===1?.5:1;$('#speed').textContent=speed===1?'原速':'半速'};
+$('#fx').onchange=paint;
+let last;
+function tick(now){
+ if(playing){
+ elapsed+=Math.min(100,now-last)*speed;
+ while(elapsed>=1000/data.clips[row].fps){elapsed-=1000/data.clips[row].fps;advance();paint()}
+ }
+ last=now;requestAnimationFrame(tick)
+}
+Promise.all(images.map(im=>im.decode())).then(()=>{
+ buttons[0].click();row=0;paint();ready=true;last=performance.now();requestAnimationFrame(tick)
+}).catch(()=>{$('output').textContent='请检查图集文件'});
+</script></html>

@@ -1,0 +1,68 @@
+{
+  "name": "vfx_arcane_nova",
+  "display_zh": "奥术法阵新星",
+  "category": "vfx",
+  "cell": 64,
+  "grid": "6x3",
+  "frames": 18,
+  "fps": 18,
+  "loop": false,
+  "style": "pixel",
+  "blend": "add",
+  "outline": false,
+  "contact_frame": 5,
+  "vfx_layers": [
+    {
+      "type": "rune",
+      "color": "#a855f7",
+      "core_color": "#f5d0fe",
+      "edge_color": "#3b0764",
+      "r0": 0.48,
+      "r1": 0.74,
+      "width": 0.12,
+      "tilt": 0.58,
+      "sides": 6,
+      "count": 6,
+      "spin": 0.75,
+      "intensity": 1.15,
+      "t_start": 0.0,
+      "t_end": 0.85
+    },
+    {
+      "type": "ring",
+      "color": "#38bdf8",
+      "core_color": "#e0f2fe",
+      "edge_color": "#0c4a6e",
+      "r0": 0.12,
+      "r1": 0.86,
+      "width": 0.18,
+      "tilt": 0.62,
+      "erosion": 0.38,
+      "intensity": 1.45,
+      "t_start": 0.18,
+      "t_end": 1.0
+    },
+    {
+      "type": "glow",
+      "color": "#e879f9",
+      "core_color": "#ffffff",
+      "r0": 0.10,
+      "r1": 0.52,
+      "intensity": 1.4,
+      "t_start": 0.15,
+      "t_end": 0.62
+    },
+    {
+      "type": "sparks",
+      "color": "#7dd3fc",
+      "core_color": "#ffffff",
+      "r0": 0.14,
+      "r1": 0.88,
+      "width": 0.16,
+      "count": 18,
+      "intensity": 1.25,
+      "t_start": 0.22,
+      "t_end": 1.0
+    }
+  ]
+}

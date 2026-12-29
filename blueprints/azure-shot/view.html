@@ -1,0 +1,69 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>青岚 · FF 光束试验</title>
+<style>
+*{box-sizing:border-box}body{background:#080e20;color:#d9f2ff;font:15px system-ui;display:grid;place-items:center;min-height:100svh;margin:0}main{width:min(1152px,96vw)}
+header,footer,section,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between}h1{font:bold 24px serif;letter-spacing:4px}small,output{font:13px monospace;color:#86c7e1;letter-spacing:1px}canvas{display:block;width:100%;image-rendering:pixelated;outline:1px solid #294460;cursor:pointer}
+button{font:inherit;background:#15213c;color:#c0d4ef;border-radius:5px;border:1px solid #2e4564;min-height:41px;padding:0 13px;cursor:pointer}button[aria-pressed=true],#play{background:#9debf7;color:#102445}input{width:100%;accent-color:#82deff;margin:14px 0}section{margin:16px 0 10px;justify-content:space-between}nav{gap:6px}footer{color:#839cbd;font-size:13px;margin-bottom:14px} @media(max-width:650px){button{padding:0 9px}h1{font-size:19px}small{display:none}}
+</style>
+<main><header><h1>青岚 <small>FF / 光束分层</small></h1><output></output></header>
+<canvas width="288" height="112"></canvas><input aria-label="逐帧" type="range" min="0" max="95" value="0">
+<section><nav><button id="play">暂停</button><button id="again">重放</button><button id="slow">半速</button><button id="step">下一帧</button></nav><nav id="layers"></nav></section>
+<footer>点击画面重放，拖动进度条逐帧查看。可单独开关各层。撞击处有短暂亮光。</footer></main>
+<script>
+const {manifest:m,urls}=/*DATA*/, $=q=>document.querySelector(q);
+const g=$('canvas').getContext('2d'),im=urls.map(src=>{const i=new Image;i.src=src;return i});
+const [w,h]=m.size,enabled=im.map(()=>true);
+const scale=m.scale||1;
+g.canvas.width=w;g.canvas.height=h;g.imageSmoothingEnabled=false;
+const fx=document.createElement('canvas');
+fx.width=w;fx.height=h;
+const brush=fx.getContext('2d');
+let ready=false,frame=0,playing=true,speed=1,acc=0,last;
+function paint(){
+ if(!ready)return;
+ g.fillStyle='#0a0f1d';g.fillRect(0,0,w,h);
+ if(enabled[0]){
+  g.drawImage(im[0],0,0,w,h);
+  const [aw,ah]=m.idle.size,[ax,ay]=m.idle.anchor;
+  const i=frame===1||frame===2?2:0;
+  g.drawImage(im[6],i*aw,0,aw,ah,m.origin[0]-(13+ax)*scale,m.ground-ay*scale,aw*scale,ah*scale)
+ }
+ brush.clearRect(0,0,w,h);
+ for(let j=1;j<=5;j++)if(enabled[j]){
+  g.globalCompositeOperation=j===1?'lighter':'source-over';
+  const ctx=j===1?g:brush;
+  ctx.drawImage(im[j],frame%m.cols*w,Math.floor(frame/m.cols)*h,w,h,0,0,w,h)
+ }
+ if(enabled[1]&&scale>1){
+  g.save();
+  g.globalCompositeOperation='lighter';
+  g.globalAlpha=.48;
+  g.filter='blur(5px)';
+  g.drawImage(fx,0,0);
+  g.restore()
+ }
+ g.globalCompositeOperation='source-over';
+ g.drawImage(fx,0,0);
+ $('input').value=frame;
+ $('output').textContent=(frame<4?'待机':frame<24?'蓄力':frame<31?'发射':frame<36?'撞击':frame<65?'持续':frame<75?'散开':'余尘')+'  '+String(frame+1).padStart(2,'0')+' / 96'
+}
+function play(on){playing=on;$('#play').textContent=on?'暂停':'播放';acc=0}
+function go(f){frame=f;paint()}
+for(const [i,label] of ['场景','光照','光芯','翻卷','撞击','尘土'].entries()){
+ const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',true);
+ b.onclick=()=>{enabled[i]=!enabled[i];b.setAttribute('aria-pressed',enabled[i]);paint()};$('#layers').append(b)
+}
+$('#play').onclick=()=>play(!playing);
+$('#step').onclick=()=>{play(false);go((frame+1)%m.frames)};
+$('#again').onclick=$('canvas').onclick=()=>{play(true);go(0)};
+$('#slow').onclick=()=>{speed=speed===1?.5:1;$('#slow').textContent=speed===1?'半速':'原速'};
+$('input').oninput=e=>{play(false);go(+e.target.value)};
+function tick(now){
+ if(playing){
+  acc+=Math.min(100,now-last)*speed*m.fps/1000;
+  if(acc>=1){go((frame+Math.floor(acc))%m.frames);acc%=1}
+ }
+ last=now;requestAnimationFrame(tick)
+}
+Promise.all(im.map(i=>i.decode())).then(()=>{ready=true;paint();last=performance.now();requestAnimationFrame(tick)}).catch(()=>$('output').textContent='图集读取失败')
+</script></html>

@@ -1,0 +1,1178 @@
+{
+  "name": "lantern_whale",
+  "display_zh": "驮灯鲸",
+  "category": "creature",
+  "grounded": false,
+  "materials": {
+    "limestone": {
+      "base": "#E3CEAB",
+      "rim": "#FBF3D7",
+      "specular_gain": 0.1
+    },
+    "night": {
+      "base": "#232E58",
+      "rim": "#4675A1",
+      "metallic": 0.25,
+      "specular_gain": 0.3
+    },
+    "jade": {
+      "base": "#178587",
+      "rim": "#56E6DE",
+      "metallic": 0.36,
+      "roughness": 0.4
+    },
+    "trim": {
+      "base": "#DE8E34",
+      "rim": "#FFE390",
+      "metallic": 0.62,
+      "roughness": 0.35
+    },
+    "glass": {
+      "base": "#FFB549",
+      "emissive": [
+        0.86,
+        0.35,
+        0.08
+      ],
+      "specular_gain": 0.2
+    },
+    "star": {
+      "base": "#99FFFF",
+      "emissive": [
+        0.25,
+        0.65,
+        0.77
+      ],
+      "rim": "#FFFFFF"
+    },
+    "blue": {
+      "base": "#244881",
+      "rim": "#518DD6",
+      "specular_gain": 0.16
+    },
+    "pearl": {
+      "base": "#A5DCE2",
+      "rim": "#F0E6B6",
+      "specular_gain": 0.12
+    },
+    "ink": {
+      "base": "#101538",
+      "rim": "#30374C",
+      "specular_gain": 0.1
+    }
+  },
+  "defs": {
+    "lantern": {
+      "children": [
+        {
+          "type": "cylinder",
+          "at": [
+            0,
+            0.12,
+            0
+          ],
+          "r": 1.2,
+          "height": 0.24,
+          "mat": "night"
+        },
+        {
+          "type": "cylinder",
+          "at": [
+            0,
+            0.31,
+            0
+          ],
+          "r": 1.14,
+          "height": 0.14,
+          "mat": "trim"
+        },
+        {
+          "type": "cylinder",
+          "at": [
+            0,
+            1.22,
+            0
+          ],
+          "r": 0.98,
+          "height": 1.72,
+          "mat": "night"
+        },
+        {
+          "repeat": {
+            "count": 8,
+            "turn_deg": [
+              0,
+              45,
+              0
+            ]
+          },
+          "children": [
+            {
+              "type": "box",
+              "at": [
+                0,
+                1.27,
+                0.96
+              ],
+              "size": [
+                0.27,
+                1.16,
+                0.11
+              ],
+              "mat": "glass",
+              "rad": 0.045
+            }
+          ]
+        },
+        {
+          "type": "cylinder",
+          "at": [
+            0,
+            2.06,
+            0
+          ],
+          "r": 1.15,
+          "height": 0.16,
+          "mat": "trim"
+        },
+        {
+          "type": "cylinder",
+          "at": [
+            0,
+            2.22,
+            0
+          ],
+          "r": 1.26,
+          "height": 0.18,
+          "mat": "night"
+        },
+        {
+          "type": "ellipsoid",
+          "at": [
+            0,
+            2.28,
+            0
+          ],
+          "radii": [
+            1.12,
+            1.16,
+            1.12
+          ],
+          "mat": "jade",
+          "rot_deg": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "torus",
+          "at": [
+            0,
+            2.47,
+            0
+          ],
+          "major_r": 1.1,
+          "minor_r": 0.053,
+          "mat": "trim",
+          "rot_deg": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "cone",
+          "base_center": [
+            0,
+            3.27,
+            0
+          ],
+          "height": 0.88,
+          "r_base": 0.26,
+          "r_tip": 0.04,
+          "mat": "trim"
+        },
+        {
+          "type": "sphere",
+          "at": [
+            0,
+            4.13,
+            0
+          ],
+          "r": 0.13,
+          "mat": "star"
+        }
+      ]
+    },
+    "orrery": {
+      "children": [
+        {
+          "type": "sphere",
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "r": 0.55,
+          "mat": "star"
+        },
+        {
+          "type": "torus",
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "major_r": 1.1,
+          "minor_r": 0.095,
+          "mat": "trim",
+          "rot_deg": [
+            82,
+            0,
+            20
+          ]
+        },
+        {
+          "type": "torus",
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "major_r": 1.58,
+          "minor_r": 0.085,
+          "mat": "trim",
+          "rot_deg": [
+            28,
+            15,
+            -24
+          ]
+        },
+        {
+          "type": "torus",
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "major_r": 1.88,
+          "minor_r": 0.065,
+          "mat": "trim",
+          "rot_deg": [
+            115,
+            -12,
+            -42
+          ]
+        },
+        {
+          "type": "sphere",
+          "at": [
+            1.45,
+            -0.56,
+            -0.48
+          ],
+          "r": 0.21,
+          "mat": "glass"
+        },
+        {
+          "type": "sphere",
+          "at": [
+            -1.1,
+            1.35,
+            -0.66
+          ],
+          "r": 0.24,
+          "mat": "glass"
+        }
+      ]
+    },
+    "fluke": {
+      "children": [
+        {
+          "type": "membrane_tri",
+          "a": [
+            9.5,
+            3.6,
+            0
+          ],
+          "b": [
+            11.7,
+            4.55,
+            0.56
+          ],
+          "c": [
+            12.9,
+            5.7,
+            4.1
+          ],
+          "mat": "blue",
+          "half_thickness": 0.17
+        },
+        {
+          "type": "membrane_tri",
+          "a": [
+            9.6,
+            3.65,
+            0
+          ],
+          "b": [
+            12.9,
+            5.7,
+            4.1
+          ],
+          "c": [
+            10.3,
+            4.18,
+            2.97
+          ],
+          "mat": "jade",
+          "half_thickness": 0.12
+        },
+        {
+          "type": "tapered_capsule",
+          "a": [
+            10.3,
+            4.18,
+            2.97
+          ],
+          "b": [
+            12.9,
+            5.7,
+            4.1
+          ],
+          "ra": 0.16,
+          "rb": 0.05,
+          "mat": "trim"
+        }
+      ]
+    },
+    "wing": {
+      "children": [
+        {
+          "type": "ellipsoid",
+          "at": [
+            1.13,
+            -1.56,
+            3.28
+          ],
+          "radii": [
+            2.65,
+            0.33,
+            0.86
+          ],
+          "mat": "blue",
+          "rot_deg": [
+            -19,
+            -30,
+            -21
+          ]
+        },
+        {
+          "type": "membrane_tri",
+          "a": [
+            -1.05,
+            -0.67,
+            2.14
+          ],
+          "b": [
+            3.1,
+            -2.04,
+            3.45
+          ],
+          "c": [
+            6.35,
+            -3.34,
+            5.68
+          ],
+          "mat": "jade",
+          "half_thickness": 0.14
+        },
+        {
+          "type": "membrane_tri",
+          "a": [
+            -1.05,
+            -0.67,
+            2.14
+          ],
+          "b": [
+            6.35,
+            -3.34,
+            5.68
+          ],
+          "c": [
+            1.23,
+            -2.16,
+            4.68
+          ],
+          "mat": "blue",
+          "half_thickness": 0.15
+        },
+        {
+          "type": "tapered_capsule",
+          "a": [
+            1.23,
+            -2.16,
+            4.68
+          ],
+          "b": [
+            6.35,
+            -3.34,
+            5.68
+          ],
+          "ra": 0.095,
+          "rb": 0.07,
+          "mat": "trim"
+        },
+        {
+          "type": "tapered_capsule",
+          "a": [
+            -1.05,
+            -0.67,
+            2.14
+          ],
+          "b": [
+            1.23,
+            -2.16,
+            4.68
+          ],
+          "ra": 0.09,
+          "rb": 0.095,
+          "mat": "trim"
+        }
+      ]
+    }
+  },
+  "camera": {
+    "width": 768,
+    "height": 448,
+    "azimuth_deg": -22,
+    "elevation_deg": 12,
+    "ortho_height": 15.8,
+    "target": [
+      1.88,
+      1.15,
+      0
+    ]
+  },
+  "anchors": {
+    "seat": [
+      -1,
+      2.86,
+      0
+    ],
+    "eye": [
+      -5.64,
+      0.26,
+      2.897
+    ],
+    "tail": [
+      9.9,
+      3.8,
+      0
+    ]
+  },
+  "parts": [
+    {
+      "id": "body",
+      "children": [
+        {
+          "type": "ellipsoid",
+          "at": [
+            -2.1,
+            0,
+            0
+          ],
+          "radii": [
+            6.9,
+            2.84,
+            3.04
+          ],
+          "mat": "blue",
+          "rot_deg": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "ellipsoid",
+          "at": [
+            -5.1,
+            0.24,
+            0
+          ],
+          "radii": [
+            4.65,
+            2.49,
+            2.88
+          ],
+          "mat": "blue",
+          "rot_deg": [
+            0,
+            0,
+            0
+          ],
+          "op": "smin",
+          "k": 0.64
+        },
+        {
+          "type": "tapered_capsule",
+          "a": [
+            1,
+            0,
+            0
+          ],
+          "b": [
+            7.95,
+            1.28,
+            0
+          ],
+          "ra": 2.25,
+          "rb": 0.76,
+          "mat": "blue",
+          "op": "smin",
+          "k": 1.08
+        },
+        {
+          "type": "tapered_capsule",
+          "a": [
+            7.06,
+            1.16,
+            0
+          ],
+          "b": [
+            10.5,
+            4.05,
+            0
+          ],
+          "ra": 0.93,
+          "rb": 0.42,
+          "mat": "blue",
+          "op": "smin",
+          "k": 0.85
+        }
+      ]
+    },
+    {
+      "id": "throat",
+      "type": "ellipsoid",
+      "at": [
+        -3.83,
+        -1.19,
+        0
+      ],
+      "radii": [
+        5.96,
+        1.95,
+        2.893
+      ],
+      "mat": "pearl",
+      "rot_deg": [
+        0,
+        0,
+        -3
+      ]
+    },
+    {
+      "id": "smile",
+      "children": [
+        {
+          "type": "tapered_capsule",
+          "a": [
+            -9.64,
+            -0.36,
+            0
+          ],
+          "b": [
+            -8.74,
+            -0.38,
+            1.92
+          ],
+          "ra": 0.083,
+          "rb": 0.075,
+          "mat": "ink"
+        },
+        {
+          "type": "tapered_capsule",
+          "a": [
+            -8.74,
+            -0.38,
+            1.92
+          ],
+          "b": [
+            -7.65,
+            -0.44,
+            2.48
+          ],
+          "ra": 0.075,
+          "rb": 0.06,
+          "mat": "ink"
+        },
+        {
+          "type": "tapered_capsule",
+          "a": [
+            -7.65,
+            -0.44,
+            2.48
+          ],
+          "b": [
+            -5.86,
+            -0.36,
+            2.68
+          ],
+          "ra": 0.06,
+          "rb": 0.046,
+          "mat": "ink"
+        }
+      ]
+    },
+    {
+      "id": "eyes",
+      "children": [
+        {
+          "type": "ellipsoid",
+          "at": [
+            -5.64,
+            0.26,
+            2.84
+          ],
+          "radii": [
+            0.58,
+            0.57,
+            0.22
+          ],
+          "mat": "trim",
+          "rot_deg": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "ellipsoid",
+          "at": [
+            -5.64,
+            0.26,
+            2.897
+          ],
+          "radii": [
+            0.46,
+            0.46,
+            0.24
+          ],
+          "mat": "ink",
+          "rot_deg": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "sphere",
+          "at": [
+            -5.79,
+            0.38,
+            3.087
+          ],
+          "r": 0.108,
+          "mat": "star"
+        },
+        {
+          "type": "sphere",
+          "at": [
+            -5.48,
+            0.09,
+            3.11
+          ],
+          "r": 0.049,
+          "mat": "pearl"
+        },
+        {
+          "type": "ellipsoid",
+          "at": [
+            -5.64,
+            0.26,
+            -2.84
+          ],
+          "radii": [
+            0.58,
+            0.57,
+            0.22
+          ],
+          "mat": "trim",
+          "rot_deg": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "ellipsoid",
+          "at": [
+            -5.64,
+            0.26,
+            -2.897
+          ],
+          "radii": [
+            0.46,
+            0.46,
+            0.24
+          ],
+          "mat": "ink",
+          "rot_deg": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "sphere",
+          "at": [
+            -5.79,
+            0.38,
+            -3.087
+          ],
+          "r": 0.108,
+          "mat": "star"
+        },
+        {
+          "type": "sphere",
+          "at": [
+            -5.48,
+            0.09,
+            -3.11
+          ],
+          "r": 0.049,
+          "mat": "pearl"
+        }
+      ]
+    },
+    {
+      "id": "fins",
+      "rot_deg": [
+        0,
+        -90,
+        0
+      ],
+      "mirror_x": true,
+      "children": [
+        {
+          "use": "wing",
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "scale": 1,
+          "rot_deg": [
+            0,
+            90,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tail",
+      "children": [
+        {
+          "use": "fluke",
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "scale": 1
+        },
+        {
+          "type": "membrane_tri",
+          "a": [
+            9.5,
+            3.6,
+            0
+          ],
+          "b": [
+            11.7,
+            4.55,
+            -0.56
+          ],
+          "c": [
+            12.9,
+            5.7,
+            -4.1
+          ],
+          "mat": "blue",
+          "half_thickness": 0.17
+        },
+        {
+          "type": "membrane_tri",
+          "a": [
+            9.6,
+            3.65,
+            0
+          ],
+          "b": [
+            12.9,
+            5.7,
+            -4.1
+          ],
+          "c": [
+            10.3,
+            4.18,
+            -2.97
+          ],
+          "mat": "jade",
+          "half_thickness": 0.12
+        },
+        {
+          "type": "tapered_capsule",
+          "a": [
+            10.3,
+            4.18,
+            -2.97
+          ],
+          "b": [
+            12.9,
+            5.7,
+            -4.1
+          ],
+          "ra": 0.16,
+          "rb": 0.05,
+          "mat": "trim"
+        }
+      ]
+    },
+    {
+      "id": "constellation",
+      "children": [
+        {
+          "type": "sphere",
+          "at": [
+            -7.2,
+            1.4,
+            2.2
+          ],
+          "r": 0.19,
+          "mat": "star"
+        },
+        {
+          "type": "sphere",
+          "at": [
+            -6.58,
+            1.94,
+            1.84
+          ],
+          "r": 0.13,
+          "mat": "star"
+        },
+        {
+          "type": "sphere",
+          "at": [
+            -5.75,
+            1.62,
+            2.44
+          ],
+          "r": 0.13,
+          "mat": "star"
+        },
+        {
+          "type": "sphere",
+          "at": [
+            -4.85,
+            1.95,
+            2.11
+          ],
+          "r": 0.19,
+          "mat": "star"
+        },
+        {
+          "type": "sphere",
+          "at": [
+            -4.22,
+            1.43,
+            2.59
+          ],
+          "r": 0.13,
+          "mat": "star"
+        },
+        {
+          "type": "sphere",
+          "at": [
+            3.44,
+            0.93,
+            1.78
+          ],
+          "r": 0.13,
+          "mat": "star"
+        },
+        {
+          "type": "sphere",
+          "at": [
+            4.45,
+            1.33,
+            1.39
+          ],
+          "r": 0.19,
+          "mat": "star"
+        },
+        {
+          "type": "sphere",
+          "at": [
+            5.42,
+            1.31,
+            1.21
+          ],
+          "r": 0.13,
+          "mat": "star"
+        },
+        {
+          "type": "sphere",
+          "at": [
+            6.41,
+            1.27,
+            1.04
+          ],
+          "r": 0.13,
+          "mat": "star"
+        }
+      ]
+    },
+    {
+      "id": "harness",
+      "children": [
+        {
+          "type": "torus",
+          "at": [
+            -1.94,
+            0,
+            0
+          ],
+          "major_r": 3.06,
+          "minor_r": 0.106,
+          "mat": "trim",
+          "rot_deg": [
+            0,
+            0,
+            90
+          ]
+        },
+        {
+          "type": "torus",
+          "at": [
+            -1.55,
+            0,
+            0
+          ],
+          "major_r": 3.08,
+          "minor_r": 0.063,
+          "mat": "trim",
+          "rot_deg": [
+            0,
+            0,
+            90
+          ]
+        },
+        {
+          "type": "torus",
+          "at": [
+            6.38,
+            0.99,
+            0
+          ],
+          "major_r": 1.13,
+          "minor_r": 0.089,
+          "mat": "trim",
+          "rot_deg": [
+            0,
+            0,
+            102
+          ]
+        },
+        {
+          "type": "box",
+          "at": [
+            -0.93,
+            2.54,
+            0
+          ],
+          "size": [
+            7.07,
+            0.43,
+            3.27
+          ],
+          "mat": "night",
+          "rad": 0.2
+        },
+        {
+          "type": "box",
+          "at": [
+            -0.93,
+            2.78,
+            0
+          ],
+          "size": [
+            7.29,
+            0.16,
+            3.37
+          ],
+          "mat": "trim",
+          "rad": 0.06
+        }
+      ]
+    },
+    {
+      "id": "pendants",
+      "children": [
+        {
+          "type": "tapered_capsule",
+          "a": [
+            -1.75,
+            -2.51,
+            1.77
+          ],
+          "b": [
+            -1.75,
+            -3.96,
+            1.77
+          ],
+          "ra": 0.038,
+          "rb": 0.038,
+          "mat": "trim"
+        },
+        {
+          "type": "octahedron",
+          "at": [
+            -1.75,
+            -4.04,
+            1.77
+          ],
+          "size": 0.42,
+          "mat": "star"
+        },
+        {
+          "type": "torus",
+          "at": [
+            -1.75,
+            -4.04,
+            1.77
+          ],
+          "major_r": 0.5,
+          "minor_r": 0.05,
+          "mat": "trim",
+          "rot_deg": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "tapered_capsule",
+          "a": [
+            -1.75,
+            -4.52,
+            1.77
+          ],
+          "b": [
+            -1.75,
+            -4.91,
+            1.77
+          ],
+          "ra": 0.048,
+          "rb": 0.022,
+          "mat": "trim"
+        },
+        {
+          "type": "sphere",
+          "at": [
+            -1.75,
+            -4.95,
+            1.77
+          ],
+          "r": 0.096,
+          "mat": "glass"
+        }
+      ]
+    },
+    {
+      "id": "village",
+      "children": [
+        {
+          "use": "lantern",
+          "at": [
+            -0.88,
+            2.89,
+            0
+          ],
+          "scale": 1.14
+        },
+        {
+          "use": "lantern",
+          "at": [
+            1.38,
+            2.89,
+            0.16
+          ],
+          "scale": 0.68
+        },
+        {
+          "use": "lantern",
+          "at": [
+            -3.23,
+            2.89,
+            0.02
+          ],
+          "scale": 0.58
+        },
+        {
+          "type": "box",
+          "at": [
+            -4.32,
+            3.15,
+            1.52
+          ],
+          "size": [
+            0.13,
+            0.55,
+            0.14
+          ],
+          "mat": "trim",
+          "rad": 0.06,
+          "repeat": {
+            "count": 13,
+            "step": [
+              0.56,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "type": "box",
+          "at": [
+            -0.96,
+            3.45,
+            1.52
+          ],
+          "size": [
+            6.86,
+            0.11,
+            0.12
+          ],
+          "mat": "trim",
+          "rad": 0.035
+        }
+      ]
+    },
+    {
+      "id": "navigator",
+      "use": "orrery",
+      "at": [
+        1.49,
+        5.87,
+        0.16
+      ],
+      "scale": 0.48
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "format": "pixel-asset-playback",
+  "version": 1,
+  "image": "spark-effects.png",
+  "workspace": "effect",
+  "frameWidth": 128,
+  "frameHeight": 128,
+  "frameCount": 16,
+  "columns": 4,
+  "rows": 4,
+  "sheetWidth": 512,
+  "sheetHeight": 512,
+  "fps": 30,
+  "loop": false,
+  "order": "left-to-right, top-to-bottom",
+  "padding": 0,
+  "frames": [
+    {
+      "index": 0,
+      "action": "impacts/hit-spark",
+      "x": 0,
+      "y": 0,
+      "width": 128,
+      "height": 128,
+      "durationMs": 33.333333333333336
+    },
+    {
+      "index": 1,
+      "action": "impacts/hit-spark",
+      "x": 128,
+      "y": 0,
+      "width": 128,
+      "height": 128,
+      "durationMs": 33.333333333333336
+    },
+    {
+      "index": 2,
+      "action": "impacts/hit-spark",
+      "x": 256,
+      "y": 0,
+      "width": 128,
+      "height": 128,
+      "durationMs": 33.333333333333336
+    },
+    {
+      "index": 3,
+      "action": "impacts/hit-spark",
+      "x": 384,
+      "y": 0,
+      "width": 128,
+      "height": 128,
+      "durationMs": 33.333333333333336
+    },
+    {
+      "index": 4,
+      "action": "impacts/hit-spark",
+      "x": 0,
+      "y": 128,
+      "width": 128,
+      "height": 128,
+      "durationMs": 33.333333333333336
+    },
+    {
+      "index": 5,
+      "action": "impacts/hit-spark",
+      "x": 128,
+      "y": 128,
+      "width": 128,
+      "height": 128,
+      "durationMs": 33.333333333333336
+    },
+    {
+      "index": 6,
+      "action": "impacts/hit-spark",
+      "x": 256,
+      "y": 128,
+      "width": 128,
+      "height": 128,
+      "durationMs": 33.333333333333336
+    },
+    {
+      "index": 7,
+      "action": "impacts/hit-spark",
+      "x": 384,
+      "y": 128,
+      "width": 128,
+      "height": 128,
+      "durationMs": 33.333333333333336
+    },
+    {
+      "index": 8,
+      "action": "impacts/hit-spark",
+      "x": 0,
+      "y": 256,
+      "width": 128,
+      "height": 128,
+      "durationMs": 33.333333333333336
+    },
+    {
+      "index": 9,
+      "action": "impacts/hit-spark",
+      "x": 128,
+      "y": 256,
+      "width": 128,
+      "height": 128,
+      "durationMs": 33.333333333333336
+    },
+    {
+      "index": 10,
+      "action": "impacts/hit-spark",
+      "x": 256,
+      "y": 256,
+      "width": 128,
+      "height": 128,
+      "durationMs": 33.333333333333336
+    },
+    {
+      "index": 11,
+      "action": "impacts/hit-spark",
+      "x": 384,
+      "y": 256,
+      "width": 128,
+      "height": 128,
+      "durationMs": 33.333333333333336
+    },
+    {
+      "index": 12,
+      "action": "impacts/hit-spark",
+      "x": 0,
+      "y": 384,
+      "width": 128,
+      "height": 128,
+      "durationMs": 33.333333333333336
+    },
+    {
+      "index": 13,
+      "action": "impacts/hit-spark",
+      "x": 128,
+      "y": 384,
+      "width": 128,
+      "height": 128,
+      "durationMs": 33.333333333333336
+    },
+    {
+      "index": 14,
+      "action": "impacts/hit-spark",
+      "x": 256,
+      "y": 384,
+      "width": 128,
+      "height": 128,
+      "durationMs": 33.333333333333336
+    },
+    {
+      "index": 15,
+      "action": "impacts/hit-spark",
+      "x": 384,
+      "y": 384,
+      "width": 128,
+      "height": 128,
+      "durationMs": 33.333333333333336
+    }
+  ],
+  "pivot": [
+    46,
+    82
+  ],
+  "source": {
+    "id": "impacts/hit-spark",
+    "commit": "fe7103c36d94e02f2d7df7d8f7a341e493837cde",
+    "output": "effects",
+    "layout": {
+      "id": "impacts/hit-spark",
+      "sourceSize": [
+        136,
+        80
+      ],
+      "renderBounds": {
+        "x": -68,
+        "y": -68,
+        "width": 272,
+        "height": 216
+      },
+      "sourceOrigin": [
+        44,
+        64
+      ],
+      "sourceFPS": 30,
+      "sourceFrameCount": 16,
+      "sourceDuration": 0.5,
+      "pivot": [
+        46,
+        82
+      ],
+      "drawRect": {
+        "x": 13,
+        "y": 34,
+        "width": 102,
+        "height": 60
+      },
+      "transform": {},
+      "start": 0,
+      "end": 100,
+      "visible": true,
+      "layers": [
+        {
+          "id": "impacts/hit-spark",
+          "sourceSize": [
+            136,
+            80
+          ],
+          "renderBounds": {
+            "x": -68,
+            "y": -68,
+            "width": 272,
+            "height": 216
+          },
+          "sourceOrigin": [
+            44,
+            64
+          ],
+          "sourceFPS": 30,
+          "sourceFrameCount": 16,
+          "sourceDuration": 0.5,
+          "pivot": [
+            46,
+            82
+          ],
+          "drawRect": {
+            "x": 13,
+            "y": 34,
+            "width": 102,
+            "height": 60
+          },
+          "transform": {},
+          "start": 0,
+          "end": 100,
+          "visible": true
+        }
+      ]
+    },
+    "palette": [
+      "#513814",
+      "#db9022",
+      "#f3a634",
+      "#ffb445",
+      "#ffcb7e",
+      "#ffe0b1",
+      "#ffffff"
+    ]
+  }
+}

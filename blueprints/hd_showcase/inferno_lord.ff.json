@@ -1,0 +1,272 @@
+{
+  "name": "inferno_lord",
+  "display_zh": "炼狱焚世领主",
+  "role_zh": "暗黑大Boss·熔核巨剑骨翼暴君",
+  "category": "boss",
+  "rig": "declarative",
+  "grounded": true,
+  "pixel_size": 96,
+  "params": {},
+  "animations": {
+    "idle": { "frames": 6, "fps": 8 },
+    "walk": { "frames": 8, "fps": 10 },
+    "attack": { "frames": 8, "fps": 12 }
+  },
+  "materials": {
+    "obsidian_armor": {
+      "base": "#0E0C10",
+      "rim": "#543B46",
+      "metallic": 0.24,
+      "roughness": 0.62,
+      "specular_gain": 0.28,
+      "surface": "chiseled_stone",
+      "relief": 0.55,
+      "relief_scale": 6.5
+    },
+    "charred_hide": {
+      "base": "#140E0D",
+      "rim": "#612C1A",
+      "metallic": 0.08,
+      "roughness": 0.86,
+      "specular_gain": 0.14,
+      "pattern": "crack_glow",
+      "pattern_scale": 5.0,
+      "pattern_amp": 1.05,
+      "crack_col": "#FF6E14"
+    },
+    "molten_claw": {
+      "base": "#1E110E",
+      "rim": "#8A3416",
+      "metallic": 0.16,
+      "roughness": 0.72,
+      "specular_gain": 0.22,
+      "pattern": "crack_glow",
+      "pattern_scale": 6.8,
+      "pattern_amp": 1.35,
+      "crack_col": "#FF9822"
+    },
+    "demon_horn": {
+      "base": "#7A7472",
+      "rim": "#DFD9D0",
+      "metallic": 0.10,
+      "roughness": 0.68,
+      "specular_gain": 0.24,
+      "surface": "chiseled_stone",
+      "relief": 0.65,
+      "relief_scale": 7.5
+    },
+    "dark_iron": {
+      "base": "#1E1C22",
+      "rim": "#6C5E68",
+      "metallic": 0.62,
+      "roughness": 0.38,
+      "specular_gain": 0.45
+    },
+    "molten_core": {
+      "base": "#FFF4A8",
+      "rim": "#FFFFFF",
+      "metallic": 0.0,
+      "roughness": 0.08,
+      "emissive": [2.5, 1.85, 0.65],
+      "specular_gain": 0.05
+    },
+    "ember_edge": {
+      "base": "#FF7614",
+      "rim": "#FFE066",
+      "metallic": 0.0,
+      "roughness": 0.15,
+      "emissive": [2.0, 0.85, 0.12],
+      "specular_gain": 0.05
+    }
+  },
+  "skeleton": {
+    "bones": [
+      { "name": "hips", "pos": [0.0, 0.88, 0.0], "rot": [0.0, 0.0, 0.0] },
+      { "name": "chest", "parent": "hips", "pos": [0.0, 0.50, 0.08], "rot": [0.18, 0.0, 0.0] },
+      { "name": "head", "parent": "chest", "pos": [0.0, 0.34, 0.20], "rot": [-0.14, 0.0, 0.0] },
+      { "name": "crown", "parent": "head", "pos": [0.0, 0.36, -0.02], "rot": [0.06, 0.0, 0.0] },
+      { "name": "l_wing", "parent": "chest", "pos": [-0.26, 0.24, -0.22], "rot": [0.10, 0.32, 0.18] },
+      { "name": "r_wing", "parent": "chest", "pos": [0.26, 0.24, -0.22], "rot": [0.10, -0.32, -0.18] },
+      { "name": "l_shoulder", "parent": "chest", "pos": [-0.46, 0.22, 0.02], "rot": [0.14, 0.0, -0.22] },
+      { "name": "l_elbow", "parent": "l_shoulder", "pos": [-0.20, -0.40, 0.08], "rot": [-0.28, 0.0, 0.10] },
+      { "name": "r_shoulder", "parent": "chest", "pos": [0.46, 0.22, 0.02], "rot": [0.16, 0.0, 0.22] },
+      { "name": "r_elbow", "parent": "r_shoulder", "pos": [0.20, -0.40, 0.08], "rot": [-0.30, 0.0, -0.10] },
+      { "name": "weapon", "parent": "r_elbow", "pos": [0.11, -0.42, 0.14], "rot": [0.55, 0.85, 0.25] },
+      { "name": "l_hip", "parent": "hips", "pos": [-0.22, -0.06, 0.0], "rot": [0.0, 0.0, -0.06] },
+      { "name": "l_knee", "parent": "l_hip", "pos": [-0.09, -0.38, 0.08], "rot": [0.0, 0.0, 0.0] },
+      { "name": "r_hip", "parent": "hips", "pos": [0.22, -0.06, 0.0], "rot": [0.0, 0.0, 0.06] },
+      { "name": "r_knee", "parent": "r_hip", "pos": [0.09, -0.38, 0.08], "rot": [0.0, 0.0, 0.0] },
+      { "name": "tail", "parent": "hips", "pos": [0.0, -0.04, -0.20], "rot": [0.0, 0.0, 0.0] }
+    ],
+    "chains": [
+      {
+        "name": "tail_whip",
+        "parent": "tail",
+        "count": 4,
+        "pos": [0.0, 0.0, 0.0],
+        "step": [0.0, -0.05, -0.20],
+        "axis": "y",
+        "wave": "sin",
+        "amp": 0.24,
+        "falloff": 1.18,
+        "freq": 1.0,
+        "lag": 0.16
+      }
+    ],
+    "scalars": {
+      "fire_pulse": 1.0
+    },
+    "motion": {
+      "preset": "biped_heavy",
+      "stride": 0.48,
+      "step_height": 0.18,
+      "arm_swing": 0.46,
+      "arm_bend": 0.58,
+      "torso_twist": 0.30,
+      "lean_fwd": 0.16,
+      "attack": "heavy_cleave",
+      "weapon": "greatsword",
+      "weapon_bone": "weapon",
+      "foot_offset": [0.03, -0.37, -0.02],
+      "hand_offset": [-0.11, -0.42, 0.14]
+    }
+  },
+  "hurtbox": [[-0.95, 0.0, -0.75], [0.95, 2.35, 0.75]],
+  "attack_hitbox": {
+    "bone": "weapon",
+    "window": [0.38, 0.70],
+    "box": [[-0.22, -0.15, 0.0], [0.22, 0.25, 1.55]]
+  },
+  "parts": [
+    {
+      "id": "boss_torso_and_legs",
+      "type": "group",
+      "children": [
+        { "type": "ellipsoid", "attach_bone": "hips", "center": [0.0, 0.04, 0.0], "radii": [0.25, 0.18, 0.20], "mat": "obsidian_armor" },
+        { "type": "torus", "op": "union", "attach_bone": "hips", "center": [0.0, 0.10, 0.02], "major_r": 0.26, "minor_r": 0.042, "mat": "dark_iron" },
+        { "type": "tapered_capsule", "op": "smin", "k": 0.12, "attach_bone": "hips", "a": [0.0, 0.0, 0.0], "b": [0.0, 0.50, 0.08], "ra": 0.20, "rb": 0.38, "mat": "charred_hide" },
+        { "type": "ellipsoid", "op": "smin", "k": 0.12, "attach_bone": "chest", "center": [0.0, 0.12, 0.02], "radii": [0.46, 0.30, 0.29], "mat": "obsidian_armor" },
+        { "type": "ellipsoid", "op": "smin", "k": 0.10, "attach_bone": "chest", "center": [0.0, 0.30, -0.08], "radii": [0.36, 0.20, 0.24], "mat": "obsidian_armor" },
+        { "type": "ellipsoid", "op": "sub", "attach_bone": "chest", "center": [0.0, 0.08, 0.24], "radii": [0.18, 0.19, 0.16], "mat": "obsidian_armor" },
+        { "type": "octahedron", "op": "union", "attach_bone": "chest", "center": [0.0, 0.08, 0.19], "size": 0.135, "mat": "molten_core" },
+        { "type": "sphere", "op": "union", "attach_bone": "chest", "center": [0.0, 0.08, 0.17], "r": 0.095, "mat": "ember_edge" },
+        {
+          "type": "group",
+          "op": "union",
+          "attach_bone": "chest",
+          "mirror_x": true,
+          "children": [
+            { "type": "tapered_capsule", "a": [0.22, 0.18, 0.16], "b": [0.06, 0.14, 0.29], "ra": 0.032, "rb": 0.018, "mat": "obsidian_armor" },
+            { "type": "tapered_capsule", "op": "union", "a": [0.21, 0.07, 0.17], "b": [0.05, 0.05, 0.28], "ra": 0.030, "rb": 0.016, "mat": "obsidian_armor" },
+            { "type": "tapered_capsule", "op": "union", "a": [0.18, -0.04, 0.15], "b": [0.05, -0.04, 0.25], "ra": 0.026, "rb": 0.015, "mat": "obsidian_armor" },
+            { "type": "ellipsoid", "op": "smin", "k": 0.06, "center": [0.44, 0.24, 0.0], "radii": [0.22, 0.18, 0.21], "mat": "obsidian_armor" },
+            { "type": "cone", "op": "union", "euler_origin": [0.50, 0.36, -0.02], "euler": [-0.15, 0.0, -0.45], "base_center": [0.0, 0.0, 0.0], "height": 0.26, "r_base": 0.058, "r_tip": 0.008, "mat": "demon_horn" },
+            { "type": "cone", "op": "union", "euler_origin": [0.36, 0.38, -0.08], "euler": [-0.30, 0.0, -0.20], "base_center": [0.0, 0.0, 0.0], "height": 0.22, "r_base": 0.048, "r_tip": 0.008, "mat": "obsidian_armor" }
+          ]
+        },
+        { "type": "tapered_capsule", "op": "smin", "k": 0.09, "attach_bone": "l_shoulder", "a": [0.0, 0.0, 0.0], "b": [-0.20, -0.40, 0.08], "ra": 0.155, "rb": 0.130, "mat": "charred_hide" },
+        { "type": "tapered_capsule", "op": "smin", "k": 0.07, "attach_bone": "l_elbow", "a": [0.0, 0.0, 0.0], "b": [-0.11, -0.42, 0.14], "ra": 0.140, "rb": 0.155, "mat": "molten_claw" },
+        { "type": "ellipsoid", "op": "smin", "k": 0.05, "attach_bone": "l_elbow", "center": [-0.11, -0.42, 0.14], "radii": [0.145, 0.125, 0.150], "mat": "molten_claw" },
+        { "type": "tapered_capsule", "op": "smin", "k": 0.09, "attach_bone": "r_shoulder", "a": [0.0, 0.0, 0.0], "b": [0.20, -0.40, 0.08], "ra": 0.145, "rb": 0.110, "mat": "charred_hide" },
+        { "type": "tapered_capsule", "op": "smin", "k": 0.07, "attach_bone": "r_elbow", "a": [0.0, 0.0, 0.0], "b": [0.11, -0.42, 0.14], "ra": 0.115, "rb": 0.092, "mat": "obsidian_armor" },
+        { "type": "tapered_capsule", "op": "smin", "k": 0.09, "attach_bone": "l_hip", "a": [0.0, 0.0, 0.0], "b": [-0.09, -0.38, 0.08], "ra": 0.165, "rb": 0.125, "mat": "charred_hide" },
+        { "type": "tapered_capsule", "op": "smin", "k": 0.07, "attach_bone": "l_knee", "a": [0.0, 0.0, 0.0], "b": [0.03, -0.34, -0.09], "ra": 0.130, "rb": 0.105, "mat": "obsidian_armor" },
+        { "type": "ellipsoid", "op": "smin", "k": 0.05, "attach_bone": "l_knee", "center": [0.03, -0.37, -0.02], "radii": [0.130, 0.075, 0.175], "mat": "obsidian_armor" },
+        { "type": "cone", "op": "union", "attach_bone": "l_knee", "euler_origin": [-0.01, -0.02, 0.11], "euler": [1.25, 0.0, 0.0], "base_center": [0.0, 0.0, 0.0], "height": 0.13, "r_base": 0.045, "r_tip": 0.006, "mat": "demon_horn" },
+        { "type": "tapered_capsule", "op": "smin", "k": 0.09, "attach_bone": "r_hip", "a": [0.0, 0.0, 0.0], "b": [0.09, -0.38, 0.08], "ra": 0.165, "rb": 0.125, "mat": "charred_hide" },
+        { "type": "tapered_capsule", "op": "smin", "k": 0.07, "attach_bone": "r_knee", "a": [0.0, 0.0, 0.0], "b": [-0.03, -0.34, -0.09], "ra": 0.130, "rb": 0.105, "mat": "obsidian_armor" },
+        { "type": "ellipsoid", "op": "smin", "k": 0.05, "attach_bone": "r_knee", "center": [-0.03, -0.37, -0.02], "radii": [0.130, 0.075, 0.175], "mat": "obsidian_armor" },
+        { "type": "cone", "op": "union", "attach_bone": "r_knee", "euler_origin": [0.01, -0.02, 0.11], "euler": [1.25, 0.0, 0.0], "base_center": [0.0, 0.0, 0.0], "height": 0.13, "r_base": 0.045, "r_tip": 0.006, "mat": "demon_horn" }
+      ]
+    },
+    {
+      "id": "mutated_left_claws",
+      "type": "group",
+      "op": "union",
+      "attach_bone": "l_elbow",
+      "children": [
+        { "type": "cone", "euler_origin": [-0.18, -0.44, 0.16], "euler": [2.75, 0.0, 0.30], "base_center": [0.0, 0.0, 0.0], "height": 0.26, "r_base": 0.036, "r_tip": 0.004, "mat": "ember_edge" },
+        { "type": "cone", "op": "union", "euler_origin": [-0.12, -0.45, 0.19], "euler": [2.85, 0.0, 0.08], "base_center": [0.0, 0.0, 0.0], "height": 0.30, "r_base": 0.038, "r_tip": 0.004, "mat": "ember_edge" },
+        { "type": "cone", "op": "union", "euler_origin": [-0.05, -0.44, 0.18], "euler": [2.78, 0.0, -0.15], "base_center": [0.0, 0.0, 0.0], "height": 0.27, "r_base": 0.034, "r_tip": 0.004, "mat": "ember_edge" },
+        { "type": "cone", "op": "union", "euler_origin": [-0.01, -0.42, 0.10], "euler": [2.50, 0.0, -0.42], "base_center": [0.0, 0.0, 0.0], "height": 0.21, "r_base": 0.030, "r_tip": 0.004, "mat": "demon_horn" }
+      ]
+    },
+    {
+      "id": "molten_greatsword",
+      "type": "group",
+      "op": "union",
+      "attach_bone": "weapon",
+      "children": [
+        { "type": "capsule", "a": [0.0, 0.0, -0.26], "b": [0.0, 0.0, 0.18], "r": 0.036, "mat": "dark_iron" },
+        { "type": "octahedron", "op": "union", "center": [0.0, 0.0, -0.28], "size": 0.075, "mat": "ember_edge" },
+        { "type": "round_box", "op": "union", "center": [0.0, 0.0, 0.18], "half_extents": [0.22, 0.055, 0.048], "rad": 0.015, "mat": "obsidian_armor" },
+        { "type": "cone", "op": "union", "euler_origin": [0.20, 0.0, 0.20], "euler": [0.0, 0.0, -1.35], "base_center": [0.0, 0.0, 0.0], "height": 0.15, "r_base": 0.040, "r_tip": 0.006, "mat": "demon_horn" },
+        { "type": "cone", "op": "union", "euler_origin": [-0.20, 0.0, 0.20], "euler": [0.0, 0.0, 1.35], "base_center": [0.0, 0.0, 0.0], "height": 0.15, "r_base": 0.040, "r_tip": 0.006, "mat": "demon_horn" },
+        { "type": "round_box", "op": "union", "center": [0.0, 0.0, 0.80], "half_extents": [0.125, 0.028, 0.58], "rad": 0.012, "mat": "obsidian_armor" },
+        { "type": "cone", "op": "union", "euler_origin": [0.0, 0.0, 1.35], "euler": [1.5708, 0.0, 0.0], "base_center": [0.0, 0.0, 0.0], "height": 0.34, "r_base": 0.122, "r_tip": 0.008, "mat": "obsidian_armor" },
+        { "type": "tapered_capsule", "op": "union", "a": [0.0, 0.0, 0.24], "b": [0.0, 0.0, 1.48], "ra": 0.046, "rb": 0.018, "mat": "molten_core" },
+        { "type": "round_box", "op": "union", "center": [0.115, 0.0, 0.82], "half_extents": [0.020, 0.018, 0.54], "rad": 0.006, "mat": "ember_edge" },
+        { "type": "round_box", "op": "union", "center": [-0.115, 0.0, 0.82], "half_extents": [0.020, 0.018, 0.54], "rad": 0.006, "mat": "ember_edge" }
+      ]
+    },
+    {
+      "id": "skeletal_wings",
+      "type": "group",
+      "op": "union",
+      "children": [
+        { "type": "tapered_capsule", "attach_bone": "l_wing", "a": [0.0, 0.0, 0.0], "b": [-0.46, 0.38, -0.18], "ra": 0.068, "rb": 0.046, "mat": "obsidian_armor" },
+        { "type": "tapered_capsule", "op": "smin", "k": 0.03, "attach_bone": "l_wing", "a": [-0.46, 0.38, -0.18], "b": [-0.84, 0.18, -0.28], "ra": 0.046, "rb": 0.020, "mat": "obsidian_armor" },
+        { "type": "tapered_capsule", "op": "union", "attach_bone": "l_wing", "a": [-0.46, 0.38, -0.18], "b": [-0.54, 0.68, -0.12], "ra": 0.036, "rb": 0.008, "mat": "demon_horn" },
+        { "type": "tapered_capsule", "op": "union", "attach_bone": "l_wing", "a": [-0.46, 0.38, -0.18], "b": [-0.66, -0.18, -0.24], "ra": 0.030, "rb": 0.010, "mat": "ember_edge" },
+        { "type": "tapered_capsule", "op": "union", "attach_bone": "l_wing", "a": [-0.62, 0.30, -0.22], "b": [-0.88, -0.12, -0.32], "ra": 0.024, "rb": 0.008, "mat": "ember_edge" },
+        { "type": "tapered_capsule", "op": "union", "attach_bone": "r_wing", "a": [0.0, 0.0, 0.0], "b": [0.46, 0.38, -0.18], "ra": 0.068, "rb": 0.046, "mat": "obsidian_armor" },
+        { "type": "tapered_capsule", "op": "smin", "k": 0.03, "attach_bone": "r_wing", "a": [0.46, 0.38, -0.18], "b": [0.84, 0.18, -0.28], "ra": 0.046, "rb": 0.020, "mat": "obsidian_armor" },
+        { "type": "tapered_capsule", "op": "union", "attach_bone": "r_wing", "a": [0.46, 0.38, -0.18], "b": [0.54, 0.68, -0.12], "ra": 0.036, "rb": 0.008, "mat": "demon_horn" },
+        { "type": "tapered_capsule", "op": "union", "attach_bone": "r_wing", "a": [0.46, 0.38, -0.18], "b": [0.66, -0.18, -0.24], "ra": 0.030, "rb": 0.010, "mat": "ember_edge" },
+        { "type": "tapered_capsule", "op": "union", "attach_bone": "r_wing", "a": [0.62, 0.30, -0.22], "b": [0.88, -0.12, -0.32], "ra": 0.024, "rb": 0.008, "mat": "ember_edge" }
+      ]
+    },
+    {
+      "id": "whip_tail",
+      "type": "group",
+      "op": "union",
+      "children": [
+        { "type": "tapered_capsule", "a": "@tail", "b": "@tail_whip_1", "ra": 0.088, "rb": 0.066, "mat": "charred_hide" },
+        { "type": "tapered_capsule", "op": "smin", "k": 0.03, "a": "@tail_whip_1", "b": "@tail_whip_2", "ra": 0.066, "rb": 0.046, "mat": "charred_hide" },
+        { "type": "tapered_capsule", "op": "smin", "k": 0.025, "a": "@tail_whip_2", "b": "@tail_whip_3", "ra": 0.046, "rb": 0.030, "mat": "obsidian_armor" },
+        { "type": "tapered_capsule", "op": "smin", "k": 0.02, "a": "@tail_whip_3", "b": "@tail_whip_tip", "ra": 0.030, "rb": 0.016, "mat": "obsidian_armor" },
+        { "type": "octahedron", "op": "union", "center": "@tail_whip_tip", "size": 0.085, "mat": "ember_edge" }
+      ]
+    },
+    {
+      "id": "boss_head_and_crown",
+      "type": "group",
+      "op": "union",
+      "children": [
+        { "type": "ellipsoid", "attach_bone": "head", "center": [0.0, 0.04, 0.0], "radii": [0.16, 0.175, 0.17], "mat": "obsidian_armor" },
+        { "type": "ellipsoid", "op": "smin", "k": 0.04, "attach_bone": "head", "center": [0.0, -0.05, 0.10], "radii": [0.105, 0.088, 0.105], "mat": "charred_hide" },
+        { "type": "ellipsoid", "op": "union", "attach_bone": "head", "mirror_x": true, "center": [0.062, 0.045, 0.155], "radii": [0.038, 0.017, 0.024], "euler": [0.0, 0.0, 0.28], "mat": "molten_core" },
+        { "type": "tapered_capsule", "op": "union", "attach_bone": "head", "a": [0.10, 0.11, 0.0], "b": [0.34, 0.28, -0.08], "ra": 0.062, "rb": 0.040, "displace_fbm": [5.5, 0.010, 2], "mat": "demon_horn" },
+        { "type": "tapered_capsule", "op": "smin", "k": 0.035, "attach_bone": "head", "a": [0.34, 0.28, -0.08], "b": [0.26, 0.62, 0.05], "ra": 0.040, "rb": 0.010, "mat": "demon_horn" },
+        { "type": "tapered_capsule", "op": "union", "attach_bone": "head", "a": [-0.10, 0.11, 0.0], "b": [-0.32, 0.26, -0.08], "ra": 0.062, "rb": 0.042, "displace_fbm": [5.5, 0.010, 2], "mat": "demon_horn" },
+        { "type": "octahedron", "op": "union", "attach_bone": "head", "center": [-0.33, 0.28, -0.08], "size": 0.052, "mat": "molten_core" },
+        { "type": "tapered_capsule", "op": "union", "attach_bone": "head", "mirror_x": true, "a": [0.12, -0.02, 0.02], "b": [0.24, -0.08, 0.14], "ra": 0.032, "rb": 0.008, "mat": "demon_horn" },
+        { "type": "torus", "op": "union", "attach_bone": "crown", "center": [0.0, 0.0, 0.0], "major_r": 0.26, "minor_r": 0.022, "mat": "obsidian_armor" },
+        { "type": "octahedron", "op": "union", "attach_bone": "crown", "center": [0.0, 0.05, 0.26], "size": 0.055, "mat": "molten_core" },
+        { "type": "octahedron", "op": "union", "attach_bone": "crown", "center": [0.0, 0.05, -0.26], "size": 0.048, "mat": "ember_edge" },
+        { "type": "octahedron", "op": "union", "attach_bone": "crown", "mirror_x": true, "center": [0.25, 0.04, 0.0], "size": 0.048, "mat": "ember_edge" }
+      ]
+    }
+  ],
+  "volumetric_aura": {
+    "type": "flame",
+    "thickness": 0.13,
+    "rise": 0.44,
+    "scale": 5.6,
+    "intensity": 1.05,
+    "front_opacity": 0.16,
+    "inner": "#FFF0A0",
+    "mid": "#FF5A08",
+    "outer": "#B81404"
+  }
+}

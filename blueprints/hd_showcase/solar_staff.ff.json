@@ -1,0 +1,36 @@
+{
+  "name": "solar_staff",
+  "display_zh": "炽阳权杖",
+  "role_zh": "装备·传说级法杖",
+  "category": "weapon",
+  "rig": "static",
+  "params": {},
+  "critic": {
+    "ground_lock": false,
+    "auto_frame": true,
+    "target_contrast": 2.4
+  },
+  "materials": {
+    "staff_ebony": { "base": "#322220", "metallic": 0.20, "roughness": 0.62, "rim": "#8A6858" },
+    "sun_gold":    { "base": "#ECB83E", "metallic": 0.90, "roughness": 0.20, "rim": "#FFF8C8", "pattern": "metal_edge", "pattern_scale": 5.0 },
+    "solar_gem":   { "base": "#FFD85E", "metallic": 0.08, "roughness": 0.10, "emissive": [1.45, 0.88, 0.20], "rim": "#FFFFFF", "pattern": "crystal_band", "pattern_scale": 6.0 },
+    "ruby_wrap":   { "base": "#A81E2C", "metallic": 0.12, "roughness": 0.58, "rim": "#FF7664" }
+  },
+  "parts": [
+    {
+      "id": "staff_root",
+      "type": "group",
+      "euler": [0.0, 0.22, -0.42],
+      "children": [
+        { "type": "tapered_capsule", "a": [0.0, -0.82, 0.0], "b": [0.0, 0.42, 0.0], "ra": 0.036, "rb": 0.052, "mat": "staff_ebony" },
+        { "type": "round_box", "op": "union", "center": [0.0, -0.18, 0.0], "half_extents": [0.056, 0.14, 0.056], "rad": 0.025, "mat": "ruby_wrap" },
+        { "type": "octahedron", "op": "union", "center": [0.0, -0.84, 0.0], "size": 0.072, "mat": "sun_gold" },
+        { "type": "torus", "op": "union", "euler_origin": [0.0, 0.40, 0.0], "euler": [1.57, 0.0, 0.0], "center": [0.0, 0.0, 0.0], "major_r": 0.10, "minor_r": 0.028, "mat": "sun_gold" },
+        { "type": "torus", "op": "union", "center": [0.0, 0.66, 0.0], "major_r": 0.24, "minor_r": 0.036, "mat": "sun_gold" },
+        { "type": "octahedron", "op": "union", "center": [0.0, 0.66, 0.0], "size": 0.15, "mat": "solar_gem" },
+        { "type": "cone", "op": "union", "base_center": [0.0, 0.88, 0.0], "height": 0.20, "r_base": 0.052, "r_tip": 0.008, "mat": "sun_gold" },
+        { "type": "cone", "op": "union", "mirror_x": true, "euler_origin": [0.22, 0.62, 0.0], "euler": [0.0, 0.0, -0.62], "base_center": [0.0, 0.0, 0.0], "height": 0.24, "r_base": 0.048, "r_tip": 0.006, "mat": "sun_gold" }
+      ]
+    }
+  ]
+}

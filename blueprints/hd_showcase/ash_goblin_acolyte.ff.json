@@ -1,0 +1,114 @@
+{
+  "name": "ash_goblin_acolyte",
+  "display_zh": "灰地精祷告者",
+  "role_zh": "小怪·持灯信徒",
+  "category": "mob",
+  "rig": "declarative",
+  "grounded": true,
+  "pixel_size": 48,
+  "params": {},
+  "animations": {
+    "idle": { "frames": 6, "fps": 10 },
+    "walk": { "frames": 6, "fps": 12 },
+    "attack": { "frames": 6, "fps": 12 }
+  },
+  "materials": {
+    "ash_skin":   { "base": "#737C70", "metallic": 0.06, "roughness": 0.78, "rim": "#B5C4B0" },
+    "rag_cloak":  { "base": "#4E3A2C", "metallic": 0.08, "roughness": 0.84, "rim": "#9E7E62", "pattern": "fabric_wave", "pattern_scale": 5.0 },
+    "brass_trim": { "base": "#C9963A", "metallic": 0.82, "roughness": 0.30, "rim": "#FFE6A0", "pattern": "metal_edge",  "pattern_scale": 5.0 },
+    "ember_eye":  { "base": "#FF9838", "metallic": 0.08, "roughness": 0.14, "emissive": [1.35, 0.62, 0.14], "rim": "#FFF4B8" },
+    "wood_pole":  { "base": "#442C20", "metallic": 0.05, "roughness": 0.82, "rim": "#8A6650" }
+  },
+  "skeleton": {
+    "bones": [
+      { "name": "hips",   "pos": [0.0, 0.30, 0.0],    "rot": [0.0, 0.0, 0.0] },
+      { "name": "chest",  "parent": "hips",  "pos": [0.0, 0.24, 0.05], "rot": [-0.18, 0.0, 0.0] },
+      { "name": "head",   "parent": "chest", "pos": [0.0, 0.20, 0.06], "rot": [0.14, 0.0, 0.0] },
+      { "name": "l_arm",  "parent": "chest", "pos": [-0.17, 0.10, 0.04],"rot": [0.26, 0.0, -0.24] },
+      { "name": "r_arm",  "parent": "chest", "pos": [0.17, 0.10, 0.04], "rot": [0.34, 0.0, 0.20] },
+      { "name": "censer", "parent": "r_arm", "pos": [0.03, -0.18, 0.18],"rot": [0.0, 0.0, 0.0] },
+      { "name": "l_foot", "pos": [-0.09, 0.05, 0.02], "rot": [0.0, 0.0, 0.0] },
+      { "name": "r_foot", "pos": [0.09, 0.05, -0.02], "rot": [0.0, 0.0, 0.0] }
+    ],
+    "scalars": {
+      "flame_r": 0.075
+    }
+  },
+  "tracks": {
+    "idle": [
+      { "target": "bone:hips.pos.y",   "wave": "sin", "amp": 0.022, "freq": 1.0 },
+      { "target": "bone:head.rot.y",   "wave": "sin", "amp": 0.16,  "freq": 1.0 },
+      { "target": "bone:r_arm.rot.x",  "wave": "cos", "amp": 0.10,  "freq": 1.0 }
+    ],
+    "walk": [
+      { "target": "bone:hips.pos.y",   "wave": "sin", "amp": 0.038, "freq": 2.0 },
+      { "target": "bone:l_arm.rot.x",  "wave": "sin", "amp": 0.42,  "freq": 1.0 },
+      { "target": "bone:r_arm.rot.x",  "wave": "sin", "amp": -0.32, "freq": 1.0 },
+      { "target": "bone:l_foot.pos.z", "wave": "sin", "amp": 0.13,  "freq": 1.0 },
+      { "target": "bone:r_foot.pos.z", "wave": "sin", "amp": -0.13, "freq": 1.0 },
+      { "target": "bone:l_foot.pos.y", "wave": "pos_sin", "amp": 0.075, "freq": 1.0 },
+      { "target": "bone:r_foot.pos.y", "wave": "pos_sin", "amp": 0.075, "freq": 1.0, "phase": 0.5 }
+    ],
+    "attack": [
+      { "target": "bone:chest.rot.x",  "keys": [[0.0, -0.18], [0.30, 0.10], [0.60, -0.42], [1.0, -0.18]] },
+      { "target": "bone:r_arm.rot.x",  "keys": [[0.0, 0.34], [0.30, 1.05], [0.58, -0.85], [1.0, 0.34]] },
+      { "target": "scalar:flame_r",    "keys": [[0.0, 0.075], [0.35, 0.11], [0.58, 0.145], [1.0, 0.075]] }
+    ]
+  },
+  "hurtbox": [[-0.32, 0.0, -0.30], [0.32, 1.06, 0.30]],
+  "parts": [
+    {
+      "id": "body",
+      "type": "group",
+      "children": [
+        { "type": "cone", "attach_bone": "hips", "base_center": [0.0, -0.24, 0.0], "height": 0.30, "r_base": 0.22, "r_tip": 0.13, "mat": "rag_cloak" },
+        { "type": "tapered_capsule", "op": "union", "a": "@hips", "b": "@chest", "ra": 0.14, "rb": 0.16, "mat": "rag_cloak" },
+        { "type": "torus", "op": "union", "attach_bone": "hips", "euler": [1.57, 0.0, 0.0], "center": [0.0, -0.01, 0.0], "major_r": 0.145, "minor_r": 0.025, "mat": "brass_trim" },
+        { "type": "ellipsoid", "op": "union", "attach_bone": "chest", "center": [0.0, 0.11, -0.02], "radii": [0.22, 0.09, 0.16], "mat": "rag_cloak" }
+      ]
+    },
+    {
+      "id": "goblin_head",
+      "type": "group",
+      "op": "union",
+      "attach_bone": "head",
+      "children": [
+        { "type": "ellipsoid", "center": [0.0, 0.04, 0.0], "radii": [0.16, 0.145, 0.155], "mat": "ash_skin" },
+        { "type": "cone", "op": "union", "euler": [1.45, 0.0, 0.0], "base_center": [0.0, 0.02, 0.14], "height": 0.10, "r_base": 0.042, "r_tip": 0.012, "mat": "ash_skin" },
+        {
+          "type": "group",
+          "op": "union",
+          "mirror_x": true,
+          "children": [
+            { "type": "cone", "euler_origin": [0.14, 0.05, -0.01], "euler": [0.0, 0.0, -1.25], "base_center": [0.0, 0.0, 0.0], "height": 0.24, "r_base": 0.055, "r_tip": 0.010, "mat": "ash_skin" },
+            { "type": "sphere", "op": "union", "center": [0.062, 0.062, 0.132], "r": 0.032, "mat": "ember_eye" }
+          ]
+        },
+        { "type": "cone", "op": "union", "euler": [-0.20, 0.0, 0.0], "base_center": [0.0, 0.13, -0.03], "height": 0.22, "r_base": 0.175, "r_tip": 0.03, "mat": "rag_cloak" }
+      ]
+    },
+    {
+      "id": "limbs_and_torch",
+      "type": "group",
+      "op": "union",
+      "children": [
+        { "type": "tapered_capsule", "attach_bone": "l_arm", "a": [0.0, 0.0, 0.0], "b": [-0.03, -0.18, 0.16], "ra": 0.055, "rb": 0.044, "mat": "ash_skin" },
+        { "type": "sphere", "op": "union", "attach_bone": "l_arm", "center": [-0.03, -0.19, 0.18], "r": 0.048, "mat": "ash_skin" },
+        { "type": "tapered_capsule", "op": "union", "attach_bone": "r_arm", "a": [0.0, 0.0, 0.0], "b": [0.03, -0.18, 0.16], "ra": 0.055, "rb": 0.044, "mat": "ash_skin" },
+        { "type": "sphere", "op": "union", "attach_bone": "r_arm", "center": [0.03, -0.19, 0.18], "r": 0.048, "mat": "ash_skin" },
+        {
+          "type": "group",
+          "op": "union",
+          "attach_bone": "censer",
+          "children": [
+            { "type": "tapered_capsule", "a": [0.0, -0.22, -0.04], "b": [0.0, 0.36, 0.10], "ra": 0.024, "rb": 0.030, "mat": "wood_pole" },
+            { "type": "torus", "op": "union", "euler_origin": [0.0, 0.36, 0.10], "euler": [1.57, 0.0, 0.0], "center": [0.0, 0.0, 0.0], "major_r": 0.075, "minor_r": 0.022, "mat": "brass_trim" },
+            { "type": "octahedron", "op": "union", "center": [0.0, 0.43, 0.12], "size": "@flame_r", "mat": "ember_eye" }
+          ]
+        },
+        { "type": "round_box", "op": "union", "attach_bone": "l_foot", "center": [0.0, -0.015, 0.04], "half_extents": [0.052, 0.036, 0.085], "rad": 0.016, "mat": "ash_skin" },
+        { "type": "round_box", "op": "union", "attach_bone": "r_foot", "center": [0.0, -0.015, 0.04], "half_extents": [0.052, 0.036, 0.085], "rad": 0.016, "mat": "ash_skin" }
+      ]
+    }
+  ]
+}

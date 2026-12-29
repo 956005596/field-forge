@@ -1,0 +1,56 @@
+# Field Forge (FF)
+
+Field Forge 是一套本地游戏美术资源工具。用 JSON 描述角色、建筑和特效，用 `ff` 渲染透明 PNG、动画图集和游戏所需的锚点数据。也可以用 JavaScript 编写像素角色和动作，再交给 `ff sprite` 编译。
+
+Field Forge is a local game asset toolkit. Its native CLI renders JSON blueprints into images, animation sheets and game metadata. JavaScript examples cover pixel art, skeletal animation and effects.
+
+## 示例 / Examples
+
+| 白发剑客 · 三连击 | 骨架与剑柄绑定 |
+| --- | --- |
+| ![剑客](previews/ivory-blade/combo.gif) | ![骨架](previews/ivory-blade/combo-rig.gif) |
+
+| 石像 | 星潮观测院 | 青岚光束 |
+| --- | --- | --- |
+| ![背钟石像](previews/golem-rounded/final.png) | ![观测院](previews/skyworks/observatory.png) | ![光束](previews/azure-shot-fine/shot.gif) |
+
+## 快速开始 / Quick start
+
+在 macOS 上使用 Apple Clang、Make 和 zlib。安装 Xcode Command Line Tools 或 Xcode，额外安装 Node.js 24 和 Python 3 可运行测试和示例脚本。使用 Metal 需要相应的编译工具。以下命令在仓库根目录执行。
+
+```sh
+make -j1
+./ff describe
+mkdir -p out
+./ff render blueprints/abyss_golem.ff.json --size 512x512 --out out/golem.png --no-gpu
+./ff creature blueprints/creatures/silver_moon.ff.json --pixel --size 256 --out out/wolf.png
+./ff build-fx slash --style pixel --out out/fx
+```
+
+如果本机链接器提示 SDK 中的架构无法识别，可以指定已安装且兼容的 SDK。以下是本次验证使用的配置。
+
+```sh
+export SDKROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX26.sdk
+make clean
+make -j1
+```
+
+## 角色、动画与特效
+
+- [人物与骨架](blueprints/ivory-blade/) 由 JavaScript 求解二维骨架和双骨 IK，FF 将逐帧结果编译成透明图集。运行 `node blueprints/ivory-blade/attack.mjs --combo` 后打开 `previews/ivory-blade/combo.html`，可以切换骨架和剑光。
+- [场景蓝图](previews/skyworks/observatory.ff.json) 支持材质、部件和锚点。可用 `ff inspect` 检查尺寸和构图。
+- [像素小队](blueprints/pixel_party/party.mjs) 包含四个角色和七种动作。运行 `node blueprints/pixel_party/party.mjs`，打开 `previews/pixel-party/index.html`。
+- [青岚光束](blueprints/azure-shot/README.md) 分层生成光芯、翻卷、撞击和尘土。运行 `node blueprints/azure-shot/build.mjs --fine`。
+- [完整命令与 AI 使用指南](SKILL.md) 包含接口、参数、导出规范和更多示例。
+
+## 测试 / Tests
+
+```sh
+FF_THREADS=1 node --test --test-concurrency=1 tests/*.mjs
+```
+
+部分测试需要 Metal。部分预览脚本需要额外安装 FFmpeg 或 cwebp。
+
+## 授权 / Licensing
+
+仓库公开供查看，目前没有为 FF 自有代码和素材指定开源许可证。第三方 PixelFX 素材保留其 [MIT 许可证](blueprints/frostblade/spark/LICENSE-PixelFX.txt) 和 [署名说明](blueprints/frostblade/spark/NOTICE-PixelFX.txt)。

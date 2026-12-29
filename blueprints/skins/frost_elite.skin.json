@@ -1,0 +1,46 @@
+{
+  "name": "frost_elite_skin",
+  "materials": {
+    "crimson_cape": {
+      "base": "#1E4B9E",
+      "metallic": 0.10,
+      "roughness": 0.62,
+      "rim": "#7AE6FF",
+      "pattern": "fabric_wave",
+      "pattern_scale": 4.5
+    },
+    "magma_crust": {
+      "base": "#1D283B",
+      "metallic": 0.42,
+      "roughness": 0.44,
+      "rim": "#6EE2FF",
+      "pattern": "crack_glow",
+      "pattern_scale": 4.6,
+      "crack_col": [0.24, 0.90, 1.38]
+    },
+    "magma_glow": {
+      "base": "#44D8FF",
+      "metallic": 0.14,
+      "roughness": 0.18,
+      "emissive": [0.28, 1.05, 1.48],
+      "rim": "#FFFFFF",
+      "pattern": "crystal_band",
+      "pattern_scale": 5.0
+    },
+    "arcane_gold": {
+      "base": "#B8FAFF",
+      "metallic": 0.35,
+      "roughness": 0.16,
+      "emissive": [0.42, 0.95, 1.35],
+      "rim": "#FFFFFF",
+      "pattern": "crystal_band"
+    },
+    "trim_gold": {
+      "base": "#D2E2F4",
+      "metallic": 0.90,
+      "roughness": 0.18,
+      "rim": "#FFFFFF",
+      "pattern": "metal_edge"
+    }
+  }
+}

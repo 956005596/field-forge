@@ -1,0 +1,73 @@
+{
+  "name": "heaven_cherub",
+  "display_zh": "圣殿智天使",
+  "role_zh": "天堂飞行远程怪",
+  "category": "mob",
+  "rig": "cherub_hover",
+  "grounded": false,
+  "params": {},
+  "animations": {
+    "idle": { "frames": 6, "fps": 10 },
+    "walk": { "frames": 6, "fps": 12 },
+    "attack": { "frames": 6, "fps": 12 }
+  },
+  "parts": [
+    {
+      "id": "sentinel_core",
+      "type": "group",
+      "attach_bone": "core",
+      "children": [
+        { "type": "sphere", "center": [0, 0, 0], "r": 0.25, "mat": "ivory_marble" },
+        { "type": "torus", "op": "union", "euler": [1.57, 0, 0], "center": [0, 0, 0], "major_r": 0.27, "minor_r": 0.032, "mat": "trim_gold" },
+        { "type": "torus", "op": "union", "euler": [0, 0, 1.57], "center": [0, 0, 0], "major_r": 0.27, "minor_r": 0.026, "mat": "trim_gold" },
+        { "type": "octahedron", "op": "union", "center": [0, 0, 0.23], "size": 0.11, "mat": "crystal_cyan" },
+        { "type": "cone", "op": "union", "base_center": [0, 0.24, 0], "height": 0.20, "r_base": 0.09, "r_tip": 0.01, "mat": "trim_gold" },
+        { "type": "cone", "op": "union", "euler": [3.14159, 0, 0], "base_center": [0, -0.24, 0], "height": 0.22, "r_base": 0.08, "r_tip": 0.01, "mat": "trim_gold" }
+      ]
+    },
+    {
+      "id": "halo_ring",
+      "type": "torus",
+      "op": "union",
+      "attach_bone": "halo",
+      "center": [0, 0, 0],
+      "major_r": 0.28,
+      "minor_r": 0.026,
+      "mat": "arcane_gold"
+    },
+    {
+      "id": "wing_left",
+      "type": "group",
+      "op": "union",
+      "attach_bone": "l_wing",
+      "children": [
+        { "type": "tapered_capsule", "a": [0, 0, 0], "b": [-0.46, 0.28, -0.05], "ra": 0.05, "rb": 0.02, "mat": "trim_gold" },
+        { "type": "ellipsoid", "op": "union", "euler": [0, 0, 0.45], "center": [-0.28, 0.14, -0.04], "radii": [0.28, 0.085, 0.03], "mat": "ivory_marble" },
+        { "type": "ellipsoid", "op": "union", "euler": [0, 0, 0.22], "center": [-0.24, 0.01, -0.05], "radii": [0.22, 0.075, 0.028], "mat": "ivory_marble" },
+        { "type": "ellipsoid", "op": "union", "euler": [0, 0, -0.05], "center": [-0.18, -0.10, -0.06], "radii": [0.16, 0.06, 0.024], "mat": "ivory_marble" }
+      ]
+    },
+    {
+      "id": "wing_right",
+      "type": "group",
+      "op": "union",
+      "attach_bone": "r_wing",
+      "children": [
+        { "type": "tapered_capsule", "a": [0, 0, 0], "b": [0.46, 0.28, -0.05], "ra": 0.05, "rb": 0.02, "mat": "trim_gold" },
+        { "type": "ellipsoid", "op": "union", "euler": [0, 0, -0.45], "center": [0.28, 0.14, -0.04], "radii": [0.28, 0.085, 0.03], "mat": "ivory_marble" },
+        { "type": "ellipsoid", "op": "union", "euler": [0, 0, -0.22], "center": [0.24, 0.01, -0.05], "radii": [0.22, 0.075, 0.028], "mat": "ivory_marble" },
+        { "type": "ellipsoid", "op": "union", "euler": [0, 0, 0.05], "center": [0.18, -0.10, -0.06], "radii": [0.16, 0.06, 0.024], "mat": "ivory_marble" }
+      ]
+    },
+    {
+      "id": "orbit_shards",
+      "type": "group",
+      "op": "union",
+      "children": [
+        { "type": "octahedron", "center": "@orb_l", "size": 0.11, "mat": "arcane_gold" },
+        { "type": "octahedron", "op": "union", "center": "@orb_r", "size": 0.11, "mat": "arcane_gold" },
+        { "type": "tapered_capsule", "op": "union", "a": "@core", "b": "@beam_tip", "ra": "@beam_r", "rb": 0.01, "mat": "arcane_gold" }
+      ]
+    }
+  ]
+}

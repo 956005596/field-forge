@@ -1,0 +1,244 @@
+{
+  "name": "wx_ranger",
+  "display_zh": "岚翎·逐风",
+  "role_zh": "翠影兜帽弓手",
+  "category": "hero",
+  "rig": "declarative",
+  "grounded": true,
+  "pixel_size": 96,
+  "camera": {
+    "azimuth_deg": 30,
+    "elevation_deg": 16
+  },
+  "animations": {
+    "idle": { "frames": 4, "fps": 8 },
+    "walk": { "frames": 6, "fps": 12 },
+    "attack": { "frames": 6, "fps": 14 }
+  },
+  "materials": {
+    "face_ink": {"base":"#29192A","rim":"#412239","roughness":0.96,"specular_gain":0},
+    "skin": {
+      "base": "#F7D2B6",
+      "rim": "#FFEAD8",
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "specular_gain": 0.08
+    },
+    "hair_brown": {
+      "base": "#482D1E",
+      "rim": "#84563A",
+      "metallic": 0.04,
+      "roughness": 0.72,
+      "specular_gain": 0.18
+    },
+    "eye_emerald": {
+      "base": "#185E36",
+      "rim": "#4CE080",
+      "metallic": 0.0,
+      "roughness": 0.22,
+      "specular_gain": 0.35
+    },
+    "eye_glint": {
+      "base": "#ECFFF4",
+      "rim": "#FFFFFF",
+      "metallic": 0.0,
+      "roughness": 0.10,
+      "emissive": [0.75, 1.0, 0.85],
+      "specular_gain": 0.1
+    },
+    "cloak_green": {
+      "base": "#1C6E42",
+      "rim": "#54C47C",
+      "metallic": 0.03,
+      "roughness": 0.80,
+      "specular_gain": 0.15
+    },
+    "cloak_dark": {
+      "base": "#134C2E",
+      "rim": "#368E58",
+      "metallic": 0.03,
+      "roughness": 0.84,
+      "specular_gain": 0.12
+    },
+    "leather_brown": {
+      "base": "#663D22",
+      "rim": "#A86C42",
+      "metallic": 0.08,
+      "roughness": 0.68,
+      "specular_gain": 0.22
+    },
+    "trim_gold": {
+      "base": "#DCA63A",
+      "rim": "#FFE888",
+      "metallic": 0.78,
+      "roughness": 0.26,
+      "specular_gain": 0.68
+    },
+    "bow_wood": {
+      "base": "#865228",
+      "rim": "#D09052",
+      "metallic": 0.06,
+      "roughness": 0.64,
+      "specular_gain": 0.24
+    },
+    "feather_white": {
+      "base": "#E8EEEA",
+      "rim": "#FFFFFF",
+      "metallic": 0.0,
+      "roughness": 0.82,
+      "specular_gain": 0.12
+    }
+  },
+  "tracks": {
+    "idle": [{"target":"scalar:sway","keys":[[0,0],[0.25,0.009],[0.75,-0.009],[1,0]]}],
+    "walk": [{"target":"scalar:sway","keys":[[0,0],[0.25,0.025],[0.75,-0.025],[1,0]]}],
+    "attack": [
+      {"target":"scalar:sway","keys":[[0,0],[0.35,-0.024],[0.65,0.04],[1,0]]},
+      {"target": "scalar:brow", "mode": "set", "keys": [[0, 0.16], [0.32, 1], [0.76, 0.85], [1, 0.16]]},
+      {"target": "scalar:smile", "mode": "set", "keys": [[0, 0.42], [0.33, -0.5], [0.78, -0.28], [1, 0.42]]},
+      {"target": "scalar:draw", "mode": "set", "keys": [[0, 0], [0.19, 0], [0.32, 1], [0.52, 1], [0.62, 0]]}
+    ],
+    "hit": [
+      {"target": "scalar:eyes", "mode": "set", "keys": [[0, 0], [0.28, 0], [0.68, 1]]},
+      {"target": "bone:chest.rot.x", "keys": [[0, 0], [0.26, 0.31], [0.78, 0]]},
+      {"target": "bone:head.rot.x", "keys": [[0, 0], [0.32, 0.17], [0.85, 0]]}
+    ]
+  },
+  "sockets": {"left_foot": "l_foot", "right_foot": "r_foot", "head": "head", "grip": "weapon", "draw_hand": "draw_hand"},
+  "skeleton": {
+    "joints": {"tip_top": {"parent": "weapon", "pos": [0, 0.34, -0.08]}, "tip_bottom": {"parent": "weapon", "pos": [0, -0.34, -0.08]}, "rest": {"parent": "weapon", "pos": [0, 0, -0.08]}, "draw_hand": {"parent": "l_elbow", "pos": [-0.04, -0.16, 0.09]}},
+    "scalars": {"sway": 0, "draw":0,"eyes": 1, "brow": 0.16, "smile": 0.42},
+    "bones": [
+      { "name": "l_foot", "parent": "l_knee", "pos": [0.0, -0.19, 0.0] },
+      { "name": "r_foot", "parent": "r_knee", "pos": [0.0, -0.19, 0.0] },
+      { "name": "hips", "pos": [0.0, 0.44, 0.0], "rot": [0.0, 0.0, 0.0] },
+      { "name": "chest", "parent": "hips", "pos": [0.0, 0.27, 0.01], "rot": [0.05, 0.0, 0.0] },
+      { "name": "torso_top", "parent": "chest", "pos": [0.0, 0.14, -0.04], "rot": [0.0, 0.0, 0.0] },
+      { "name": "head", "parent": "chest", "pos": [0.0, 0.29, 0.02], "rot": [0.14, 0.18, 0] },
+      { "name": "l_shoulder", "parent": "chest", "pos": [-0.19, 0.11, 0.0], "rot": [0.05, 0.0, -0.14] },
+      { "name": "l_elbow", "parent": "l_shoulder", "pos": [-0.07, -0.16, 0.04], "rot": [-0.16, 0.0, 0.05] },
+      { "name": "r_shoulder", "parent": "chest", "pos": [0.19, 0.11, 0.0], "rot": [0.05, 0.0, 0.14] },
+      { "name": "r_elbow", "parent": "r_shoulder", "pos": [0.07, -0.16, 0.04], "rot": [-0.16, 0.0, -0.05] },
+      { "name": "weapon", "parent": "r_elbow", "pos": [0.04, -0.16, 0.09], "rot": [0.15, 0.25, 0.0] },
+      { "name": "l_hip", "parent": "hips", "pos": [-0.095, -0.02, 0.0], "rot": [0.0, 0.0, -0.04] },
+      { "name": "l_knee", "parent": "l_hip", "pos": [-0.01, -0.19, 0.02], "rot": [0.0, 0.0, 0.0] },
+      { "name": "r_hip", "parent": "hips", "pos": [0.095, -0.02, 0.0], "rot": [0.0, 0.0, 0.04] },
+      { "name": "r_knee", "parent": "r_hip", "pos": [0.01, -0.19, 0.02], "rot": [0.0, 0.0, 0.0] }
+    ],
+    "motion": {
+      "preset": "biped_agile",
+      "stride": 0.30,
+      "step_height": 0.12,
+      "arm_swing": 0.28,
+      "arm_bend": 0.38,
+      "torso_twist": 0.24,
+      "lean_fwd": 0.11,
+      "attack": "draw",
+      "weapon": "bow",
+      "weapon_bone": "weapon",
+      "plant_feet": true,
+      "hand_offset": [-0.04, -0.16, 0.09]
+    }
+  },
+  "hurtbox": [[-0.35, 0.0, -0.32], [0.35, 1.44, 0.32]],
+  "attack_hitbox": {
+    "bone": "weapon",
+    "window": [0.38, 0.70],
+    "box": [[-0.18, -0.32, 0.0], [0.18, 0.32, 0.55]]
+  },
+  "parts": [
+    {"id": "bowstring", "children": [{"type": "capsule", "a": "@tip_top", "b": ["+", ["*", "@draw_hand", "@draw"], ["*", "@rest", ["+", 1, ["*", -1, "@draw"]]]], "r": 0.005, "mat": "feather_white"}, {"type": "capsule", "a": "@tip_bottom", "b": ["+", ["*", "@draw_hand", "@draw"], ["*", "@rest", ["+", 1, ["*", -1, "@draw"]]]], "r": 0.005, "mat": "feather_white"}]},
+    {
+      "id": "ranger_torso",
+      "type": "group",
+      "children": [
+        {"type": "tapered_capsule", "attach_bone": "hips", "a": [0.0, 0.0, 0.0], "b": [0.0, 0.28, 0.01], "ra": 0.138, "rb": 0.162, "mat": "leather_brown"},
+        {"type": "ellipsoid", "op": "smin", "k": 0.04, "attach_bone": "chest", "center": [0.0, 0.04, 0.0], "radii": [0.175, 0.145, 0.132], "mat": "leather_brown"},
+        {"type": "torus", "op": "union", "attach_bone": "chest", "center": [0.0, 0.15, 0.0], "major_r": 0.165, "minor_r": 0.045, "mat": "cloak_green"},
+        {"type": "torus", "op": "union", "attach_bone": "hips", "center": [0.0, 0.06, 0.0], "major_r": 0.145, "minor_r": 0.03, "mat": "leather_brown"},
+        {"type": "round_box", "op": "union", "attach_bone": "hips", "center": [0.0, 0.06, 0.162], "half_extents": [0.038, 0.032, 0.018], "rad": 0.008, "mat": "trim_gold"},
+        {"type": "tapered_capsule", "op": "union", "attach_bone": "hips", "mirror_x": true, "a": [0.09, 0.03, 0.04], "b": [0.15, -0.14, 0.06], "ra": 0.064, "rb": 0.072, "mat": "cloak_green"},
+        {"type": "spline_tube", "attach_bone": "chest", "points": [[0.144, 0.119, 0.077, 0.027], [0.084, 0.047, 0.155, 0.027], [-0.037, -0.053, 0.172, 0.025], [-0.134, -0.155, 0.079, 0.025]], "subdiv": 3, "mat": "cloak_dark"},
+        {"type": "octahedron", "attach_bone": "chest", "center": [0.06, 0.023, 0.183], "size": 0.045, "mat": "trim_gold"}
+      ]
+    },
+    {
+      "id": "forest_cloak",
+      "type": "cape_sheet",
+      "op": "union",
+      "attach_bone": "torso_top",
+      "anchor": [0.0, 0.0, 0.0],
+      "drop_len": 0.68,
+      "top_hw": 0.20,
+      "bot_hw": 0.36,
+      "z_curve_amp": 0.18,
+      "wave_amp": 0.038,
+      "wave_phase": "@cape_phase",
+      "mat": "cloak_green"
+    },
+    {
+      "id": "quiver_and_arrows",
+      "type": "group",
+      "op": "union",
+      "attach_bone": "chest",
+      "children": [
+        { "type": "tapered_capsule", "a": [0.12, 0.18, -0.16], "b": [-0.04, -0.12, -0.18], "ra": 0.062, "rb": 0.048, "mat": "leather_brown" },
+        { "type": "torus", "op": "union", "euler_origin": [0.11, 0.16, -0.16], "euler": [0.2, 0.0, -0.5], "center": [0.0, 0.0, 0.0], "major_r": 0.060, "minor_r": 0.014, "mat": "trim_gold" },
+        { "type": "tapered_capsule", "op": "union", "a": [0.11, 0.18, -0.15], "b": [0.19, 0.32, -0.15], "ra": 0.014, "rb": 0.026, "mat": "feather_white" },
+        { "type": "tapered_capsule", "op": "union", "a": [0.14, 0.16, -0.17], "b": [0.24, 0.29, -0.18], "ra": 0.014, "rb": 0.026, "mat": "feather_white" },
+        { "type": "tapered_capsule", "op": "union", "a": [0.08, 0.19, -0.18], "b": [0.14, 0.33, -0.20], "ra": 0.014, "rb": 0.026, "mat": "feather_white" }
+      ]
+    },
+    {
+      "id": "arms",
+      "type": "group",
+      "op": "union",
+      "children": [
+        { "type": "tapered_capsule", "attach_bone": "l_shoulder", "a": [0.0, 0.0, 0.0], "b": [-0.07, -0.16, 0.04], "ra": 0.062, "rb": 0.052, "mat": "cloak_green" },
+        { "type": "tapered_capsule", "op": "union", "attach_bone": "l_elbow", "a": [0.0, 0.0, 0.0], "b": [-0.04, -0.14, 0.08], "ra": 0.054, "rb": 0.048, "mat": "leather_brown" },
+        { "type": "sphere", "op": "union", "attach_bone": "l_elbow", "center": [-0.04, -0.16, 0.09], "r": 0.044, "mat": "skin" },
+        { "type": "tapered_capsule", "op": "union", "attach_bone": "r_shoulder", "a": [0.0, 0.0, 0.0], "b": [0.07, -0.16, 0.04], "ra": 0.062, "rb": 0.052, "mat": "cloak_green" },
+        { "type": "tapered_capsule", "op": "union", "attach_bone": "r_elbow", "a": [0.0, 0.0, 0.0], "b": [0.04, -0.14, 0.08], "ra": 0.054, "rb": 0.048, "mat": "leather_brown" },
+        { "type": "sphere", "op": "union", "attach_bone": "r_elbow", "center": [0.04, -0.16, 0.09], "r": 0.044, "mat": "skin" }
+      ]
+    },
+    {
+      "id": "legs_and_boots",
+      "type": "group",
+      "op": "union",
+      "children": [
+        { "type": "tapered_capsule", "attach_bone": "l_hip", "a": [0.0, 0.0, 0.0], "b": [-0.01, -0.19, 0.02], "ra": 0.064, "rb": 0.054, "mat": "skin" },
+        { "type": "tapered_capsule", "op": "union", "attach_bone": "l_knee", "a": [0.0, 0.0, 0.0], "b": [0.0, -0.17, 0.0], "ra": 0.058, "rb": 0.050, "mat": "leather_brown" },
+        { "type": "ellipsoid", "op": "union", "attach_bone": "l_foot", "center": [0.0, 0.0, 0.03], "radii": [0.054, 0.040, 0.084], "mat": "leather_brown" },
+        { "type": "tapered_capsule", "op": "union", "attach_bone": "r_hip", "a": [0.0, 0.0, 0.0], "b": [0.01, -0.19, 0.02], "ra": 0.064, "rb": 0.054, "mat": "skin" },
+        { "type": "tapered_capsule", "op": "union", "attach_bone": "r_knee", "a": [0.0, 0.0, 0.0], "b": [0.0, -0.17, 0.0], "ra": 0.058, "rb": 0.050, "mat": "leather_brown" },
+        { "type": "ellipsoid", "op": "union", "attach_bone": "r_foot", "center": [0.0, 0.0, 0.03], "radii": [0.054, 0.040, 0.084], "mat": "leather_brown" }
+      ]
+    },
+    {
+      "id": "head_and_hood",
+      "type": "group",
+      "op": "union",
+      "attach_bone": "head",
+      "children": [
+        {"type": "face", "mat": "skin", "ink": "face_ink", "iris": "eye_emerald", "highlight": "eye_glint", "at": [0.0, 0.045, 0.04], "scale": 0.188, "brow": "@brow", "smile": "@smile", "eye_open": "@eyes"},
+        {"type": "spline_tube", "op": "union", "k": 0.012, "points": [[-0.08, 0.18, 0.12, 0.054], [-0.145, 0.096, 0.155, 0.0486], [-0.15, -0.02, 0.12, 0.03], [["+", -0.175, ["*", 0.88, "@sway"]], -0.078, 0.095, 0.005]], "subdiv": 3, "smooth_k": 0.006, "mat": "hair_brown"},
+        {"type": "spline_tube", "op": "union", "k": 0.012, "points": [[0.08, 0.18, 0.12, 0.054], [0.145, 0.096, 0.155, 0.0486], [0.15, -0.02, 0.12, 0.03], [["+", 0.175, ["*", 0.88, "@sway"]], -0.078, 0.095, 0.005]], "subdiv": 3, "smooth_k": 0.006, "mat": "hair_brown"},
+        {"type": "spline_tube", "op": "union", "k": 0.012, "points": [[0.0, 0.19, 0.13, 0.05], [-0.001, 0.166, 0.199, 0.045000000000000005], [-0.04, 0.11, 0.19, 0.022], [["+", -0.062, ["*", 0.38, "@sway"]], 0.092, 0.224, 0.005]], "subdiv": 3, "smooth_k": 0.006, "mat": "hair_brown"},
+        {"type": "ellipsoid", "op": "union", "center": [0.0, 0.11, -0.055], "radii": [0.245, 0.235, 0.235], "mat": "cloak_green"},
+        {"type": "cone", "op": "smin", "k": 0.04, "euler_origin": [0.0, 0.26, -0.1], "euler": [-0.65, 0.0, 0.0], "base_center": [0.0, 0.0, 0.0], "height": 0.24, "r_base": 0.16, "r_tip": 0.025, "mat": "cloak_green"},
+        {"type": "torus", "op": "union", "euler_origin": [0.0, 0.08, 0.1], "euler": [1.5708, 0.0, 0.0], "center": [0.0, 0.0, 0.0], "major_r": 0.215, "minor_r": 0.024, "mat": "trim_gold"}
+      ]
+    },
+    {
+      "id": "recurve_bow",
+      "type": "group",
+      "op": "union",
+      "attach_bone": "weapon",
+      "children": [
+        {"type": "spline_tube", "points": [[0.0, -0.34, -0.08, 0.014], [0.0, -0.22, 0.04, 0.024], [0.0, 0.0, 0.0, 0.028], [0.0, 0.22, 0.04, 0.024], [0.0, 0.34, -0.08, 0.014]], "subdiv": 4, "smooth_k": 0.01, "mat": "bow_wood"},
+        {"type": "round_box", "op": "union", "center": [0.0, 0.0, 0], "half_extents": [0.028, 0.055, 0.032], "rad": 0.008, "mat": "trim_gold"}
+      ]
+    }
+  ]
+}

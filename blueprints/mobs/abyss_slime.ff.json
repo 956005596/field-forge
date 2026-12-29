@@ -1,0 +1,28 @@
+{
+  "name": "abyss_slime",
+  "display_zh": "深渊晶核史莱姆",
+  "role_zh": "肉鸽弹跳小怪",
+  "category": "mob",
+  "rig": "slime_bounce",
+  "grounded": true,
+  "params": {},
+  "animations": {
+    "idle": { "frames": 6, "fps": 9 },
+    "walk": { "frames": 6, "fps": 11 },
+    "attack": { "frames": 6, "fps": 12 }
+  },
+  "parts": [
+    {
+      "id": "gel_body",
+      "type": "group",
+      "children": [
+        { "type": "ellipsoid", "center": "@body", "radii": ["@rx", "@ry", "@rz"], "mat": "slime_ooze" },
+        { "type": "ellipsoid", "op": "smin", "k": 0.14, "center": "@base", "radii": ["@base_rx", 0.11, "@base_rz"], "mat": "slime_ooze" },
+        { "type": "sphere", "op": "smin", "k": 0.10, "center": "@crown", "r": 0.14, "mat": "slime_ooze" },
+        { "type": "octahedron", "op": "union", "center": "@crown", "size": 0.22, "mat": "arcane_gold" },
+        { "type": "sphere", "op": "union", "center": "@eye_l", "r": 0.072, "mat": "arcane_gold" },
+        { "type": "sphere", "op": "union", "center": "@eye_r", "r": 0.072, "mat": "arcane_gold" }
+      ]
+    }
+  ]
+}

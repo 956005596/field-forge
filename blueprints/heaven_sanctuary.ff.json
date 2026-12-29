@@ -1,0 +1,21 @@
+{
+  "name": "heaven_sanctuary",
+  "display_zh": "天堂之巅 · 苍穹圣殿",
+  "category": "scene",
+  "camera": {
+    "azimuth_deg": 0.0,
+    "elevation_deg": 50.0,
+    "ortho_height": 17.8,
+    "target": [0.0, 0.35, -0.45],
+    "width": 1280,
+    "height": 720
+  },
+  "params": {
+    "plaza_half_w": 11.4,
+    "plaza_half_d": 4.4,
+    "obelisk_height": 3.25,
+    "halo_radius": 1.32,
+    "gold_inlay_scale": 1.0
+  },
+  "walkable_margin_m": 0.58
+}

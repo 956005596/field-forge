@@ -1,0 +1,216 @@
+{
+  "ok": true,
+  "commands": {
+    "creature": "ff creature <file> --out image.png [--surface map.png] [--wear damage.png] [--size width] [--anim name [--motion file] [--frame n]] [--pixel] [--reference]",
+    "creature_example": "blueprints/creatures/silver_moon.ff.json",
+    "phoenix_example": "blueprints/creatures/dawn_phoenix.ff.json",
+    "spider_example": "blueprints/creatures/night_spider.ff.json",
+    "leviathan_example": "blueprints/creatures/tide_leviathan.ff.json",
+    "wraith_example": "blueprints/creatures/oath_wraith.ff.json",
+    "crag_example": "blueprints/creatures/crag_titan.ff.json",
+    "bloodbat_example": "blueprints/creatures/blood_bat.ff.json",
+    "thunderbird_example": "blueprints/creatures/storm_roc.ff.json",
+    "eldertree_example": "blueprints/creatures/ancient_tree.ff.json",
+    "dragon_example": "blueprints/creatures/ember_dragon.ff.json",
+    "sprite": "ff sprite <file|-> --out sprite.png",
+    "sprite_example": {"palette":{"a":"#ff8844","b":"#332255"},"rows":[".aa.","abba",".aa."]},
+    "inspect": "ff inspect <path|-> [options]",
+    "render": "ff render <path|-> --out image.png [options]",
+    "options": [
+      "--size WxH",
+      "--az degrees",
+      "--el degrees",
+      "--anim name",
+      "--phase 0..1",
+      "--part id",
+      "--draft",
+      "--pixel",
+      "--channels normal,depth,mask,id,albedo,emissive|all",
+      "--mem-cache",
+      "--gpu",
+      "--no-gpu"
+    ],
+    "input": "One JSON object. Use - for stdin. Create output directories first.",
+    "output": "One JSON report on stdout. On failure check error and exit code.",
+    "build": "ff build <blueprint.ff.json> [--out dist_single] [--dirs 1|4|8] [--hd-size 128..512] [--pixel-size 48] [--channels normal,depth,mask,id,albedo,emissive|all] [--part id] [--trim] [--ppu n] [--no-combat]"
+  },
+  "example": {
+    "name": "hall",
+    "defs": {
+      "column": {
+        "type": "cylinder",
+        "r": 0.6,
+        "height": 6,
+        "mat": "dark_steel"
+      }
+    },
+    "parts": [
+      {
+        "id": "columns",
+        "use": "column",
+        "at": [
+          -6,
+          3,
+          0
+        ],
+        "repeat": {
+          "count": 5,
+          "step": [
+            3,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "cap",
+        "type": "roof",
+        "size": [
+          16,
+          3,
+          5
+        ],
+        "top": [
+          12,
+          0
+        ],
+        "at": [
+          0,
+          7.5,
+          0
+        ],
+        "mat": "trim_gold"
+      }
+    ],
+    "anchors": {
+      "entry": [
+        0,
+        0,
+        1
+      ]
+    },
+    "camera": {
+      "width": 640,
+      "height": 384,
+      "azimuth_deg": 20,
+      "elevation_deg": 15
+    }
+  },
+  "grammar": {
+    "world": "Y up. Lengths use a common unit. Origin and named anchors are world points. Omit camera.target and camera.ortho_height for automatic framing.",
+    "parts": "Ordered nonempty array of nodes. Name top-level nodes with unique string ids for isolation and feedback.",
+    "node": "Choose one of type + geometry, children (array of nodes), or use (name of a node in defs).",
+    "transform": {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rot_deg": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "repeat": {
+        "count": 1,
+        "step": [
+          0,
+          0,
+          0
+        ],
+        "turn_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "instances": "Copy i scales uniformly about local zero, rotates by rot_deg + i * turn_deg, translates by at + i * step. For a ring put the radial offset on a child.",
+    "op": [
+      "union",
+      "sub",
+      "intersect",
+      "smin",
+      "ssub"
+    ],
+    "composition": "op combines a node with preceding siblings. k sets smoothness. Repeated nodes union before op.",
+    "animations": "Declare export clips in animations, e.g. fold with frames:6 and fps:12, and drive motion with a same-named tracks entry. Additional clips append after idle/walk/attack/hit/death. Render can preview a track without exporting it.",
+    "parameters": "Set params on root, reference with $name. Expressions include [\"*\",value,scalar] and [\"+\",a,b]. Joint coordinates use @name.",
+    "material": "Set mat on primitives. Root materials maps names to objects with base (#RRGGBB), rim, emissive, roughness, metallic, pattern.",
+    "constraint": "Optional on top-level nodes. place_on names earlier support. clear_of is an array of earlier ids. min_gap, prefer_xz, search_x and search_z guide footprint placement.",
+    "sockets": "Optional root array or object mapping socket names to bone/joint names or {bone|joint, offset|pos}. Exported as sockets and per-frame sockets_px in meta.json.",
+    "combat_boxes": "Optional root hurtbox ([min,max] or {bone|parent, box:[min,max]}) and attack_hitbox ({window:[t0,t1], bone|parent, box:[min,max]}) in declarative rigs.",
+    "chains": "Optional skeleton.chains (or root chains) array in declarative rigs: {name, parent, count, pos, step, rot, droop, axis(x|y|z), wave, amp, falloff, freq, lag, phase, bias, tip_joint}. Expands to <name>_0.._<count-1> bones plus optional <name>_tip joint. Override per clip in tracks with target chain:<name>."
+  },
+  "humanoid": {
+    "rig": "declarative",
+    "plant_feet": "Set skeleton.motion.plant_feet=true with hips > l_hip > l_knee > l_foot and matching r_ bones. Each foot pos replaces foot_offset. Bind shoes to foot, shins to knee. Keep stride within leg reach.",
+    "hair": "spline_tube points take [x,y,z,r] with scalar expressions, or world-space @joints with ra/rb. Use joint points without attach_bone. See wx_sword hair_ribbon.",
+    "face_example": {"type":"face","attach_bone":"head","at":[0,0.045,0.035],"scale":0.195,"mat":"skin","ink":"face_ink","iris":"eye_dark","highlight":"eye_glint","eye_open":1,"brow":0.4,"smile":0.2},
+    "controls": "eye_open 0..1, brow and smile -1..1. Reference @scalars from skeleton.scalars and animate scalar:name via tracks.",
+    "motion": "skeleton.motion weapon/attack pairs: bow/draw, staff/cast, greatsword/heavy_cleave. Place the grip at the weapon bone origin, long axis Y for bow/staff and Z for greatsword. carry_lift adds Y to greatsword carry direction.",
+    "examples": "blueprints/wanxiang_heroes/wx_{ranger,mage,sword,brute}.ff.json"
+  },
+  "geometry": {
+    "face": "unit radius, +Z forward. mat for skin plus ink, iris, highlight material names. Use at and scale.",
+    "box": "size [width,height,depth], optional rad",
+    "roof": "size [width,height,depth], top [width,depth] with zero for a ridge or point",
+    "cylinder": "r, height",
+    "round_box": "half_extents [x,y,z], rad",
+    "sphere": "r",
+    "ellipsoid": "radii [x,y,z]",
+    "capsule": "a, b, r",
+    "tapered_capsule": "a, b, ra, rb",
+    "cone": "base_center, height, r_base, r_tip",
+    "octahedron": "size (scalar)",
+    "torus": "major_r, minor_r",
+    "hex_prism": "radius, half_height",
+    "membrane_tri": "a, b, c, half_thickness",
+    "cape_sheet": "anchor, drop_len, top_hw, bot_hw, z_curve_amp, wave_amp, wave_phase"
+  },
+  "limits": {
+    "size_per_side": [
+      16,
+      4096
+    ],
+    "draft_max_side": 256,
+    "repeat_count": 256,
+    "expanded_nodes": 4096,
+    "transform_stack": 15,
+    "build_animation_rows": 16,
+    "build_frames_per_row": 24,
+    "bones": 64,
+    "joints": 96,
+    "scalars": 32,
+    "sockets": 16
+  },
+  "feedback": {
+    "inspect": [
+      "bounds",
+      "parts[].bounds",
+      "nodes",
+      "camera",
+      "origin_px",
+      "anchors_px"
+    ],
+    "render_adds": [
+      "png",
+      "content_xywh",
+      "touches_edge",
+      "parts[].visible_px",
+      "channels",
+      "depth_range"
+    ],
+    "repair": "Bounds are conservative. For clipping remove fixed framing or increase ortho_height. Investigate zero visible pixels with --part id. Boolean cutters can be intentionally invisible. Pixel coordinates start at top left.",
+    "build_adds": [
+      "channels.emissive",
+      "scale (with --ppu)",
+      "trim_summary (with --trim)",
+      "animations.<clip>.records[].trim_px",
+      "animations.<clip>.records[].sockets_px",
+      "animations.<clip>.records[].hurtbox_px",
+      "animations.<clip>.records[].weapon_hitbox_px"
+    ]
+  }
+}

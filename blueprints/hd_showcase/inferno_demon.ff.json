@@ -1,0 +1,945 @@
+{
+  "name": "inferno_demon",
+  "display_zh": "火焰恶魔",
+  "role_zh": "暗黑Boss·焦黑裂纹烈焰魔",
+  "category": "boss",
+  "rig": "declarative",
+  "grounded": true,
+  "pixel_size": 80,
+  "params": {},
+  "animations": {
+    "idle": {
+      "frames": 6,
+      "fps": 8
+    },
+    "walk": {
+      "frames": 8,
+      "fps": 10
+    },
+    "attack": {
+      "frames": 6,
+      "fps": 10
+    }
+  },
+  "materials": {
+    "charred_hide": {
+      "base": "#120D0C",
+      "rim": "#592A18",
+      "metallic": 0.08,
+      "roughness": 0.88,
+      "specular_gain": 0.14,
+      "pattern": "crack_glow",
+      "pattern_scale": 5.2,
+      "pattern_amp": 1.15,
+      "crack_col": "#FF7E1A"
+    },
+    "charred_limb": {
+      "base": "#17100E",
+      "rim": "#4A2416",
+      "metallic": 0.06,
+      "roughness": 0.9,
+      "specular_gain": 0.1,
+      "pattern": "crack_glow",
+      "pattern_scale": 6.4,
+      "pattern_amp": 0.85,
+      "crack_col": "#F06414"
+    },
+    "demon_horn": {
+      "base": "#8C8884",
+      "rim": "#E2DDD6",
+      "metallic": 0.08,
+      "roughness": 0.72,
+      "specular_gain": 0.22,
+      "surface": "chiseled_stone",
+      "relief": 0.62,
+      "relief_scale": 7.0
+    },
+    "claw_bone": {
+      "base": "#5A4E4A",
+      "rim": "#B5A8A0",
+      "metallic": 0.15,
+      "roughness": 0.62
+    },
+    "flame_outer": {
+      "base": "#E6380A",
+      "rim": "#FF7A1C",
+      "metallic": 0.0,
+      "roughness": 0.2,
+      "emissive": [
+        1.55,
+        0.34,
+        0.04
+      ],
+      "specular_gain": 0.05
+    },
+    "flame_mid": {
+      "base": "#FF8414",
+      "rim": "#FFE066",
+      "metallic": 0.0,
+      "roughness": 0.15,
+      "emissive": [
+        1.9,
+        0.82,
+        0.1
+      ],
+      "specular_gain": 0.05
+    },
+    "flame_core": {
+      "base": "#FFF29C",
+      "rim": "#FFFFFF",
+      "metallic": 0.0,
+      "roughness": 0.1,
+      "emissive": [
+        2.2,
+        1.78,
+        0.65
+      ],
+      "specular_gain": 0.05
+    }
+  },
+  "skeleton": {
+    "bones": [
+      {
+        "name": "hips",
+        "pos": [
+          0.0,
+          0.68,
+          0.0
+        ],
+        "rot": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "chest",
+        "parent": "hips",
+        "pos": [
+          0.0,
+          0.44,
+          0.06
+        ],
+        "rot": [
+          0.16,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "head",
+        "parent": "chest",
+        "pos": [
+          0.0,
+          0.28,
+          0.16
+        ],
+        "rot": [
+          -0.14,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "l_shoulder",
+        "parent": "chest",
+        "pos": [
+          -0.34,
+          0.18,
+          0.02
+        ],
+        "rot": [
+          0.14,
+          0.0,
+          -0.22
+        ]
+      },
+      {
+        "name": "l_elbow",
+        "parent": "l_shoulder",
+        "pos": [
+          -0.16,
+          -0.34,
+          0.06
+        ],
+        "rot": [
+          -0.26,
+          0.0,
+          0.1
+        ]
+      },
+      {
+        "name": "r_shoulder",
+        "parent": "chest",
+        "pos": [
+          0.34,
+          0.18,
+          0.02
+        ],
+        "rot": [
+          0.18,
+          0.0,
+          0.22
+        ]
+      },
+      {
+        "name": "r_elbow",
+        "parent": "r_shoulder",
+        "pos": [
+          0.16,
+          -0.34,
+          0.06
+        ],
+        "rot": [
+          -0.3,
+          0.0,
+          -0.1
+        ]
+      },
+      {
+        "name": "l_hip",
+        "parent": "hips",
+        "pos": [
+          -0.18,
+          -0.06,
+          0.0
+        ],
+        "rot": [
+          0.0,
+          0.0,
+          -0.08
+        ]
+      },
+      {
+        "name": "l_knee",
+        "parent": "l_hip",
+        "pos": [
+          -0.08,
+          -0.32,
+          0.06
+        ],
+        "rot": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "r_hip",
+        "parent": "hips",
+        "pos": [
+          0.18,
+          -0.06,
+          0.0
+        ],
+        "rot": [
+          0.0,
+          0.0,
+          0.08
+        ]
+      },
+      {
+        "name": "r_knee",
+        "parent": "r_hip",
+        "pos": [
+          0.08,
+          -0.32,
+          0.06
+        ],
+        "rot": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "tail",
+        "parent": "hips",
+        "pos": [
+          0.0,
+          -0.04,
+          -0.16
+        ],
+        "rot": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "flame_root",
+        "parent": "chest",
+        "pos": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "scalars": {
+      "fire_pulse": 1.0
+    },
+    "motion": {
+      "preset": "biped_heavy",
+      "stride": 0.42,
+      "step_height": 0.17,
+      "arm_swing": 0.44,
+      "arm_bend": 0.55,
+      "torso_twist": 0.28,
+      "lean_fwd": 0.14,
+      "attack": "heavy_cleave",
+      "foot_offset": [0.03, -0.31, -0.02],
+      "hand_offset": [-0.10, -0.36, 0.12]
+    }
+  },
+  "tracks": {
+    "idle": [
+      { "target": "bone:flame_root.rot.z", "wave": "sin", "amp": 0.075, "freq": 1.0 },
+      { "target": "bone:flame_root.pos.y", "wave": "cos", "amp": 0.028, "freq": 2.0 }
+    ],
+    "walk": [
+      { "target": "bone:flame_root.rot.z", "wave": "sin", "amp": -0.1, "freq": 1.0 },
+      { "target": "bone:flame_root.pos.y", "wave": "cos", "amp": 0.035, "freq": 2.0 }
+    ],
+    "attack": [
+      { "target": "bone:flame_root.rot.z", "wave": "sin", "amp": 0.11, "freq": 1.0 },
+      {
+        "target": "bone:flame_root.pos.y",
+        "keys": [[0.0, 0.0], [0.35, 0.08], [0.65, -0.03], [1.0, 0.0]]
+      }
+    ]
+  },
+  "hurtbox": [
+    [
+      -0.68,
+      0.0,
+      -0.52
+    ],
+    [
+      0.68,
+      1.92,
+      0.52
+    ]
+  ],
+  "parts": [
+    {
+      "id": "demon_body",
+      "type": "group",
+      "children": [
+        {
+          "type": "ellipsoid",
+          "attach_bone": "hips",
+          "center": [
+            0.0,
+            0.04,
+            0.0
+          ],
+          "radii": [
+            0.21,
+            0.16,
+            0.17
+          ],
+          "mat": "charred_hide"
+        },
+        {
+          "type": "tapered_capsule",
+          "op": "smin",
+          "k": 0.12,
+          "ra": 0.17,
+          "rb": 0.29,
+          "mat": "charred_hide",
+          "attach_bone": "hips",
+          "a": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "b": [
+            0.0,
+            0.44,
+            0.06
+          ]
+        },
+        {
+          "type": "ellipsoid",
+          "op": "smin",
+          "k": 0.11,
+          "attach_bone": "chest",
+          "center": [
+            0.0,
+            0.1,
+            0.02
+          ],
+          "radii": [
+            0.35,
+            0.25,
+            0.24
+          ],
+          "mat": "charred_hide"
+        },
+        {
+          "type": "ellipsoid",
+          "op": "smin",
+          "k": 0.1,
+          "attach_bone": "chest",
+          "center": [
+            0.0,
+            0.24,
+            -0.05
+          ],
+          "radii": [
+            0.28,
+            0.16,
+            0.2
+          ],
+          "mat": "charred_hide"
+        },
+        {
+          "type": "group",
+          "op": "smin",
+          "k": 0.08,
+          "attach_bone": "chest",
+          "mirror_x": true,
+          "children": [
+            {
+              "type": "ellipsoid",
+              "center": [
+                0.15,
+                0.11,
+                0.18
+              ],
+              "radii": [
+                0.15,
+                0.12,
+                0.1
+              ],
+              "mat": "charred_hide"
+            },
+            {
+              "type": "ellipsoid",
+              "op": "smin",
+              "k": 0.08,
+              "center": [
+                0.32,
+                0.18,
+                0.0
+              ],
+              "radii": [
+                0.16,
+                0.15,
+                0.15
+              ],
+              "mat": "charred_hide"
+            }
+          ]
+        },
+        {
+          "type": "octahedron",
+          "op": "union",
+          "attach_bone": "chest",
+          "center": [
+            0.0,
+            0.07,
+            0.26
+          ],
+          "size": 0.055,
+          "mat": "flame_core"
+        },
+        {
+          "type": "tapered_capsule",
+          "op": "smin",
+          "k": 0.09,
+          "attach_bone": "l_shoulder",
+          "a": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "b": [
+            -0.16,
+            -0.34,
+            0.06
+          ],
+          "ra": 0.125,
+          "rb": 0.095,
+          "mat": "charred_hide"
+        },
+        {
+          "type": "tapered_capsule",
+          "op": "smin",
+          "k": 0.07,
+          "attach_bone": "l_elbow",
+          "a": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "b": [
+            -0.1,
+            -0.36,
+            0.12
+          ],
+          "ra": 0.095,
+          "rb": 0.065,
+          "mat": "charred_limb"
+        },
+        {
+          "type": "tapered_capsule",
+          "op": "smin",
+          "k": 0.09,
+          "attach_bone": "r_shoulder",
+          "a": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "b": [
+            0.16,
+            -0.34,
+            0.06
+          ],
+          "ra": 0.125,
+          "rb": 0.095,
+          "mat": "charred_hide"
+        },
+        {
+          "type": "tapered_capsule",
+          "op": "smin",
+          "k": 0.07,
+          "attach_bone": "r_elbow",
+          "a": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "b": [
+            0.1,
+            -0.36,
+            0.12
+          ],
+          "ra": 0.095,
+          "rb": 0.065,
+          "mat": "charred_limb"
+        },
+        {
+          "type": "tapered_capsule",
+          "op": "smin",
+          "k": 0.09,
+          "attach_bone": "l_hip",
+          "a": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "b": [
+            -0.08,
+            -0.32,
+            0.06
+          ],
+          "ra": 0.135,
+          "rb": 0.105,
+          "mat": "charred_hide"
+        },
+        {
+          "type": "tapered_capsule",
+          "op": "smin",
+          "k": 0.07,
+          "attach_bone": "l_knee",
+          "a": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "b": [
+            0.03,
+            -0.28,
+            -0.08
+          ],
+          "ra": 0.102,
+          "rb": 0.085,
+          "mat": "charred_limb"
+        },
+        {
+          "type": "ellipsoid",
+          "op": "smin",
+          "k": 0.05,
+          "attach_bone": "l_knee",
+          "center": [
+            0.03,
+            -0.31,
+            -0.02
+          ],
+          "radii": [
+            0.105,
+            0.065,
+            0.145
+          ],
+          "mat": "charred_limb"
+        },
+        {
+          "type": "tapered_capsule",
+          "op": "smin",
+          "k": 0.09,
+          "attach_bone": "r_hip",
+          "a": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "b": [
+            0.08,
+            -0.32,
+            0.06
+          ],
+          "ra": 0.135,
+          "rb": 0.105,
+          "mat": "charred_hide"
+        },
+        {
+          "type": "tapered_capsule",
+          "op": "smin",
+          "k": 0.07,
+          "attach_bone": "r_knee",
+          "a": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "b": [
+            -0.03,
+            -0.28,
+            -0.08
+          ],
+          "ra": 0.102,
+          "rb": 0.085,
+          "mat": "charred_limb"
+        },
+        {
+          "type": "ellipsoid",
+          "op": "smin",
+          "k": 0.05,
+          "attach_bone": "r_knee",
+          "center": [
+            -0.03,
+            -0.31,
+            -0.02
+          ],
+          "radii": [
+            0.105,
+            0.065,
+            0.145
+          ],
+          "mat": "charred_limb"
+        },
+        {
+          "type": "tapered_capsule",
+          "op": "smin",
+          "k": 0.07,
+          "attach_bone": "tail",
+          "a": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "b": [
+            0.28,
+            -0.18,
+            -0.22
+          ],
+          "ra": 0.075,
+          "rb": 0.042,
+          "mat": "charred_limb"
+        },
+        {
+          "type": "tapered_capsule",
+          "op": "smin",
+          "k": 0.04,
+          "attach_bone": "tail",
+          "a": [
+            0.28,
+            -0.18,
+            -0.22
+          ],
+          "b": [
+            0.5,
+            -0.06,
+            0.02
+          ],
+          "ra": 0.042,
+          "rb": 0.018,
+          "mat": "charred_limb"
+        }
+      ]
+    },
+    {
+      "id": "claws",
+      "type": "group",
+      "op": "union",
+      "children": [
+        {
+          "type": "cone",
+          "attach_bone": "l_elbow",
+          "euler_origin": [
+            -0.14,
+            -0.37,
+            0.12
+          ],
+          "euler": [
+            2.85,
+            0.0,
+            0.25
+          ],
+          "base_center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "height": 0.16,
+          "r_base": 0.022,
+          "r_tip": 0.003,
+          "mat": "claw_bone"
+        },
+        {
+          "type": "cone",
+          "op": "union",
+          "attach_bone": "l_elbow",
+          "euler_origin": [
+            -0.1,
+            -0.38,
+            0.14
+          ],
+          "euler": [
+            2.95,
+            0.0,
+            0.05
+          ],
+          "base_center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "height": 0.18,
+          "r_base": 0.022,
+          "r_tip": 0.003,
+          "mat": "claw_bone"
+        },
+        {
+          "type": "cone",
+          "op": "union",
+          "attach_bone": "l_elbow",
+          "euler_origin": [
+            -0.06,
+            -0.37,
+            0.13
+          ],
+          "euler": [
+            2.85,
+            0.0,
+            -0.18
+          ],
+          "base_center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "height": 0.15,
+          "r_base": 0.02,
+          "r_tip": 0.003,
+          "mat": "claw_bone"
+        },
+        {
+          "type": "cone",
+          "op": "union",
+          "attach_bone": "r_elbow",
+          "euler_origin": [
+            0.14,
+            -0.37,
+            0.12
+          ],
+          "euler": [
+            2.85,
+            0.0,
+            -0.25
+          ],
+          "base_center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "height": 0.16,
+          "r_base": 0.022,
+          "r_tip": 0.003,
+          "mat": "claw_bone"
+        },
+        {
+          "type": "cone",
+          "op": "union",
+          "attach_bone": "r_elbow",
+          "euler_origin": [
+            0.1,
+            -0.38,
+            0.14
+          ],
+          "euler": [
+            2.95,
+            0.0,
+            -0.05
+          ],
+          "base_center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "height": 0.18,
+          "r_base": 0.022,
+          "r_tip": 0.003,
+          "mat": "claw_bone"
+        },
+        {
+          "type": "cone",
+          "op": "union",
+          "attach_bone": "r_elbow",
+          "euler_origin": [
+            0.06,
+            -0.37,
+            0.13
+          ],
+          "euler": [
+            2.85,
+            0.0,
+            0.18
+          ],
+          "base_center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "height": 0.15,
+          "r_base": 0.02,
+          "r_tip": 0.003,
+          "mat": "claw_bone"
+        }
+      ]
+    },
+    {
+      "id": "demon_head_and_horns",
+      "type": "group",
+      "op": "union",
+      "attach_bone": "head",
+      "children": [
+        {
+          "type": "ellipsoid",
+          "center": [
+            0.0,
+            0.04,
+            0.0
+          ],
+          "radii": [
+            0.135,
+            0.15,
+            0.145
+          ],
+          "mat": "charred_hide"
+        },
+        {
+          "type": "ellipsoid",
+          "op": "smin",
+          "k": 0.04,
+          "center": [
+            0.0,
+            -0.04,
+            0.09
+          ],
+          "radii": [
+            0.085,
+            0.075,
+            0.09
+          ],
+          "mat": "charred_hide"
+        },
+        {
+          "type": "group",
+          "op": "union",
+          "mirror_x": true,
+          "children": [
+            {
+              "type": "ellipsoid",
+              "center": [
+                0.052,
+                0.04,
+                0.132
+              ],
+              "radii": [
+                0.032,
+                0.015,
+                0.02
+              ],
+              "euler": [
+                0.0,
+                0.0,
+                0.25
+              ],
+              "mat": "flame_core"
+            },
+            {
+              "type": "tapered_capsule",
+              "op": "union",
+              "a": [
+                0.09,
+                0.1,
+                0.0
+              ],
+              "b": [
+                0.27,
+                0.24,
+                -0.06
+              ],
+              "ra": 0.052,
+              "rb": 0.034,
+              "displace_fbm": [
+                5.5,
+                0.009,
+                2
+              ],
+              "mat": "demon_horn"
+            },
+            {
+              "type": "tapered_capsule",
+              "op": "smin",
+              "k": 0.035,
+              "a": [
+                0.27,
+                0.24,
+                -0.06
+              ],
+              "b": [
+                0.2,
+                0.48,
+                0.04
+              ],
+              "ra": 0.034,
+              "rb": 0.009,
+              "mat": "demon_horn"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "volumetric_aura": {
+    "type": "flame",
+    "thickness": 0.16,
+    "rise": 0.5,
+    "scale": 5.8,
+    "intensity": 1.05,
+    "front_opacity": 0.24,
+    "inner": "#FFE888",
+    "mid": "#FF5C08",
+    "outer": "#C41804"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "name": "bone_skirmisher",
+  "display_zh": "骸骨剑士",
+  "role_zh": "暗黑近战杂兵",
+  "category": "mob",
+  "rig": "skeleton_biped",
+  "grounded": true,
+  "params": {},
+  "animations": {
+    "idle": { "frames": 6, "fps": 9 },
+    "walk": { "frames": 6, "fps": 12 },
+    "attack": { "frames": 6, "fps": 12 }
+  },
+  "parts": [
+    {
+      "id": "spine_ribs",
+      "type": "group",
+      "children": [
+        { "type": "capsule", "a": "@hips", "b": "@chest", "r": 0.048, "mat": "bone" },
+        { "type": "round_box", "op": "union", "attach_bone": "hips", "center": [0, 0, 0], "half_extents": [0.15, 0.06, 0.10], "rad": 0.025, "mat": "bone" },
+        { "type": "torus", "op": "union", "attach_bone": "chest", "center": [0, 0.02, 0.02], "major_r": 0.14, "minor_r": 0.026, "mat": "bone" },
+        { "type": "torus", "op": "union", "attach_bone": "chest", "center": [0, -0.07, 0.01], "major_r": 0.125, "minor_r": 0.024, "mat": "bone" },
+        { "type": "torus", "op": "union", "attach_bone": "chest", "center": [0, -0.15, 0.0], "major_r": 0.11, "minor_r": 0.022, "mat": "bone" },
+        { "type": "torus", "op": "union", "attach_bone": "chest", "center": [0, 0.11, 0], "major_r": 0.13, "minor_r": 0.032, "mat": "crimson_cape" }
+      ]
+    },
+    {
+      "id": "skull",
+      "type": "group",
+      "op": "union",
+      "attach_bone": "head",
+      "children": [
+        { "type": "sphere", "center": [0, 0.03, 0], "r": 0.145, "mat": "bone" },
+        { "type": "round_box", "op": "union", "center": [0, -0.07, 0.05], "half_extents": [0.075, 0.055, 0.07], "rad": 0.02, "mat": "bone" },
+        { "type": "sphere", "op": "sub", "mirror_x": true, "center": [0.052, 0.01, 0.125], "r": 0.042, "mat": "bone" },
+        { "type": "sphere", "op": "union", "mirror_x": true, "center": [0.052, 0.01, 0.105], "r": 0.026, "mat": "crystal_cyan" }
+      ]
+    },
+    {
+      "id": "limbs",
+      "type": "group",
+      "op": "union",
+      "children": [
+        { "type": "capsule", "a": "@l_shoulder", "b": "@l_hand", "r": 0.042, "mat": "bone" },
+        { "type": "capsule", "op": "union", "a": "@r_shoulder", "b": "@r_hand", "r": 0.042, "mat": "bone" },
+        { "type": "capsule", "op": "union", "a": "@l_hip", "b": "@l_knee", "r": 0.048, "mat": "bone" },
+        { "type": "capsule", "op": "union", "a": "@r_hip", "b": "@r_knee", "r": 0.048, "mat": "bone" },
+        { "type": "capsule", "op": "union", "a": "@l_knee", "b": "@l_foot", "r": 0.042, "mat": "bone" },
+        { "type": "capsule", "op": "union", "a": "@r_knee", "b": "@r_foot", "r": 0.042, "mat": "bone" },
+        { "type": "round_box", "op": "union", "center": "@l_foot", "half_extents": [0.055, 0.032, 0.09], "rad": 0.012, "mat": "bone" },
+        { "type": "round_box", "op": "union", "center": "@r_foot", "half_extents": [0.055, 0.032, 0.09], "rad": 0.012, "mat": "bone" }
+      ]
+    },
+    {
+      "id": "buckler",
+      "type": "group",
+      "op": "union",
+      "attach_bone": "l_hand",
+      "children": [
+        { "type": "round_box", "center": [-0.04, 0, 0.06], "half_extents": [0.16, 0.16, 0.025], "rad": 0.02, "mat": "wood_char" },
+        { "type": "sphere", "op": "union", "center": [-0.04, 0, 0.08], "r": 0.06, "mat": "dark_steel" }
+      ]
+    },
+    {
+      "id": "scimitar",
+      "type": "group",
+      "op": "union",
+      "attach_bone": "scimitar",
+      "children": [
+        { "type": "capsule", "a": [0, 0, -0.10], "b": [0, 0, 0.06], "r": 0.020, "mat": "leather" },
+        { "type": "round_box", "op": "union", "center": [0, 0, 0.07], "half_extents": [0.10, 0.02, 0.02], "rad": 0.008, "mat": "dark_steel" },
+        { "type": "blade", "op": "union", "origin": [0, 0, 0], "z_start": 0.08, "z_end": 0.88, "base_width": 0.058, "tip_taper": 0.78, "thickness": 0.015, "mat": "dark_steel" }
+      ]
+    }
+  ]
+}

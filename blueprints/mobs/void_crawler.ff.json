@@ -1,0 +1,47 @@
+{
+  "name": "void_crawler",
+  "display_zh": "虚空六足蛛魔",
+  "role_zh": "虫潮爬行小怪",
+  "category": "mob",
+  "rig": "spider_hexapod",
+  "grounded": true,
+  "params": {},
+  "animations": {
+    "idle": { "frames": 6, "fps": 10 },
+    "walk": { "frames": 6, "fps": 12 },
+    "attack": { "frames": 6, "fps": 12 }
+  },
+  "parts": [
+    {
+      "id": "body_sacs",
+      "type": "group",
+      "children": [
+        { "type": "ellipsoid", "center": "@thorax", "radii": [0.24, 0.16, 0.26], "mat": "obsidian" },
+        { "type": "ellipsoid", "op": "smin", "k": 0.08, "center": "@abdomen", "radii": [0.30, 0.24, 0.34], "displace_fbm": [5.0, 0.02, 2], "mat": "void_shell" },
+        { "type": "sphere", "op": "union", "center": "@abdomen", "r": 0.22, "mat": "void_violet" },
+        { "type": "sphere", "op": "union", "center": "@eye_c", "r": 0.06, "mat": "void_violet" },
+        { "type": "tapered_capsule", "op": "union", "a": "@thorax", "b": "@mand_l", "ra": 0.055, "rb": 0.015, "mat": "void_violet" },
+        { "type": "tapered_capsule", "op": "union", "a": "@thorax", "b": "@mand_r", "ra": 0.055, "rb": 0.015, "mat": "void_violet" }
+      ]
+    },
+    {
+      "id": "six_legs",
+      "type": "group",
+      "op": "union",
+      "children": [
+        { "type": "tapered_capsule", "a": "@l1_h", "b": "@l1_k", "ra": 0.055, "rb": 0.042, "mat": "obsidian" },
+        { "type": "tapered_capsule", "op": "union", "a": "@l1_k", "b": "@l1_f", "ra": 0.042, "rb": 0.022, "mat": "void_shell" },
+        { "type": "tapered_capsule", "op": "union", "a": "@l2_h", "b": "@l2_k", "ra": 0.055, "rb": 0.042, "mat": "obsidian" },
+        { "type": "tapered_capsule", "op": "union", "a": "@l2_k", "b": "@l2_f", "ra": 0.042, "rb": 0.022, "mat": "void_shell" },
+        { "type": "tapered_capsule", "op": "union", "a": "@l3_h", "b": "@l3_k", "ra": 0.055, "rb": 0.042, "mat": "obsidian" },
+        { "type": "tapered_capsule", "op": "union", "a": "@l3_k", "b": "@l3_f", "ra": 0.042, "rb": 0.022, "mat": "void_shell" },
+        { "type": "tapered_capsule", "op": "union", "a": "@r1_h", "b": "@r1_k", "ra": 0.055, "rb": 0.042, "mat": "obsidian" },
+        { "type": "tapered_capsule", "op": "union", "a": "@r1_k", "b": "@r1_f", "ra": 0.042, "rb": 0.022, "mat": "void_shell" },
+        { "type": "tapered_capsule", "op": "union", "a": "@r2_h", "b": "@r2_k", "ra": 0.055, "rb": 0.042, "mat": "obsidian" },
+        { "type": "tapered_capsule", "op": "union", "a": "@r2_k", "b": "@r2_f", "ra": 0.042, "rb": 0.022, "mat": "void_shell" },
+        { "type": "tapered_capsule", "op": "union", "a": "@r3_h", "b": "@r3_k", "ra": 0.055, "rb": 0.042, "mat": "obsidian" },
+        { "type": "tapered_capsule", "op": "union", "a": "@r3_k", "b": "@r3_f", "ra": 0.042, "rb": 0.022, "mat": "void_shell" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,537 @@
+{
+  "name": "abyss_golem",
+  "display_zh": "深渊魔像",
+  "category": "monster",
+  "rig": "golem_heavy",
+  "params": {
+    "scale": 1,
+    "shoulder_width": 0.56,
+    "hunch_z": 0.14,
+    "fist_radius": 0.18,
+    "horn_style": "crystal_spires",
+    "body_mat": "obsidian",
+    "core_mat": "crystal_cyan"
+  },
+  "animations": {"idle": {"frames": 4, "fps": 6}, "walk": {"frames": 4, "fps": 8}},
+  "critic": {"ground_lock": true, "auto_frame": true, "target_contrast": 2.55},
+  "genome_space": {
+    "presets": [
+      {
+        "id": "golem_01_crystal",
+        "display_zh": "01 · 晶石守卫",
+        "display_en": "Crystal Guardian",
+        "params": {
+          "scale": 1.05,
+          "shoulder_width": 0.52,
+          "hunch_z": 0.14,
+          "fist_radius": 0.18,
+          "horn_style": "crystal_spires",
+          "body_mat": "obsidian",
+          "core_mat": "crystal_cyan"
+        }
+      },
+      {
+        "id": "golem_02_magma",
+        "display_zh": "02 · 熔岩巨兽",
+        "display_en": "Magma Brute",
+        "params": {
+          "scale": 0.98,
+          "shoulder_width": 0.62,
+          "hunch_z": 0.22,
+          "fist_radius": 0.22,
+          "horn_style": "curved_horns",
+          "body_mat": "magma_crust",
+          "core_mat": "magma_glow"
+        }
+      },
+      {
+        "id": "golem_03_frost",
+        "display_zh": "03 · 极寒泰坦",
+        "display_en": "Frost Titan",
+        "params": {
+          "scale": 1.12,
+          "shoulder_width": 0.58,
+          "hunch_z": 0.1,
+          "fist_radius": 0.2,
+          "horn_style": "frost_crown",
+          "body_mat": "frost_stone",
+          "core_mat": "frost_ice"
+        }
+      },
+      {
+        "id": "golem_04_void",
+        "display_zh": "04 · 虚空潜影",
+        "display_en": "Void Stalker",
+        "params": {
+          "scale": 0.96,
+          "shoulder_width": 0.48,
+          "hunch_z": 0.24,
+          "fist_radius": 0.16,
+          "horn_style": "void_halo",
+          "body_mat": "void_shell",
+          "core_mat": "void_violet"
+        }
+      },
+      {
+        "id": "golem_05_jade",
+        "display_zh": "05 · 翡翠傀儡",
+        "display_en": "Jade Sentinel",
+        "params": {
+          "scale": 1.04,
+          "shoulder_width": 0.54,
+          "hunch_z": 0.12,
+          "fist_radius": 0.19,
+          "horn_style": "jade_crest",
+          "body_mat": "jade_stone",
+          "core_mat": "jade_glow"
+        }
+      },
+      {
+        "id": "golem_06_blood",
+        "display_zh": "06 · 血铁战魔",
+        "display_en": "Blood Juggernaut",
+        "params": {
+          "scale": 1.02,
+          "shoulder_width": 0.64,
+          "hunch_z": 0.2,
+          "fist_radius": 0.23,
+          "horn_style": "iron_spikes",
+          "body_mat": "blood_iron",
+          "core_mat": "blood_glow"
+        }
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "torso",
+      "type": "group",
+      "children": [
+        {"attach_bone": "chest", "children": [{"use": "mantle", "scale": "$scale"}]},
+        {"attach_bone": "hips", "children": [{"use": "belt", "scale": "$scale"}]}
+      ]
+    },
+    {"id": "head_group", "type": "group", "op": "union", "attach_bone": "head", "children": [{"use": "mask", "scale": "$scale"}]},
+    {
+      "id": "arms",
+      "type": "group",
+      "op": "union",
+      "children": [
+        {"type": "capsule", "a": "@l_shoulder", "b": "@l_elbow", "r": ["*", "$scale", 0.127], "mat": "rift"},
+        {"type": "capsule", "a": "@l_elbow", "b": "@l_hand", "r": ["*", "$scale", 0.127], "mat": "rift"},
+        {"attach_bone": "l_shoulder", "children": [{"use": "shoulder", "scale": "$scale", "rot_deg": [0, 0, 9]}]},
+        {"attach_bone": "l_elbow", "children": [{"use": "bracer", "scale": "$scale"}]},
+        {
+          "attach_bone": "l_hand",
+          "children": [
+            {
+              "scale": "$fist_radius",
+              "children": [{"use": "fist"}, {"type": "box", "at": [1.04, 0.012, 0.44], "size": [0.68, 0.934, 1.002], "mat": "$body_mat", "rad": 0.184, "rot_deg": [0, 0, -17]}]
+            }
+          ]
+        },
+        {"type": "capsule", "a": "@r_shoulder", "b": "@r_elbow", "r": ["*", "$scale", 0.127], "mat": "rift"},
+        {"type": "capsule", "a": "@r_elbow", "b": "@r_hand", "r": ["*", "$scale", 0.127], "mat": "rift"},
+        {"attach_bone": "r_shoulder", "children": [{"use": "shoulder", "scale": "$scale", "rot_deg": [0, 0, -9]}]},
+        {"attach_bone": "r_elbow", "children": [{"use": "bracer", "scale": "$scale"}]},
+        {
+          "attach_bone": "r_hand",
+          "children": [
+            {
+              "scale": "$fist_radius",
+              "children": [{"use": "fist"}, {"type": "box", "at": [-1.04, 0.012, 0.44], "size": [0.68, 0.934, 1.002], "mat": "$body_mat", "rad": 0.184, "rot_deg": [0, 0, 17]}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "legs",
+      "type": "group",
+      "op": "union",
+      "children": [
+        {"type": "capsule", "a": "@l_hip", "b": "@l_foot", "r": ["*", "$scale", 0.127], "mat": "rift"},
+        {"attach_bone": "l_foot", "children": [{"use": "boot", "scale": "$scale"}]},
+        {"type": "capsule", "a": "@r_hip", "b": "@r_foot", "r": ["*", "$scale", 0.127], "mat": "rift"},
+        {"attach_bone": "r_foot", "children": [{"use": "boot", "scale": "$scale"}]}
+      ]
+    },
+    {
+      "id": "traits_crystal",
+      "type": "group",
+      "op": "union",
+      "when": ["==", "$horn_style", "crystal_spires"],
+      "children": [
+        {"attach_bone": "l_shoulder", "children": [{"use": "crown", "scale": "$scale", "rot_deg": [0, 180, 9]}]},
+        {"attach_bone": "r_shoulder", "children": [{"use": "crown", "scale": "$scale", "rot_deg": [0, 0, -9]}]}
+      ]
+    },
+    {
+      "id": "traits_horns",
+      "type": "group",
+      "op": "union",
+      "when": ["==", "$horn_style", "curved_horns"],
+      "children": [
+        {
+          "type": "tapered_capsule",
+          "attach_bone": "head",
+          "mirror_x": true,
+          "a": [0.12, 0.08, 0],
+          "b": [0.28, 0.26, 0.06],
+          "ra": 0.065,
+          "rb": 0.032,
+          "mat": "$body_mat"
+        },
+        {
+          "type": "tapered_capsule",
+          "op": "union",
+          "attach_bone": "head",
+          "mirror_x": true,
+          "a": [0.28, 0.26, 0.06],
+          "b": [0.22, 0.42, 0.18],
+          "ra": 0.032,
+          "rb": 0.01,
+          "mat": "$core_mat"
+        },
+        {
+          "type": "cone",
+          "op": "union",
+          "attach_bone": "chest",
+          "base_center": [0, 0.24, -0.18],
+          "height": 0.32,
+          "r_base": 0.11,
+          "r_tip": 0.01,
+          "mat": "$core_mat"
+        },
+        {"type": "sphere", "op": "union", "attach_bone": "l_hand", "center": [0, 0, 0.12], "r": 0.08, "mat": "$core_mat"},
+        {"type": "sphere", "op": "union", "attach_bone": "r_hand", "center": [0, 0, 0.12], "r": 0.08, "mat": "$core_mat"}
+      ]
+    },
+    {
+      "id": "traits_frost",
+      "type": "group",
+      "op": "union",
+      "when": ["==", "$horn_style", "frost_crown"],
+      "children": [
+        {
+          "type": "hex_prism",
+          "attach_bone": "r_shoulder",
+          "euler": [0, 0, -0.35],
+          "center": [0.06, 0.24, 0],
+          "radius": 0.1,
+          "half_height": 0.24,
+          "mat": "$core_mat"
+        },
+        {
+          "type": "hex_prism",
+          "op": "union",
+          "attach_bone": "l_shoulder",
+          "euler": [0, 0, 0.35],
+          "center": [-0.06, 0.24, 0],
+          "radius": 0.1,
+          "half_height": 0.24,
+          "mat": "$core_mat"
+        },
+        {
+          "type": "cone",
+          "op": "union",
+          "attach_bone": "head",
+          "mirror_x": true,
+          "base_center": [0.1, 0.13, 0],
+          "height": 0.26,
+          "r_base": 0.05,
+          "r_tip": 0.005,
+          "mat": "$core_mat"
+        },
+        {
+          "type": "cone",
+          "op": "union",
+          "attach_bone": "head",
+          "base_center": [0, 0.14, 0.02],
+          "height": 0.32,
+          "r_base": 0.06,
+          "r_tip": 0.005,
+          "mat": "$core_mat"
+        }
+      ]
+    },
+    {
+      "id": "traits_void",
+      "type": "group",
+      "op": "union",
+      "when": ["==", "$horn_style", "void_halo"],
+      "children": [
+        {
+          "type": "torus",
+          "attach_bone": "chest",
+          "euler_origin": [0, 0.3, -0.22],
+          "euler": [1.35, 0, 0],
+          "center": [0, 0, 0],
+          "major_r": 0.44,
+          "minor_r": 0.036,
+          "mat": "$core_mat"
+        },
+        {"type": "octahedron", "op": "union", "attach_bone": "l_shoulder", "center": [-0.08, 0.26, 0], "size": 0.13, "mat": "$core_mat"},
+        {"type": "octahedron", "op": "union", "attach_bone": "r_shoulder", "center": [0.08, 0.26, 0], "size": 0.13, "mat": "$core_mat"},
+        {
+          "type": "tapered_capsule",
+          "op": "union",
+          "attach_bone": "head",
+          "mirror_x": true,
+          "a": [0.08, 0.1, 0],
+          "b": [0.16, 0.34, -0.1],
+          "ra": 0.035,
+          "rb": 0.008,
+          "mat": "$core_mat"
+        }
+      ]
+    },
+    {
+      "id": "traits_jade",
+      "type": "group",
+      "op": "union",
+      "when": ["==", "$horn_style", "jade_crest"],
+      "children": [
+        {
+          "type": "round_box",
+          "attach_bone": "r_shoulder",
+          "euler": [0, 0, -0.2],
+          "center": [0.04, 0.16, 0],
+          "half_extents": [0.18, 0.07, 0.18],
+          "rad": 0.02,
+          "mat": "$core_mat"
+        },
+        {
+          "type": "round_box",
+          "op": "union",
+          "attach_bone": "l_shoulder",
+          "euler": [0, 0, 0.2],
+          "center": [-0.04, 0.16, 0],
+          "half_extents": [0.18, 0.07, 0.18],
+          "rad": 0.02,
+          "mat": "$core_mat"
+        },
+        {"type": "octahedron", "op": "union", "attach_bone": "head", "center": [0, 0.24, 0.02], "size": 0.16, "mat": "$core_mat"},
+        {
+          "type": "torus",
+          "op": "union",
+          "attach_bone": "chest",
+          "euler_origin": [0, 0.02, 0.25],
+          "euler": [1.57, 0, 0],
+          "center": [0, 0, 0],
+          "major_r": 0.16,
+          "minor_r": 0.022,
+          "mat": "$core_mat"
+        }
+      ]
+    },
+    {
+      "id": "traits_blood",
+      "type": "group",
+      "op": "union",
+      "when": ["==", "$horn_style", "iron_spikes"],
+      "children": [
+        {
+          "type": "cone",
+          "attach_bone": "l_shoulder",
+          "euler": [0, 0, 0.45],
+          "base_center": [-0.1, 0.1, 0],
+          "height": 0.42,
+          "r_base": 0.08,
+          "r_tip": 0.008,
+          "mat": "$core_mat"
+        },
+        {
+          "type": "cone",
+          "op": "union",
+          "attach_bone": "r_shoulder",
+          "euler": [0, 0, -0.45],
+          "base_center": [0.1, 0.1, 0],
+          "height": 0.42,
+          "r_base": 0.08,
+          "r_tip": 0.008,
+          "mat": "$core_mat"
+        },
+        {
+          "type": "cone",
+          "op": "union",
+          "attach_bone": "head",
+          "mirror_x": true,
+          "base_center": [0.11, 0.1, 0.02],
+          "height": 0.3,
+          "r_base": 0.045,
+          "r_tip": 0.006,
+          "mat": "$core_mat"
+        },
+        {
+          "type": "round_box",
+          "op": "union",
+          "attach_bone": "l_hand",
+          "center": [0, -0.04, 0.16],
+          "half_extents": [0.1, 0.08, 0.06],
+          "rad": 0.02,
+          "mat": "$core_mat"
+        },
+        {
+          "type": "round_box",
+          "op": "union",
+          "attach_bone": "r_hand",
+          "center": [0, -0.04, 0.16],
+          "half_extents": [0.1, 0.08, 0.06],
+          "rad": 0.02,
+          "mat": "$core_mat"
+        }
+      ]
+    }
+  ],
+  "materials": {
+    "obsidian": {"base": "#27324b", "rim": "#58698c", "roughness": 0.83, "specular_gain": 0.1, "pattern": "stone_grain", "pattern_scale": 7, "pattern_amp": 0.38},
+    "rift": {"base": "#0c1324", "rim": "#25395a", "roughness": 0.83, "specular_gain": 0.1, "pattern": "stone_grain", "pattern_scale": 7, "pattern_amp": 0.38},
+    "slate": {"base": "#415275", "rim": "#819ac0", "roughness": 0.83, "specular_gain": 0.1, "pattern": "stone_grain", "pattern_scale": 7, "pattern_amp": 0.38},
+    "edge": {"base": "#697fa4", "rim": "#b2c7de", "roughness": 0.83, "specular_gain": 0.1, "pattern": "stone_grain", "pattern_scale": 7, "pattern_amp": 0.38},
+    "brass": {"base": "#b57a3e", "rim": "#f4ce81", "metallic": 0.55, "roughness": 0.55, "specular_gain": 0.44},
+    "azurite": {"base": "#007496", "rim": "#04dbff", "metallic": 0.4, "roughness": 0.4},
+    "crystal_cyan": {"base": "#09cdea", "rim": "#bffeff", "emissive": [0.04, 0.41, 0.48], "specular_gain": 0.2}
+  },
+  "defs": {
+    "mantle": {
+      "children": [
+        {"type": "roof", "at": [0, 0, 0], "size": [0.88, 0.53, 0.58], "top": [0.58, 0.41], "mat": "$body_mat", "rot_deg": [0, 0, 180]},
+        {"type": "box", "at": [0, 0.09, -0.07], "size": [0.84, 0.33, 0.51], "mat": "$body_mat", "rad": 0.09},
+        {
+          "mirror_x": true,
+          "children": [
+            {"type": "box", "at": [0.228, 0.081, 0.227], "size": [0.451, 0.196, 0.176], "mat": "slate", "rad": 0.043, "rot_deg": [0, 0, 22]},
+            {"type": "box", "at": [0.242, 0.163, 0.278], "size": [0.39, 0.041, 0.099], "mat": "brass", "rad": 0.011, "rot_deg": [0, 0, 22]},
+            {"type": "box", "at": [0.222, -0.07, 0.21], "size": [0.314, 0.095, 0.107], "mat": "$body_mat", "rad": 0.02, "rot_deg": [0, 0, 26]},
+            {"type": "box", "at": [0.216, -0.127, 0.217], "size": [0.26, 0.025, 0.065], "mat": "$core_mat", "rad": 0.005, "rot_deg": [0, 0, 26]}
+          ]
+        },
+        {
+          "mirror_x": true,
+          "children": [
+            {"type": "box", "at": [0.176, 0.082, -0.31], "size": [0.398, 0.176, 0.121], "mat": "slate", "rad": 0.034, "rot_deg": [0, 0, 24]},
+            {"type": "box", "at": [0.159, -0.05, -0.278], "size": [0.334, 0.094, 0.087], "mat": "$body_mat", "rad": 0.017, "rot_deg": [0, 0, 22]}
+          ]
+        },
+        {"type": "box", "at": [0, 0.04, -0.348], "size": [0.143, 0.388, 0.08], "mat": "rift", "rad": 0.026},
+        {"type": "octahedron", "at": [0, 0.135, -0.384], "size": 0.089, "mat": "brass"},
+        {"type": "octahedron", "at": [0, 0.135, -0.439], "size": 0.052, "mat": "$core_mat"},
+        {"type": "box", "at": [0, -0.026, -0.398], "size": [0.041, 0.151, 0.025], "mat": "azurite", "rad": 0.009},
+        {"type": "torus", "at": [0, 0.004, 0.317], "major_r": 0.162, "minor_r": 0.039, "rot_deg": [90, 0, 0], "mat": "rift"},
+        {"type": "torus", "at": [0, 0.004, 0.34], "major_r": 0.151, "minor_r": 0.015, "rot_deg": [90, 0, 0], "mat": "brass"},
+        {"type": "octahedron", "at": [0, 0.004, 0.346], "size": 0.148, "mat": "azurite"},
+        {"type": "octahedron", "at": [0, 0.004, 0.406], "size": 0.118, "mat": "$core_mat"},
+        {"mirror_x": true, "children": [{"type": "octahedron", "at": [0.152, 0.004, 0.371], "size": 0.036, "mat": "brass"}]}
+      ]
+    },
+    "belt": {
+      "children": [
+        {"type": "box", "at": [0, 0.02, 0], "size": [0.54, 0.35, 0.39], "mat": "rift", "rad": 0.08},
+        {"type": "box", "at": [0, 0.047, 0.039], "size": [0.61, 0.082, 0.42], "mat": "slate", "rad": 0.02},
+        {"type": "box", "at": [0, 0.005, 0.04], "size": [0.6, 0.036, 0.42], "mat": "brass", "rad": 0.01},
+        {"type": "octahedron", "at": [0, 0.015, 0.26], "size": 0.09, "mat": "$body_mat"},
+        {"type": "octahedron", "at": [0, 0.015, 0.3], "size": 0.056, "mat": "$core_mat"}
+      ]
+    },
+    "mask": {
+      "children": [
+        {"type": "box", "at": [0, -0.012, 0.044], "size": [0.355, 0.321, 0.3], "mat": "$body_mat", "rad": 0.067},
+        {"type": "box", "at": [0, -0.015, 0.19], "size": [0.287, 0.17, 0.071], "mat": "rift", "rad": 0.04},
+        {
+          "mirror_x": true,
+          "children": [
+            {"type": "box", "at": [0.076, 0.002, 0.232], "size": [0.107, 0.034, 0.031], "mat": "$core_mat", "rad": 0.008, "rot_deg": [0, 0, 15]},
+            {"type": "box", "at": [0.092, 0.064, 0.212], "size": [0.197, 0.081, 0.09], "mat": "slate", "rad": 0.021, "rot_deg": [0, 0, 16]},
+            {"type": "box", "at": [0.14, -0.066, 0.173], "size": [0.065, 0.155, 0.115], "mat": "slate", "rad": 0.015, "rot_deg": [0, 0, -14]}
+          ]
+        },
+        {"type": "box", "at": [0, -0.092, 0.217], "size": [0.14, 0.093, 0.059], "mat": "$body_mat", "rad": 0.017},
+        {"type": "octahedron", "at": [0, 0.108, 0.207], "size": 0.082, "mat": "brass"},
+        {"type": "octahedron", "at": [0, 0.116, 0.245], "size": 0.047, "mat": "$core_mat"}
+      ]
+    },
+    "shoulder": {
+      "children": [
+        {"type": "box", "at": [0, 0.019, 0], "size": [0.425, 0.374, 0.46], "mat": "$body_mat", "rad": 0.096},
+        {"type": "box", "at": [0, 0.052, 0], "size": [0.474, 0.131, 0.495], "mat": "brass", "rad": 0.046},
+        {"type": "box", "at": [0, 0.135, 0], "size": [0.495, 0.18, 0.518], "mat": "slate", "rad": 0.059},
+        {"type": "roof", "at": [0, 0.24, 0], "size": [0.424, 0.087, 0.444], "top": [0.293, 0.287], "mat": "$body_mat"},
+        {"type": "octahedron", "at": [0, 0.079, 0.256], "size": 0.1, "mat": "rift"},
+        {"type": "octahedron", "at": [0, 0.079, 0.322], "size": 0.064, "mat": "$core_mat"}
+      ]
+    },
+    "bracer": {
+      "children": [
+        {"type": "box", "at": [0, 0, 0], "size": [0.346, 0.34, 0.354], "mat": "$body_mat", "rad": 0.066},
+        {"type": "box", "at": [0, 0.074, 0], "size": [0.364, 0.047, 0.364], "mat": "$core_mat", "rad": 0.014},
+        {"type": "box", "at": [0, 0.126, 0], "size": [0.393, 0.08, 0.393], "mat": "slate", "rad": 0.027}
+      ]
+    },
+    "fist": {
+      "children": [
+        {"type": "box", "at": [0, -0.014, 0], "size": [2.17, 1.94, 2.06], "mat": "$body_mat", "rad": 0.34},
+        {"type": "box", "at": [0, 0.77, 0], "size": [2.32, 0.51, 2.28], "mat": "slate", "rad": 0.14},
+        {"type": "box", "at": [0, 0.535, 0], "size": [2.24, 0.146, 2.24], "mat": "brass", "rad": 0.052},
+        {
+          "type": "box",
+          "at": [-0.692, -0.285, 1.006],
+          "size": [0.645, 1.269, 0.61],
+          "mat": "slate",
+          "rad": 0.135,
+          "repeat": {"count": 3, "step": [0.69, 0, 0]}
+        },
+        {"type": "octahedron", "at": [0, 0.696, 1.123], "size": 0.328, "mat": "rift"},
+        {"type": "octahedron", "at": [0, 0.696, 1.33], "size": 0.215, "mat": "brass"}
+      ]
+    },
+    "boot": {
+      "children": [
+        {"type": "box", "at": [0, 0.011, 0.059], "size": [0.343, 0.198, 0.449], "mat": "rift", "rad": 0.04},
+        {"type": "box", "at": [0, 0.022, 0.107], "size": [0.369, 0.134, 0.409], "mat": "slate", "rad": 0.04},
+        {"type": "box", "at": [0, 0.177, 0], "size": [0.304, 0.243, 0.31], "mat": "$body_mat", "rad": 0.04},
+        {"type": "box", "at": [0, 0.242, 0], "size": [0.338, 0.069, 0.336], "mat": "brass", "rad": 0.015},
+        {"type": "octahedron", "at": [0, 0.217, 0.162], "size": 0.133, "mat": "slate"},
+        {"type": "octahedron", "at": [0, 0.213, 0.26], "size": 0.064, "mat": "brass"}
+      ]
+    },
+    "crown": {
+      "children": [
+        {
+          "at": [0, 0.218, -0.029],
+          "rot_deg": [0, 30, -9],
+          "children": [
+            {"type": "roof", "at": [0, 0.1472, 0], "size": [0.2142, 0.2944, 0.2142], "top": [0.16065000000000002, 0.16065000000000002], "mat": "azurite"},
+            {"type": "roof", "at": [0, 0.2346, 0], "size": [0.17017, 0.1748, 0.17017], "top": [0.15351, 0.15351], "mat": "$core_mat"},
+            {"type": "roof", "at": [0, 0.391, 0], "size": [0.15351, 0.138, 0.15351], "top": [0, 0], "mat": "$core_mat"}
+          ]
+        },
+        {
+          "at": [0.138, 0.185, 0.075],
+          "rot_deg": [0, 30, -34],
+          "children": [
+            {"type": "roof", "at": [0, 0.09504, 0], "size": [0.135, 0.19008, 0.135], "top": [0.10125, 0.10125], "mat": "azurite"},
+            {"type": "roof", "at": [0, 0.15147, 0], "size": [0.10725, 0.11286, 0.10725], "top": [0.09675, 0.09675], "mat": "$core_mat"},
+            {"type": "roof", "at": [0, 0.25245, 0], "size": [0.09675, 0.0891, 0.09675], "top": [0, 0], "mat": "$core_mat"}
+          ]
+        },
+        {
+          "at": [-0.119, 0.208, -0.097],
+          "rot_deg": [0, 30, 21],
+          "children": [
+            {"type": "roof", "at": [0, 0.09023999999999999, 0], "size": [0.1098, 0.18047999999999997, 0.1098], "top": [0.08235, 0.08235], "mat": "azurite"},
+            {
+              "type": "roof",
+              "at": [0, 0.14381999999999998, 0],
+              "size": [0.08722999999999999, 0.10715999999999999, 0.08722999999999999],
+              "top": [0.07869, 0.07869],
+              "mat": "$core_mat"
+            },
+            {"type": "roof", "at": [0, 0.23969999999999997, 0], "size": [0.07869, 0.0846, 0.07869], "top": [0, 0], "mat": "$core_mat"}
+          ]
+        }
+      ]
+    }
+  },
+  "pixel_size": 64
+}

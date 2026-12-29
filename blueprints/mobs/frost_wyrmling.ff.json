@@ -1,0 +1,211 @@
+{
+  "name": "frost_wyrmling",
+  "display_zh": "冰霜幼龙",
+  "role_zh": "冰原飞行吐息怪",
+  "category": "mob",
+  "rig": "declarative",
+  "grounded": false,
+  "params": {},
+  "animations": {
+    "idle": { "frames": 6, "fps": 10 },
+    "walk": { "frames": 6, "fps": 12 },
+    "attack": { "frames": 6, "fps": 12 }
+  },
+  "materials": {
+    "frost_scale": {
+      "base": "#254C96",
+      "metallic": 0.36,
+      "roughness": 0.32,
+      "rim": "#86EAFF",
+      "pattern": "crack_glow",
+      "pattern_scale": 4.8,
+      "pattern_amp": 0.85,
+      "crack_col": [0.22, 0.88, 1.35]
+    },
+    "glacier_belly": {
+      "base": "#CBEFFF",
+      "metallic": 0.14,
+      "roughness": 0.40,
+      "rim": "#FFFFFF",
+      "pattern": "marble_vein",
+      "pattern_scale": 5.5
+    },
+    "ice_horn": {
+      "base": "#DCF8FF",
+      "metallic": 0.32,
+      "roughness": 0.14,
+      "emissive": [0.22, 0.60, 0.92],
+      "rim": "#FFFFFF",
+      "pattern": "crystal_band",
+      "pattern_scale": 4.5
+    },
+    "frost_wing": {
+      "base": "#183672",
+      "metallic": 0.16,
+      "roughness": 0.54,
+      "rim": "#6EE2FF",
+      "pattern": "fabric_wave",
+      "pattern_scale": 4.2
+    },
+    "frost_breath": {
+      "base": "#96F8FF",
+      "metallic": 0.05,
+      "roughness": 0.15,
+      "emissive": [0.48, 1.28, 1.55],
+      "rim": "#FFFFFF",
+      "pattern": "crystal_band",
+      "pattern_scale": 6.0
+    }
+  },
+  "skeleton": {
+    "bones": [
+      { "name": "hips",     "pos": [0.0, 0.74, -0.08], "rot": [0.0, 0.0, 0.0] },
+      { "name": "chest",    "parent": "hips",  "pos": [0.0, 0.10, 0.22],  "rot": [0.0, 0.0, 0.0] },
+      { "name": "neck",     "parent": "chest", "pos": [0.0, 0.14, 0.16],  "rot": [0.34, 0.0, 0.0] },
+      { "name": "head",     "parent": "neck",  "pos": [0.0, 0.16, 0.16],  "rot": [-0.24, 0.0, 0.0] },
+      { "name": "tail_1",   "parent": "hips",  "pos": [0.0, 0.01, -0.18], "rot": [-0.14, 0.0, 0.0] },
+      { "name": "tail_2",   "parent": "tail_1","pos": [0.0, -0.02, -0.22],"rot": [0.22, 0.0, 0.0] },
+      { "name": "tail_tip", "parent": "tail_2","pos": [0.0, 0.02, -0.22], "rot": [0.20, 0.0, 0.0] },
+      { "name": "l_wing",   "parent": "chest", "pos": [-0.18, 0.12, -0.04],"rot": [0.0, 0.0, 0.18] },
+      { "name": "r_wing",   "parent": "chest", "pos": [0.18, 0.12, -0.04], "rot": [0.0, 0.0, -0.18] }
+    ],
+    "scalars": {
+      "breath_r": 0.02,
+      "casting": 0.0
+    }
+  },
+  "tracks": {
+    "idle": [
+      { "target": "bone:hips.pos.y",     "wave": "sin", "amp": 0.07,  "freq": 1.0 },
+      { "target": "bone:chest.rot.x",    "wave": "cos", "amp": 0.06,  "freq": 1.0 },
+      { "target": "bone:neck.rot.x",     "wave": "sin", "amp": 0.08,  "freq": 1.0 },
+      { "target": "bone:head.rot.x",     "wave": "sin", "amp": -0.06, "freq": 1.0 },
+      { "target": "bone:l_wing.rot.z",   "wave": "sin", "amp": 0.36,  "freq": 1.0 },
+      { "target": "bone:r_wing.rot.z",   "wave": "sin", "amp": -0.36, "freq": 1.0 },
+      { "target": "bone:tail_1.rot.y",   "wave": "sin", "amp": 0.18,  "freq": 1.0, "phase": 0.0 },
+      { "target": "bone:tail_2.rot.y",   "wave": "sin", "amp": 0.26,  "freq": 1.0, "phase": 0.15 },
+      { "target": "bone:tail_tip.rot.y", "wave": "sin", "amp": 0.34,  "freq": 1.0, "phase": 0.30 }
+    ],
+    "walk": [
+      { "target": "bone:hips.pos.y",     "wave": "sin", "amp": 0.06,  "freq": 2.0 },
+      { "target": "bone:hips.rot.x",     "wave": "sin", "amp": 0.05,  "freq": 1.0, "bias": -0.20 },
+      { "target": "bone:neck.rot.x",     "wave": "cos", "amp": 0.07,  "freq": 2.0, "bias": -0.10 },
+      { "target": "bone:l_wing.rot.z",   "wave": "sin", "amp": 0.54,  "freq": 1.0 },
+      { "target": "bone:r_wing.rot.z",   "wave": "sin", "amp": -0.54, "freq": 1.0 },
+      { "target": "bone:tail_1.rot.y",   "wave": "sin", "amp": 0.22,  "freq": 1.0, "phase": 0.0 },
+      { "target": "bone:tail_2.rot.y",   "wave": "sin", "amp": 0.32,  "freq": 1.0, "phase": 0.15 },
+      { "target": "bone:tail_tip.rot.y", "wave": "sin", "amp": 0.40,  "freq": 1.0, "phase": 0.30 }
+    ],
+    "attack": [
+      { "target": "bone:hips.pos.z",     "keys": [[0.0, 0.0], [0.33, -0.18], [0.64, 0.24], [1.0, 0.0]] },
+      { "target": "bone:hips.pos.y",     "keys": [[0.0, 0.0], [0.33, 0.12],  [0.64, -0.06],[1.0, 0.0]] },
+      { "target": "bone:chest.rot.x",    "keys": [[0.0, 0.0], [0.33, 0.26],  [0.64, -0.22],[1.0, 0.0]] },
+      { "target": "bone:neck.rot.x",     "keys": [[0.0, 0.0], [0.33, 0.24],  [0.64, -0.22],[1.0, 0.0]] },
+      { "target": "bone:l_wing.rot.z",   "keys": [[0.0, 0.1], [0.33, 0.62],  [0.64, -0.36],[1.0, 0.1]] },
+      { "target": "bone:r_wing.rot.z",   "keys": [[0.0, -0.1],[0.33, -0.62], [0.64, 0.36], [1.0, -0.1]] },
+      { "target": "scalar:casting",      "mode": "set", "interp": "linear", "keys": [[0.0, 0.0], [0.38, 0.0], [0.40, 1.0], [0.74, 1.0], [0.76, 0.0], [1.0, 0.0]] },
+      { "target": "scalar:breath_r",     "mode": "set", "keys": [[0.0, 0.02], [0.38, 0.04], [0.50, 0.17], [0.67, 0.15], [0.78, 0.02], [1.0, 0.02]] }
+    ]
+  },
+  "hurtbox": [[-0.48, 0.25, -0.45], [0.48, 1.38, 0.45]],
+  "attack_hitbox": { "window": [0.40, 0.74], "box": [[-0.30, 0.40, 0.25], [0.30, 1.25, 1.25]] },
+  "parts": [
+    {
+      "id": "torso_belly",
+      "type": "group",
+      "children": [
+        { "type": "tapered_capsule", "a": "@hips", "b": "@chest", "ra": 0.15, "rb": 0.19, "mat": "frost_scale" },
+        { "type": "ellipsoid", "op": "union", "attach_bone": "chest", "center": [0.0, -0.05, 0.06], "radii": [0.16, 0.14, 0.19], "mat": "glacier_belly" },
+        { "type": "ellipsoid", "op": "union", "attach_bone": "hips",  "center": [0.0, -0.05, 0.02], "radii": [0.13, 0.11, 0.15], "mat": "glacier_belly" },
+        { "type": "octahedron", "op": "union", "attach_bone": "chest", "center": [0.0, 0.18, 0.02], "size": 0.065, "mat": "ice_horn" },
+        { "type": "octahedron", "op": "union", "attach_bone": "hips",  "center": [0.0, 0.14, -0.02],"size": 0.055, "mat": "ice_horn" }
+      ]
+    },
+    {
+      "id": "neck_head",
+      "type": "group",
+      "op": "union",
+      "children": [
+        { "type": "tapered_capsule", "a": "@chest", "b": "@neck", "ra": 0.125, "rb": 0.10, "mat": "frost_scale" },
+        { "type": "tapered_capsule", "op": "smin", "k": 0.025, "a": "@neck", "b": "@head", "ra": 0.10, "rb": 0.088, "mat": "frost_scale" },
+        { "type": "octahedron", "op": "union", "attach_bone": "neck", "center": [0.0, 0.11, -0.02], "size": 0.052, "mat": "ice_horn" },
+        {
+          "type": "group",
+          "op": "union",
+          "attach_bone": "head",
+          "children": [
+            { "type": "ellipsoid", "center": [0.0, 0.02, 0.02], "radii": [0.135, 0.115, 0.14], "mat": "frost_scale" },
+            { "type": "tapered_capsule", "op": "smin", "k": 0.025, "a": [0.0, -0.01, 0.06], "b": [0.0, -0.02, 0.25], "ra": 0.092, "rb": 0.052, "mat": "frost_scale" },
+            { "type": "ellipsoid", "op": "union", "center": [0.0, -0.06, 0.13], "radii": [0.065, 0.036, 0.10], "mat": "glacier_belly" },
+            { "type": "octahedron", "op": "union", "center": [0.0, 0.03, 0.26], "size": 0.042, "mat": "ice_horn" },
+            {
+              "type": "group",
+              "op": "union",
+              "mirror_x": true,
+              "children": [
+                { "type": "ellipsoid", "euler_origin": [0.072, 0.035, 0.125], "euler": [0.0, 0.0, -0.26], "center": [0.0, 0.0, 0.0], "radii": [0.034, 0.019, 0.026], "mat": "frost_breath" },
+                { "type": "tapered_capsule", "op": "union", "a": [0.085, 0.09, -0.02], "b": [0.18, 0.23, -0.18], "ra": 0.036, "rb": 0.014, "mat": "ice_horn" },
+                { "type": "tapered_capsule", "op": "smin", "k": 0.014, "a": [0.18, 0.23, -0.18], "b": [0.14, 0.34, -0.27], "ra": 0.014, "rb": 0.005, "mat": "ice_horn" },
+                { "type": "tapered_capsule", "op": "union", "a": [0.11, 0.01, -0.02], "b": [0.22, 0.04, -0.14], "ra": 0.024, "rb": 0.005, "mat": "ice_horn" }
+              ]
+            },
+            { "type": "octahedron", "op": "union", "when": ["==", "@casting", 1.0], "center": [0.0, -0.02, 0.36], "size": "@breath_r", "mat": "frost_breath" },
+            { "type": "tapered_capsule", "op": "union", "when": ["==", "@casting", 1.0], "a": [0.0, -0.02, 0.28], "b": [0.0, -0.05, 0.72], "ra": 0.035, "rb": "@breath_r", "mat": "frost_breath" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limbs_claws",
+      "type": "group",
+      "op": "union",
+      "mirror_x": true,
+      "attach_bone": "hips",
+      "children": [
+        { "type": "tapered_capsule", "a": [0.11, -0.05, -0.02], "b": [0.16, -0.22, 0.05], "ra": 0.055, "rb": 0.034, "mat": "frost_scale" },
+        { "type": "round_box", "op": "union", "center": [0.16, -0.24, 0.08], "half_extents": [0.045, 0.024, 0.055], "rad": 0.01, "mat": "ice_horn" },
+        { "type": "tapered_capsule", "op": "union", "a": [0.14, 0.06, 0.16], "b": [0.19, -0.08, 0.28], "ra": 0.044, "rb": 0.026, "mat": "frost_scale" },
+        { "type": "octahedron", "op": "union", "center": [0.19, -0.10, 0.30], "size": 0.035, "mat": "ice_horn" }
+      ]
+    },
+    {
+      "id": "wing_left",
+      "type": "group",
+      "op": "union",
+      "attach_bone": "l_wing",
+      "children": [
+        { "type": "tapered_capsule", "a": [0.0, 0.0, 0.0], "b": [-0.30, 0.24, -0.06], "ra": 0.038, "rb": 0.024, "mat": "frost_scale" },
+        { "type": "tapered_capsule", "op": "union", "a": [-0.30, 0.24, -0.06], "b": [-0.62, 0.12, -0.14], "ra": 0.024, "rb": 0.010, "mat": "frost_scale" },
+        { "type": "tapered_capsule", "op": "union", "a": [-0.30, 0.24, -0.06], "b": [-0.32, 0.36, -0.03], "ra": 0.022, "rb": 0.005, "mat": "ice_horn" },
+        { "type": "tapered_capsule", "op": "union", "a": [-0.30, 0.24, -0.06], "b": [-0.28, -0.08, -0.12], "ra": 0.018, "rb": 0.006, "mat": "frost_scale" },
+        { "type": "ellipsoid", "op": "union", "euler_origin": [-0.20, 0.08, -0.06], "euler": [0.18, 0.16, 0.42], "center": [0.0, 0.0, 0.0], "radii": [0.22, 0.11, 0.018], "mat": "frost_wing" },
+        { "type": "ellipsoid", "op": "union", "euler_origin": [-0.42, 0.07, -0.12], "euler": [0.18, 0.20, -0.22], "center": [0.0, 0.0, 0.0], "radii": [0.20, 0.095, 0.016], "mat": "frost_wing" }
+      ]
+    },
+    {
+      "id": "wing_right",
+      "type": "group",
+      "op": "union",
+      "attach_bone": "r_wing",
+      "children": [
+        { "type": "tapered_capsule", "a": [0.0, 0.0, 0.0], "b": [0.30, 0.24, -0.06], "ra": 0.038, "rb": 0.024, "mat": "frost_scale" },
+        { "type": "tapered_capsule", "op": "union", "a": [0.30, 0.24, -0.06], "b": [0.62, 0.12, -0.14], "ra": 0.024, "rb": 0.010, "mat": "frost_scale" },
+        { "type": "tapered_capsule", "op": "union", "a": [0.30, 0.24, -0.06], "b": [0.32, 0.36, -0.03], "ra": 0.022, "rb": 0.005, "mat": "ice_horn" },
+        { "type": "tapered_capsule", "op": "union", "a": [0.30, 0.24, -0.06], "b": [0.28, -0.08, -0.12], "ra": 0.018, "rb": 0.006, "mat": "frost_scale" },
+        { "type": "ellipsoid", "op": "union", "euler_origin": [0.20, 0.08, -0.06], "euler": [0.18, -0.16, -0.42], "center": [0.0, 0.0, 0.0], "radii": [0.22, 0.11, 0.018], "mat": "frost_wing" },
+        { "type": "ellipsoid", "op": "union", "euler_origin": [0.42, 0.07, -0.12], "euler": [0.18, -0.20, 0.22], "center": [0.0, 0.0, 0.0], "radii": [0.20, 0.095, 0.016], "mat": "frost_wing" }
+      ]
+    },
+    {
+      "id": "dragon_tail",
+      "type": "group",
+      "op": "union",
+      "children": [
+        { "type": "tapered_capsule", "a": "@hips",   "b": "@tail_1",   "ra": 0.09,  "rb": 0.065, "mat": "frost_scale" },
+        { "type": "tapered_capsule", "op": "smin", "k": 0.02, "a": "@tail_1", "b": "@tail_2",   "ra": 0.065, "rb": 0.044, "mat": "frost_scale" },
+        { "type": "tapered_capsule", "op": "smin", "k": 0.02, "a": "@tail_2", "b": "@tail_tip", "ra": 0.044, "rb": 0.020, "mat": "frost_scale" },
+        { "type": "octahedron", "op": "union", "center": "@tail_tip", "size": 0.09, "mat": "ice_horn" }
+      ]
+    }
+  ]
+}

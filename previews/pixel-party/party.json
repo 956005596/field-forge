@@ -1,0 +1,108 @@
+{
+  "frame": [
+    80,
+    72
+  ],
+  "foot": [
+    39,
+    66
+  ],
+  "roster": [
+    {
+      "id": "snow",
+      "label": "霜渡",
+      "role": "剑客",
+      "sheet": "snow.png",
+      "moves": [
+        "横斩",
+        "反撩",
+        "突刺"
+      ]
+    },
+    {
+      "id": "tide",
+      "label": "潮生",
+      "role": "司星",
+      "sheet": "tide.png",
+      "moves": [
+        "点杖",
+        "挑杖",
+        "重压"
+      ]
+    },
+    {
+      "id": "fox",
+      "label": "栗火",
+      "role": "猎手",
+      "sheet": "fox.png",
+      "moves": [
+        "平射",
+        "仰射",
+        "三矢齐发"
+      ]
+    },
+    {
+      "id": "onyx",
+      "label": "玄峦",
+      "role": "铁卫",
+      "sheet": "onyx.png",
+      "moves": [
+        "横击",
+        "上挑",
+        "重砸"
+      ]
+    }
+  ],
+  "combo": [
+    "attack",
+    "attack2",
+    "attack3"
+  ],
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frames": 8,
+      "fps": 7,
+      "loop": true
+    },
+    "walk": {
+      "row": 1,
+      "frames": 8,
+      "fps": 12,
+      "loop": true
+    },
+    "attack": {
+      "row": 2,
+      "frames": 8,
+      "fps": 18,
+      "loop": false,
+      "impactFrame": 4
+    },
+    "hit": {
+      "row": 3,
+      "frames": 8,
+      "fps": 13,
+      "loop": false
+    },
+    "kneel": {
+      "row": 4,
+      "frames": 8,
+      "fps": 10,
+      "loop": false
+    },
+    "attack2": {
+      "row": 5,
+      "frames": 8,
+      "fps": 20,
+      "loop": false,
+      "impactFrame": 3
+    },
+    "attack3": {
+      "row": 6,
+      "frames": 8,
+      "fps": 14,
+      "loop": false,
+      "impactFrame": 5
+    }
+  }
+}
